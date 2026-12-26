@@ -195,7 +195,6 @@ const mv=fn=>{prog=1;fn();setTimeout(()=>prog=0,800)};
 /* Jei turite MapTiler raktą (maptiler.com, nemokamas bandomasis planas), įrašykite jį čia: tada žemėlapis bus dar aiškesnis ir tinkamas komercijai pagal jų planą. */
 const MAPTILER_KEY='';
 const TL=[...(MAPTILER_KEY?[['https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}@2x.png?key='+MAPTILER_KEY,'MapTiler',{tileSize:512,zoomOffset:-1,maxZoom:20},'© <a href="https://www.maptiler.com/copyright/">MapTiler</a> '+'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors']]:[]),
-['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png','CARTO Voyager',{subdomains:'abcd',maxZoom:20},'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'],
 ['https://tile.openstreetmap.org/{z}/{x}/{y}.png','OpenStreetMap',{maxZoom:19,detectRetina:true},'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors']];
 let ti=-1,tl,tok=0,ter=0;
 function tiles(){ti++;if(ti>=TL.length){SV.map='nepavyko įkelti plytelių';say('Žemėlapio plytelių įkelti nepavyko. Patikrinkite interneto ryšį.');return}
