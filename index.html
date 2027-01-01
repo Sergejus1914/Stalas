@@ -193,7 +193,7 @@ const say=t=>$('msg').innerHTML=t?`<span>${t}</span>`:'';
 let dot;
 const mv=fn=>{prog=1;fn();setTimeout(()=>prog=0,800)};
 /* Jei turite MapTiler raktą (maptiler.com, nemokamas bandomasis planas), įrašykite jį čia: tada žemėlapis bus dar aiškesnis ir tinkamas komercijai pagal jų planą. */
-const MAPTILER_KEY='';
+const MAPTILER_KEY='q3PfPXeAREpGBB61ioHf';
 const TL=[...(MAPTILER_KEY?[['https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}@2x.png?key='+MAPTILER_KEY,'MapTiler',{tileSize:512,zoomOffset:-1,maxZoom:20},'© <a href="https://www.maptiler.com/copyright/">MapTiler</a> '+'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors']]:[]),
 ['https://tile.openstreetmap.org/{z}/{x}/{y}.png','OpenStreetMap',{maxZoom:19,detectRetina:true},'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors']];
 let ti=-1,tl,tok=0,ter=0;
@@ -213,6 +213,7 @@ function locate(manual){if(!map)return;const no=e=>{if(manual)say(e&&e.code==1?'
  navigator.geolocation.getCurrentPosition(p=>{showMe(p,true);if(wid===null)wid=navigator.geolocation.watchPosition(q=>showMe(q,false),()=>{},opt)},no,opt)}
 const VB=[[54.567,25.02],[54.832,25.48]];
 try{map=L.map('map',{maxBounds:[[54.45,24.9],[54.95,25.6]],maxBoundsViscosity:.8,minZoom:10,maxZoom:19}).setView([54.6872,25.2797],13);tiles();
+ if(MAPTILER_KEY){const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const a=L.DomUtil.create('a');a.href='https://www.maptiler.com/';a.target='_blank';a.rel='noopener';a.innerHTML='<img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler" style="height:22px;margin:0 0 6px 6px">';return a};lg.addTo(map)}
  cl=L.markerClusterGroup({chunkedLoading:true,maxClusterRadius:50,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({html:`<button class="pin p">${c.getChildCount()}</button>`,className:'',iconSize:[44,30]})});map.addLayer(cl);
  map.on('moveend',()=>{ui();if(!prog)$('area').hidden=false});
  const fix=()=>mv(()=>{map.invalidateSize()});addEventListener('resize',()=>mv(()=>map.invalidateSize()));setTimeout(fix,60)}
