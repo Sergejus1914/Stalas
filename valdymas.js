@@ -126,7 +126,7 @@ const VALD = (() => {
     if (data.session) { V.mem = null; return show(); }
     login(`Išsiuntėme patvirtinimo laišką adresu <b>${esc(em)}</b>. Paspauskite nuorodą laiške, tada grįžkite čia ir prisijunkite.`);
   }
-  async function signOut() { stopLive(); await SB.auth.signOut(); V.mem = null; V.rid = null; V.seen = null; login(); }
+  async function signOut() { stopLive(); await SB.auth.signOut(); V.mem = null; V.rid = null; V.seen = null; ISADM = false; if (view != 'adm') nav(); login(); }
 
   // ---------- pagrindinis vaizdas ----------
   async function show() {
@@ -142,6 +142,7 @@ const VALD = (() => {
       ]);
       if (m.error) return fail(m.error, 'app');
       V.mem = m.data; V.admin = !!a.data;
+      if (ISADM != V.admin) { ISADM = V.admin; nav(); }
       if (!V.mem.some(x => x.restaurant_id == V.rid)) V.rid = V.mem.length ? V.mem[0].restaurant_id : null;
     }
     if (!V.mem.length) return noRestaurant();
@@ -500,6 +501,8 @@ const VALD = (() => {
 
   // Grįžus iš patvirtinimo laiško, iškart atidaromas valdymas
   if (/access_token|type=signup|type=recovery/.test(location.hash)) setTimeout(() => { go('kit'); }, 400);
+  // Admin skiltis rodoma tik administratoriams
+  if (SB) session().then(s => s && SB.rpc('is_admin').then(a => { if (a.data && !ISADM) { ISADM = true; nav(); } })).catch(() => {});
 
   return {
     show, signIn, signUp, signOut, claim, admin, setPartner, anonymize, respond, cancel, order, saveTable, delTable, block, unblock, saveHours, addClosure, delClosure, addItem, saveItem, delItem, saveSet, importFile, importPreview, importRun, photo, unphoto, parseMenu,

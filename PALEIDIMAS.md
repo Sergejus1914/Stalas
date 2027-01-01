@@ -1,10 +1,11 @@
 # STALAS paleidimo sąrašas
 
-Paruošta 2027-01-02. Kainos patikrintos internete tą naktį; prieš mokėdami pasitikrinkite paslaugų kainų puslapiuose (nuorodos apačioje).
+Paruošta 2027-01-01. Kainos patikrintos internete tą dieną; prieš mokėdami pasitikrinkite paslaugų kainų puslapiuose (nuorodos apačioje).
 
 ## 1. Ką padaryti dabar (apie 15 min., viskas iš iPad)
 
 - [ ] Supabase → SQL Editor paleisti `supabase/migrations/0005_menu_and_privacy.sql` (patiekalų nuotraukos, meniu importas, duomenų ištrynimas).
+- [ ] Supabase → Authentication → URL Configuration: „Site URL“ `https://sergejus1914.github.io/Stalas/`, o „Redirect URLs“ pridėti `https://sergejus1914.github.io/Stalas/**`. Tada patvirtinimo laiško nuoroda grąžins į svetainę.
 - [ ] Svetainėje „Restoranui“ → „Sukurti paskyrą“ su tuo pačiu el. paštu kaip Supabase paskyroje, patvirtinti laiške.
 - [ ] Supabase → SQL Editor paleisti `supabase/make_me_owner.sql` (tampate administratoriumi ir TEST restorano savininku).
 - [ ] Prisijungti „Restoranui“, pabandyti: meniu importas, nuotrauka patiekalui, rezervacija su „Demo“, priėmimas, virtuvė.
@@ -27,8 +28,8 @@ Mokėjimo būsena turi būti keičiama tik gavus mokėjimų tiekėjo patvirtinim
 | Tiekėjas | Kas tinka | Mokesčiai (patikrinta) |
 |---|---|---|
 | Stripe | Kortelės, Apple Pay, Google Pay | 1,5 % + 0,25 € standartinėms EEE kortelėms |
-| Montonio (Lietuvos banko licencija) | Lietuvos bankų mokėjimai ir kortelės | Starter 11,99 €/mėn.; kortelės 1,49 % + 0,25 €; banko mokėjimas 0,20 € |
-| Paysera | Bankų mokėjimai Lietuvoje | pvz., Paysera banko mokėjimas 1 %, daugiausia 0,50 € (ir sistemos mokestis) |
+| Montonio (Lietuvos banko licencija) | Lietuvos bankų mokėjimai ir kortelės | Starter 11,99 €/mėn.: banko mokėjimas 0,20 €, kortelės 1,49 % + 0,25 €. Core 14,99 €/mėn.: banko mokėjimas 0,05 €, kortelės 1,29 % + 0,20 € |
+| Paysera | Bankų mokėjimai Lietuvoje | Naujoje „Checkout Modern“ versijoje Paysera savo mokesčio už bankų pervedimus (PIS) Baltijos šalyse neima, gali būti tik banko mokestis; kortelių kainos atskiros |
 
 Lietuvoje pirkėjai dažnai moka per banko nuorodas, todėl Montonio ar Paysera gali būti patogesni už vien kortelių mokėjimus.
 
@@ -39,7 +40,14 @@ Lietuvoje pirkėjai dažnai moka per banko nuorodas, todėl Montonio ar Paysera 
 - Restoranai patys gali pataisyti savo informaciją OpenStreetMap (openstreetmap.org).
 - Meniu, kainų ir nuotraukų iš Wolt, Bolt Food ar kitų platformų kopijuoti negalima: jas turi įkelti patys restoranai.
 
-## 5. Mėnesio išlaidos pradžiai (apytiksliai)
+## 5. Kas jau yra rinkoje
+
+- **Tablein** ir **Anolla** – rezervacijų sistemos, kurias jau naudoja dalis Vilniaus restoranų. Kai kurie restoranai per jas ima užstatą tik neatvykus ar vėlai atšaukus (pvz., 20 €/asm.).
+- STALAS skiriasi tuo, kad viename žemėlapyje rodo visas Vilniaus vietas ir leidžia iš anksto užsisakyti maistą su patiekimo laiku.
+- Idėja ateičiai: užstatas už neatvykimą (kortelė išsaugoma per mokėjimų tiekėją, nuskaičiuojama tik neatvykus). Reikės mokėjimų tiekėjo ir taisyklių papildymo.
+- Prieš renkantis pavadinimą ir domeną verta patikrinti, ar „Stalas“ neužimtas (domreg.lt, VPB prekių ženklų paieška).
+
+## 6. Mėnesio išlaidos pradžiai (apytiksliai)
 
 | Paslauga | Kaina |
 |---|---|
@@ -58,6 +66,7 @@ Lietuvoje pirkėjai dažnai moka per banko nuorodas, todėl Montonio ar Paysera 
 - Supabase CAPTCHA: https://supabase.com/docs/guides/auth/auth-captcha
 - Stripe EEE kainos: https://support.stripe.com/questions/pricing-updates-for-businesses-based-in-the-european-economic-area-(eea)
 - Montonio kainos: https://www.montonio.com/pricing
-- Paysera Lietuvoje: https://www.paysera.lt/v2/en-LT/checkout/lithuania
+- Paysera Lietuvoje: https://www.paysera.lt/v2/en-LT/checkout/lithuania , https://www.paysera.lt/v2/en-LT/blog/paysera-removes-payment-initiation-fee-for-merchants-in-the-baltics
+- Tablein: https://tablein.com , Anolla: https://anolla.com/lt/restoranu-programine-iranga
 
 Pastaba: anksčiau paruoštas Next.js projektas (`stalas-app.zip`) nebeatnaujinamas. Pagrindinė versija dabar yra ši GitHub svetainė.
