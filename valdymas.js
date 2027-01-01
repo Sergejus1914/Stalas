@@ -247,11 +247,13 @@ const VALD = (() => {
   }
 
   // ---------- Virtuvė ----------
+  // Virtuvės diena tęsiasi iki 5 val. ryto, kad vėlai dirbantys matytų ir užsakymus po vidurnakčio
+  const svcDay = () => { const d = today(); return new Date() < vTime(d, '05:00') ? addDays(d, -1) : d; };
   async function kit(quiet) {
-    const list = await loadRes(vTime(today()), vTime(addDays(today(), 1)));
+    const d = svcDay(), list = await loadRes(vTime(d, '05:00'), vTime(addDays(d, 1), '05:00'));
     watchNew(list, quiet);
     const ords = list.filter(active).flatMap(x => x.fo.map(o => ({ x, o }))).sort((a, b) => new Date(items(a.o)[0].serve_at) - new Date(items(b.o)[0].serve_at));
-    $('vt').innerHTML = `<div class="row"><p class="m" style="flex:1">Šiandienos išankstiniai užsakymai pagal patiekimo laiką.</p><button onclick="window.print()">Spausdinti</button></div>` + (ords.map(({ x, o }) => {
+    $('vt').innerHTML = `<div class="row"><p class="m" style="flex:1">Šios darbo dienos (iki 5 val. ryto) išankstiniai užsakymai pagal patiekimo laiką.</p><button onclick="window.print()">Spausdinti</button></div>` + (ords.map(({ x, o }) => {
       const groups = {}; items(o).forEach(i => { (groups[tV(i.serve_at)] = groups[tV(i.serve_at)] || []).push(i); });
       return `<div class="kc ${o.status}"><div class="vhead"><div><b>${tV(x.start)}</b> ${x.dining_tables ? esc(x.dining_tables.label) : ''}, ${esc(x.contact_name || 'Svečias')}, svečių: ${x.party_size}${x.status === 'pending' ? ' <span class="badge">Rezervacija dar nepatvirtinta</span>' : ''}</div><span class="badge">${OST[o.status]}</span></div>
         ${x.note ? `<p class="err">Pastaba: ${esc(x.note)}</p>` : ''}
