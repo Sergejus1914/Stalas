@@ -35,7 +35,7 @@ Lietuvoje pirkėjai dažnai moka per banko nuorodas, todėl Montonio ar Paysera 
 
 ## 4. Restoranų duomenys
 
-- Žemėlapyje 1 159 vietos iš OpenStreetMap (2026-12-20). Reikia rodyti „© OpenStreetMap contributors“ (jau rodoma).
+- Žemėlapyje 1 164 vietos iš OpenStreetMap (atnaujinta 2027-01-01), iš jų 85 su terasa, 221 bent iš dalies pritaikytos neįgaliesiems, 53 su vegetariškais patiekalais. Reikia rodyti „© OpenStreetMap contributors“ (jau rodoma).
 - Duomenis verta atnaujinti kas kelis mėnesius. Vieši Overpass serveriai dažnai perkrauti; patikimiau turėti savo importą (Supabase, `scripts/import-osm.ts` projekte stalas-app) arba paprašyti Claude.
 - Restoranai patys gali pataisyti savo informaciją OpenStreetMap (openstreetmap.org).
 - Meniu, kainų ir nuotraukų iš Wolt, Bolt Food ar kitų platformų kopijuoti negalima: jas turi įkelti patys restoranai.
