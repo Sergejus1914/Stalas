@@ -7,11 +7,13 @@ Rezervacijų, staliukų, išankstinių užsakymų, partnerių ir administravimo 
 - `migrations/0001_init.sql`: restoranai, meniu, klientai, staliukai, rezervacijos, užsakymai, mokėjimai, atsiliepimai, administratoriai.
 - `migrations/0002_reservations.sql`: užimtumas, laikinas užrezervavimas (5 min.), patvirtinimas, atšaukimas, rankinis priėmimas/atmetimas, virtuvės būsenos, partnerių registracija, administratoriaus patvirtinimas, pranešimų eilė, veiksmų žurnalas, eilučių lygio saugumas (RLS).
 - `migrations/0003_grants.sql`: aiškios prieigos teisės svetainei (RLS vis tiek riboja, kas ką mato).
+- `migrations/0004_partner_tools.sql`: „Tai mano restoranas“ registracija, administratoriaus partnerių sąrašas ir suvestinė, darbo laiko išsaugojimas vienu veiksmu.
+- `make_me_owner.sql`: padaro jus administratoriumi ir bandomojo restorano savininku (paleisti po registracijos svetainėje).
 - `tests/`: testai vietinei duomenų bazei (Supabase projekte jų **nevykdyti**).
 
 ## Kas patikrinta (vietinėje PostgreSQL 16 + PostGIS, su Supabase tipo teisėmis)
 
-`tests/reservations_test.sql`: 65 patikrinimai, visi praėjo dviem režimais: su senomis Supabase numatytosiomis teisėmis ir su naujomis (griežtomis). Tarp jų:
+`tests/reservations_test.sql`: 78 patikrinimai, visi praėjo dviem režimais: su senomis Supabase numatytosiomis teisėmis ir su naujomis (griežtomis). Tarp jų:
 - sėkminga rezervacija, su išankstiniu užsakymu ir be jo;
 - du klientai tam pačiam laikui gauna skirtingus staliukus, trečias atmetamas;
 - duomenų bazė atmeta persidengiančią rezervaciją net apeinant programą;
