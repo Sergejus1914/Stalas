@@ -264,4 +264,45 @@ select t.err(format('select set_hours(%L, %L)', :'rA', '[{"weekday":1,"opens":"2
 select t.ok((select count(*) from restaurant_hours where restaurant_id=:'rA')=2, 'Po klaidos darbo laikas nepasikeitė');
 :AS_OB
 select t.err(format('select set_hours(%L, %L)', :'rA', '[]'), 'forbidden', 'Kito restorano darbuotojas negali keisti darbo laiko');
+
+\echo '--- 12. Meniu importas ir patiekalų nuotraukos (0005)'
+:AS_OA
+select t.ok(import_menu(:'rA', '[{"name":"Cepelinai","price_cents":1250,"course":"main","description":"Su spirgučiais","allergens":["pienas"]},{"name":"Gira","price_cents":300,"course":"drink"}]')=2, 'Restoranas importavo 2 patiekalus vienu veiksmu');
+select t.ok((select allergens::text from menu_items where name='Cepelinai')='{pienas}', 'Importuoti ir alergenai');
+select t.err(format('select import_menu(%L, %L)', :'rA', '[{"name":"Kava","price_cents":250,"course":"drink"},{"name":"X","price_cents":100,"course":"main"}]'), 'invalid_import', 'Jei bent viena eilutė bloga, neimportuojama nieko');
+select t.ok((select count(*) from menu_items where name='Kava')=0, 'Po klaidos meniu nepasikeitė');
+select t.err(format('select import_menu(%L, %L)', :'rA', '[{"name":"Kava","price_cents":-5,"course":"drink"}]'), 'invalid_import', 'Neigiama kaina atmetama');
+:AS_OB
+select t.err(format('select import_menu(%L, %L)', :'rA', '[{"name":"Kava","price_cents":250,"course":"drink"}]'), 'forbidden', 'Kito restorano darbuotojas negali importuoti meniu');
+:AS_OA
+insert into storage.objects (bucket_id, name) values ('menu-photos', :'rA' || '/cepelinai.jpg');
+select t.ok((select count(*) from storage.objects where name = :'rA' || '/cepelinai.jpg')=1, 'Restorano darbuotojas įkėlė nuotrauką į savo aplanką');
+:AS_OB
+select t.err(format('insert into storage.objects (bucket_id, name) values (%L, %L)', 'menu-photos', :'rA' || '/svetima.jpg'), '%row-level security%', 'Kito restorano darbuotojas negali įkelti nuotraukos į svetimą aplanką');
+select t.try(format('delete from storage.objects where name = %L', :'rA' || '/cepelinai.jpg'));
+:AS_C1
+select t.err(format('insert into storage.objects (bucket_id, name) values (%L, %L)', 'menu-photos', :'rA' || '/klientas.jpg'), '%row-level security%', 'Klientas negali įkelti nuotraukų');
+:AS_PG
+select t.ok((select count(*) from storage.objects where name = :'rA' || '/cepelinai.jpg')=1, 'Kito restorano darbuotojas negalėjo ištrinti svetimos nuotraukos');
+
+\echo '--- 13. Asmens duomenų ištrynimas (BDAR)'
+:AS_PG
+select count(*) as c2_before from reservations where customer_id = :'c2' \gset
+:AS_C2
+select reservation_id as h9 from hold_reservation(:'rA', :'s15', 2) \gset
+select confirm_reservation(:'h9','Ona Onaitė','861111111','Alergija riešutams');
+select t.ok(forget_me() >= 1, 'Klientas ištrynė savo duomenis');
+:AS_PG
+select t.ok((select status::text from reservations where id=:'h9')='cancelled', 'Būsima kliento rezervacija atšaukta');
+select t.ok((select count(*) from reservations where contact_phone='861111111' or contact_name='Ona Onaitė')=0, 'Kliento vardas, telefonas ir alergijų pastaba pašalinti visur');
+select t.ok((select count(*) from auth.users where id=:'c2')=0 and (select count(*) from customers where id=:'c2')=0, 'Kliento paskyra ištrinta');
+select t.ok((select count(*) from notifications where subject like 'Rezervacija atšaukta%' and body like 'Klientas ištrynė%')>=1, 'Restoranui paruoštas pranešimas apie atšaukimą');
+update reservations set during = tstzrange(now() - interval '400 days', now() - interval '399 days 22 hours'), contact_name='Senas Klientas' where id = :'h2';
+:AS_C1
+select t.err('select anonymize_old_reservations(365)', 'forbidden', 'Klientas negali vykdyti duomenų valymo');
+:AS_ADM
+select t.ok(anonymize_old_reservations(365) >= 1, 'Administratorius pašalino kontaktus iš senesnių nei 12 mėn. rezervacijų');
+:AS_PG
+select t.ok((select contact_name from reservations where id=:'h2') is null, 'Senos rezervacijos kontaktai pašalinti');
+select t.ok((select count(*) from reservations where id=:'h1' and contact_name is not null)=1, 'Naujesnės rezervacijos nepaliestos');
 \echo 'VISI TESTAI PRAĖJO'

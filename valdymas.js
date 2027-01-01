@@ -29,7 +29,53 @@ const VALD = (() => {
     'User already registered': 'Tokia paskyra jau yra. Prisijunkite.',
     'Password should be at least': 'Slaptažodis turi būti bent 6 simbolių.',
     'rate limit': 'Per daug bandymų. Palaukite kelias minutes.',
+    invalid_import: 'Kai kurios eilutės netinkamos. Patikrinkite pavadinimus (bent 2 raidės) ir kainas.',
+    empty_import: 'Nėra ką importuoti.',
+    import_too_large: 'Vienu kartu galima importuoti iki 500 patiekalų.',
+    'Could not find the function': 'Ši funkcija dar neįjungta. Supabase SQL Editor paleiskite failą supabase/migrations/0005_menu_and_privacy.sql.',
+    'image_url': 'Nuotraukos dar neįjungtos. Supabase SQL Editor paleiskite failą supabase/migrations/0005_menu_and_privacy.sql.',
+    'Bucket not found': 'Nuotraukų saugykla dar nesukurta. Supabase SQL Editor paleiskite failą supabase/migrations/0005_menu_and_privacy.sql.',
+    'exceeded the maximum allowed size': 'Nuotrauka per didelė.',
   });
+  const GROUPS = [[/užkand|sriub|salot|starter|snack|appet|šalti/i, 'starter'], [/desert|saldum|dessert|ledai/i, 'dessert'], [/gėrim|drink|kava|kavos|arbat|vyn|alus|alaus|kokteil|sult|limonad/i, 'drink'], [/pagrind|karšt|main|kepsn|pic|burger|makaron|pasta|patiekal/i, 'main']];
+  const PRICE = /^(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|eur|eurai)?$/i;
+  // Meniu tekstas -> patiekalai. Palaiko: „Pavadinimas; Kaina; Grupė; Aprašymas; Alergenai“ (Excel CSV, ; arba tabuliacija)
+  // ir laisvą tekstą: grupių antraštės, „Pavadinimas ..... 12,50 €“, aprašymas kitoje eilutėje.
+  function parseMenu(txt) {
+    let course = 'main', last = null; const ok = [], bad = [];
+    const cents = v => Math.round(parseFloat(String(v).replace(/\s*(€|eur|eurai)\s*$/i, '').replace(',', '.')) * 100);
+    txt.split(/\r?\n/).forEach((raw, n) => {
+      const line = raw.trim(); if (!line) return;
+      const cells = line.split(/\t|;|\|/).map(x => x.trim()).filter(Boolean);
+      if (cells.length >= 2) {
+        const p = cells.findIndex(c => PRICE.test(c));
+        if (p < 1) { if (/kain|price|pavadinim/i.test(line)) return; bad.push({ n: n + 1, line, why: 'Nerasta kaina' }); return; }
+        let rest = cells.slice(p + 1), c = course, first = 0;
+        if (p >= 2 && cells[0].length <= 25) { const g0 = GROUPS.find(([re]) => re.test(cells[0])); if (g0) { c = g0[1]; first = 1; } }
+        if (rest[0] && rest[0].length <= 25) { const g = GROUPS.find(([re]) => re.test(rest[0])); if (g) { c = g[1]; rest = rest.slice(1); } }
+        last = { name: cells.slice(first, p).join(' '), price_cents: cents(cells[p]), course: c, description: rest[0] || '', allergens: rest[1] ? rest[1].split(',').map(x => x.trim()).filter(Boolean) : [] };
+        ok.push(last); return;
+      }
+      const m = line.match(/^(.*?)[\s.…·_–—-]*(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|eur|eurai)?$/i);
+      if (m && m[1].trim().length >= 2) { last = { name: m[1].trim().replace(/[\s.…·_–—-]+$/, ''), price_cents: cents(m[2]), course, description: '', allergens: [] }; ok.push(last); return; }
+      const g = GROUPS.find(([re]) => re.test(line));
+      if (/:$/.test(line) || (line.length <= 40 && (g || line === line.toUpperCase()))) { if (g) course = g[1]; last = null; return; }
+      if (last && !last.description) { last.description = line.slice(0, 500); return; }
+      bad.push({ n: n + 1, line, why: 'Nerasta kaina' });
+    });
+    ok.forEach(i => { if (i.name.length < 2 || i.name.length > 200 || !(i.price_cents >= 0 && i.price_cents <= 100000)) i.err = 'Patikrinkite pavadinimą ir kainą'; });
+    return { ok: ok.filter(i => !i.err), bad: bad.concat(ok.filter(i => i.err).map(i => ({ line: i.name + ' ' + i.price_cents / 100, why: i.err }))) };
+  }
+  async function imgCap() { if (V.img === undefined) { const r = await SB.from('menu_items').select('image_url').limit(1); V.img = !r.error; } return V.img; }
+  function shrink(file, max = 1200) { // sumažina nuotrauką naršyklėje: greičiau įkeliama, mažiau vietos
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file), im = new Image();
+      im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); c.toBlob(b => b ? res(b) : rej(new Error('Nepavyko paruošti nuotraukos')), 'image/jpeg', 0.82); };
+      im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Šio failo nepavyko atidaryti kaip nuotraukos')); };
+      im.src = url;
+    });
+  }
 
   // ---------- pagalbinės ----------
   const app = () => $('app');
@@ -194,7 +240,7 @@ const VALD = (() => {
       <label>Data<input type="date" value="${d0}" onchange="VALD.setDay(this.value)"></label>
       <button aria-label="Kita diena" onclick="VALD.shift(1)">›</button>
       <button onclick="VALD.setDay('${today()}')">Šiandien</button>
-      <button class="${V.week ? '' : 'on'}" onclick="VALD.week(false)">Diena</button><button class="${V.week ? 'on' : ''}" onclick="VALD.week(true)">Savaitė</button></div>
+      <button class="${V.week ? '' : 'on'}" onclick="VALD.week(false)">Diena</button><button class="${V.week ? 'on' : ''}" onclick="VALD.week(true)">Savaitė</button><button onclick="window.print()">Spausdinti</button></div>
       ${days.map(d => { const l = list.filter(x => dV(x.start) === d); const g = l.filter(active).reduce((s, x) => s + x.party_size, 0);
         return `<h3>${d}${l.length ? `, svečių: ${g}` : ''}</h3>${l.map(x => resRow(x)).join('') || '<p class="m">Rezervacijų nėra.</p>'}`; }).join('')}`;
   }
@@ -204,7 +250,7 @@ const VALD = (() => {
     const list = await loadRes(vTime(today()), vTime(addDays(today(), 1)));
     watchNew(list, quiet);
     const ords = list.filter(active).flatMap(x => x.fo.map(o => ({ x, o }))).sort((a, b) => new Date(items(a.o)[0].serve_at) - new Date(items(b.o)[0].serve_at));
-    $('vt').innerHTML = `<p class="m">Šiandienos išankstiniai užsakymai pagal patiekimo laiką.</p>` + (ords.map(({ x, o }) => {
+    $('vt').innerHTML = `<div class="row"><p class="m" style="flex:1">Šiandienos išankstiniai užsakymai pagal patiekimo laiką.</p><button onclick="window.print()">Spausdinti</button></div>` + (ords.map(({ x, o }) => {
       const groups = {}; items(o).forEach(i => { (groups[tV(i.serve_at)] = groups[tV(i.serve_at)] || []).push(i); });
       return `<div class="kc ${o.status}"><div class="vhead"><div><b>${tV(x.start)}</b> ${x.dining_tables ? esc(x.dining_tables.label) : ''}, ${esc(x.contact_name || 'Svečias')}, svečių: ${x.party_size}${x.status === 'pending' ? ' <span class="badge">Rezervacija dar nepatvirtinta</span>' : ''}</div><span class="badge">${OST[o.status]}</span></div>
         ${x.note ? `<p class="err">Pastaba: ${esc(x.note)}</p>` : ''}
@@ -282,12 +328,63 @@ const VALD = (() => {
 
   // ---------- Meniu ----------
   async function menu() {
-    const { data, error } = await SB.from('menus').select('id,name,menu_items(id,name,description,price_cents,course,allergens,available)').eq('restaurant_id', V.rid).order('name');
+    const img = await imgCap();
+    const { data, error } = await SB.from('menus').select(`id,name,menu_items(id,name,description,price_cents,course,allergens,available${img ? ',image_url' : ''})`).eq('restaurant_id', V.rid).order('name');
     if (error) throw error;
     const all = data.flatMap(m => m.menu_items || []);
-    $('vt').innerHTML = `<p class="m">Klientai gali užsakyti tik pažymėtus „Galima užsakyti“ patiekalus.</p>` +
-      COURSES.map(([c, n]) => { const l = all.filter(i => i.course === c).sort((a, b) => a.name.localeCompare(b.name)); return l.length ? `<h3>${n}</h3>` + l.map(i => `<div class="row ed"><label class="grow">Pavadinimas<input id="mn-${i.id}" value="${esc(i.name)}"></label><label>Kaina, €<input id="mp-${i.id}" type="text" inputmode="decimal" size="7" value="${(i.price_cents / 100).toFixed(2).replace('.', ',')}"></label><label class="chk"><input type="checkbox" id="ma-${i.id}" ${i.available ? 'checked' : ''}> Galima užsakyti</label><button onclick="VALD.saveItem('${i.id}')">Išsaugoti</button><button onclick="VALD.delItem('${i.id}')">Ištrinti</button>${i.allergens && i.allergens.length ? `<small class="full">Alergenai: ${esc(i.allergens.join(', '))}</small>` : ''}</div>`).join('') : ''; }).join('') +
+    $('vt').innerHTML = (img ? '' : `<p class="err">Nuotraukoms ir meniu importui Supabase SQL Editor paleiskite failą supabase/migrations/0005_menu_and_privacy.sql.</p>`) +
+      `<details class="imp"${all.length ? '' : ' open'}><summary><b>Importuoti visą meniu</b></summary>
+        <p class="m">Įklijuokite savo meniu tekstą arba įkelkite Excel failą (išsaugotą kaip CSV). Tinka abu būdai:</p>
+        <pre class="m">Užkandžiai:\nBurata su pomidorais 9,50 €\nSu baziliku ir alyvuogių aliejumi\n\nPavadinimas; Kaina; Grupė; Aprašymas; Alergenai\nCepelinai; 12,50; Pagrindiniai; Su spirgučiais; pienas</pre>
+        <textarea id="imt" rows="8" style="width:100%" placeholder="Įklijuokite meniu čia"></textarea>
+        <div class="row"><label>arba failas<input type="file" id="imf" accept=".csv,.txt,text/csv,text/plain" onchange="VALD.importFile(this)"></label><button onclick="VALD.importPreview()">Peržiūrėti</button></div>
+        <div id="imp"></div></details>
+      <p class="m">Klientai gali užsakyti tik pažymėtus „Galima užsakyti“ patiekalus.</p>` +
+      COURSES.map(([c, n]) => { const l = all.filter(i => i.course === c).sort((a, b) => a.name.localeCompare(b.name)); return l.length ? `<h3>${n}</h3>` + l.map(i => `<div class="row ed">
+        ${img ? `<div class="ph">${i.image_url ? `<img src="${esc(i.image_url)}" alt="" loading="lazy">` : '<span>Nėra nuotraukos</span>'}</div>` : ''}
+        <label class="grow">Pavadinimas<input id="mn-${i.id}" value="${esc(i.name)}"></label><label>Kaina, €<input id="mp-${i.id}" type="text" inputmode="decimal" size="7" value="${(i.price_cents / 100).toFixed(2).replace('.', ',')}"></label>
+        <label class="chk"><input type="checkbox" id="ma-${i.id}" ${i.available ? 'checked' : ''}> Galima užsakyti</label>
+        <label class="grow full">Aprašymas<input id="md-${i.id}" value="${esc(i.description || '')}"></label>
+        <button onclick="VALD.saveItem('${i.id}')">Išsaugoti</button>
+        ${img ? `<label class="btn">Nuotrauka<input type="file" accept="image/*" hidden onchange="VALD.photo('${i.id}',this)"></label>${i.image_url ? `<button onclick="VALD.unphoto('${i.id}')">Pašalinti nuotrauką</button>` : ''}` : ''}
+        <button onclick="VALD.delItem('${i.id}')">Ištrinti</button>${i.allergens && i.allergens.length ? `<small class="full">Alergenai: ${esc(i.allergens.join(', '))}</small>` : ''}</div>`).join('') : ''; }).join('') +
       `<h3>Naujas patiekalas</h3><div class="row ed"><label class="grow">Pavadinimas<input id="nn"></label><label>Kaina, €<input id="np" type="text" inputmode="decimal" size="7" placeholder="12,50"></label><label>Grupė<select id="nc">${COURSES.map(([c, n]) => `<option value="${c}">${n}</option>`).join('')}</select></label><label class="grow">Alergenai (per kablelį)<input id="nl" placeholder="pienas, glitimas"></label><label class="grow">Aprašymas<input id="nd"></label><button class="p" onclick="VALD.addItem()">Pridėti</button></div>`;
+  }
+  function importFile(inp) {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    if (f.size > 1e6) return toast('Failas per didelis (daugiausia 1 MB teksto).');
+    const r = new FileReader(); r.onload = () => { $('imt').value = String(r.result); importPreview(); }; r.readAsText(f, 'utf-8');
+  }
+  function importPreview() {
+    const { ok, bad } = parseMenu($('imt').value); V.imp = ok; const gn = Object.fromEntries(COURSES);
+    $('imp').innerHTML = (ok.length ? `<p><b>Bus įkelta patiekalų: ${ok.length}</b></p>` + ok.map(i => `<div class="line"><span>${gn[i.course]}: <b>${esc(i.name)}</b>${i.description ? `<br><small>${esc(i.description)}</small>` : ''}${i.allergens.length ? `<br><small>Alergenai: ${esc(i.allergens.join(', '))}</small>` : ''}</span><span>${eur(i.price_cents)}</span></div>`).join('') : '<p class="err">Neradau nė vieno patiekalo su kaina.</p>') +
+      (bad.length ? `<p class="err">Neįkelsiu ${bad.length} eil.:</p>` + bad.slice(0, 20).map(b => `<div class="line"><small>${b.n ? b.n + '. ' : ''}${esc(b.line)}</small><small>${b.why}</small></div>`).join('') : '') +
+      (ok.length ? `<p><button class="p" onclick="VALD.importRun()">Įkelti ${ok.length} patiekalų</button></p>` : '');
+  }
+  async function importRun() {
+    if (!V.imp || !V.imp.length) return;
+    const { data, error } = await SB.rpc('import_menu', { p_r: V.rid, p_items: V.imp });
+    if (error) return toast(lterr(error));
+    V.imp = null; toast(`Įkelta patiekalų: ${data}.`); render();
+  }
+  async function photo(id, inp) {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    if (f.size > 25e6) return toast('Failas per didelis.');
+    toast('Įkeliama nuotrauka…');
+    try {
+      const blob = await shrink(f), path = `${V.rid}/${id}-${Date.now()}.jpg`;
+      const up = await SB.storage.from('menu-photos').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+      if (up.error) throw up.error;
+      const url = SB.storage.from('menu-photos').getPublicUrl(path).data.publicUrl;
+      const { error } = await SB.from('menu_items').update({ image_url: url }).eq('id', id); if (error) throw error;
+      toast('Nuotrauka įkelta.'); render();
+    } catch (e) { toast(lterr(e)); }
+  }
+  async function unphoto(id) {
+    const { data } = await SB.from('menu_items').select('image_url').eq('id', id).maybeSingle();
+    const { error } = await SB.from('menu_items').update({ image_url: null }).eq('id', id); if (error) return toast(lterr(error));
+    const m = data && data.image_url && data.image_url.match(/\/menu-photos\/(.+)$/); if (m) SB.storage.from('menu-photos').remove([decodeURIComponent(m[1])]).catch(() => {});
+    toast('Nuotrauka pašalinta.'); render();
   }
   async function menuId() {
     const { data } = await SB.from('menus').select('id').eq('restaurant_id', V.rid).limit(1);
@@ -307,7 +404,7 @@ const VALD = (() => {
   async function saveItem(id) {
     const name = $('mn-' + id).value.trim(), price = Math.round(parseFloat(String($('mp-' + id).value).replace(',', '.')) * 100);
     if (!name || !(price >= 0)) return toast('Patikrinkite pavadinimą ir kainą.');
-    const { error } = await SB.from('menu_items').update({ name, price_cents: price, available: $('ma-' + id).checked }).eq('id', id);
+    const { error } = await SB.from('menu_items').update({ name, price_cents: price, available: $('ma-' + id).checked, description: ($('md-' + id) ? $('md-' + id).value.trim() : '') || null }).eq('id', id);
     if (error) return toast(lterr(error)); toast('Išsaugota.'); render();
   }
   async function delItem(id) {
@@ -381,10 +478,17 @@ const VALD = (() => {
       <div class="line"><span>Išankstiniai užsakymai per 30 d.</span><span>${eur(s.preorders_30d_cents || 0)}</span></div>
       <div class="line"><span>Registruoti vartotojai / klientai be registracijos</span><span>${s.registered_users} / ${s.guest_customers}</span></div>
       <div class="line"><span>Neišsiųsti el. laiškai (siuntimas dar neprijungtas)</span><span>${s.unsent_emails}</span></div>
+      <p><button onclick="VALD.anonymize()">Pašalinti kontaktus iš senesnių nei 12 mėn. rezervacijų</button></p>
       <h3>Restoranų partneriai</h3>
       ${pr.data.map(p => `<div class="rv"><div><b>${esc(p.name)}</b>${p.is_test ? ' <span class="badge">TEST</span>' : ''}<br><small>${esc(p.address || 'adresas nenurodytas')}, savininkas: ${esc(p.owner_email || 'nenurodytas')}, užklausa ${dV(p.requested_at)}</small><br><small>${PST[p.status]}${p.reservations_enabled ? ', rezervacijos įjungtos' : ''}</small></div>
         <div class="acts">${p.status !== 'approved' ? `<button class="p" onclick="VALD.setPartner('${p.restaurant_id}','approved')">Patvirtinti</button>` : ''}${p.status === 'pending' ? `<button onclick="VALD.setPartner('${p.restaurant_id}','rejected')">Atmesti</button>` : ''}${p.status === 'approved' ? `<button onclick="VALD.setPartner('${p.restaurant_id}','suspended')">Sustabdyti</button>` : ''}</div></div>`).join('') || '<p class="m">Registracijų dar nėra.</p>'}
       <h3>Paskutiniai veiksmai</h3>${(s.recent || []).map(x => `<div class="line"><span>${esc(x.action)}</span><span>${dV(x.at)} ${tV(x.at)}</span></div>`).join('') || '<p class="m">Nėra.</p>'}`;
+  }
+  async function anonymize() {
+    if (!confirm('Pašalinti vardus, telefonus ir pastabas iš rezervacijų, kurios įvyko daugiau nei prieš 12 mėnesių?')) return;
+    const { data, error } = await SB.rpc('anonymize_old_reservations', { p_days: 365 });
+    if (error) return toast(lterr(error));
+    toast(`Išvalyta rezervacijų: ${data}.`); admin($('admx'));
   }
   async function setPartner(id, st) {
     const q = { approved: 'Patvirtinti šį restoraną?', rejected: 'Atmesti registraciją?', suspended: 'Sustabdyti restoraną? Jo rezervacijos internetu bus išjungtos.' }[st];
@@ -398,7 +502,7 @@ const VALD = (() => {
   if (/access_token|type=signup|type=recovery/.test(location.hash)) setTimeout(() => { go('kit'); }, 400);
 
   return {
-    show, signIn, signUp, signOut, claim, admin, setPartner, respond, cancel, order, saveTable, delTable, block, unblock, saveHours, addClosure, delClosure, addItem, saveItem, delItem, saveSet,
+    show, signIn, signUp, signOut, claim, admin, setPartner, anonymize, respond, cancel, order, saveTable, delTable, block, unblock, saveHours, addClosure, delClosure, addItem, saveItem, delItem, saveSet, importFile, importPreview, importRun, photo, unphoto, parseMenu,
     tabTo: k => { V.tab = k; show(); },
     rest: id => { V.rid = id; V.seen = null; show(); },
     setDay: d => { if (d) { V.day = d; render(); } },
