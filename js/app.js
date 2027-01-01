@@ -526,7 +526,7 @@ async function placeMenu(r, i, focus) {
 }
 function menuHTML(secs, m, focus) {
   const box = $('pmenu'); if (!box) return;
-  const all = secs.flatMap(s => s.items), priced = all.filter(x => x.p != null), ps = priced.map(x => x.p);
+  const all = secs.flatMap(s => s.items), priced = all.filter(x => x.p != null || (x.pv && x.pv.length)), ps = priced.flatMap(x => x.p != null ? [x.p] : x.pv.map(v => v.p)).filter(v => v != null);
   const srcs = (m.sources || []);
   const fx = focus ? norm(focus) : '';
   box.innerHTML = `<header><h2>Meniu</h2><span class="m">${num(all.length)} ${all.length % 10 === 1 && all.length % 100 !== 11 ? 'patiekalas' : 'patiekalų'}${ps.length ? `, ${eu(Math.min(...ps))}–${eu(Math.max(...ps))}` : ''}</span></header>
