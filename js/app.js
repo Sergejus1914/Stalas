@@ -47,7 +47,7 @@ const R = [];
 let view = 'home', PID = null, demo = 0, B = null, tk = null, IMGOK = false;
 const f = { d: '', t: '19:00', g: 2 }; f.d = day(new Date(Date.now() + 864e5)); // rezervacijos data, laikas, svečiai
 const F = { q: '', cat: '', cg: '', lvl: '', dis: '', sort: 'rec', feats: new Set() }; // paieška ir filtrai
-let CITIES = [], CITY = null, LIM = 40, MI = {}, DISH = [], MENU = {}, PART = null, area = null;
+let CITIES = [], CITY = null, LIM = 40, MI = {}, MIP = {}, DH = {}, DISH = [], MENU = {}, PART = null, area = null, WHERE = null;
 let IMP = null, ERR = [], at = 0, lastTry = 0;
 const SV = { map: 'tikrinama', data: 'tikrinama', sb: '' };
 const load = () => { try { return JSON.parse(localStorage.stalas3) || { b: [], off: {}, cl: [], ver: {} }; } catch (e) { return { b: [], off: {}, cl: [], ver: {} }; } };
@@ -177,7 +177,7 @@ function ingest(raw, city) {
   });
   IMP = s; at = raw.t; SV.data = 'veikia (' + raw.ep + ')';
 }
-function attachMenu(r) { const m = MI[r.id]; r.mi = m || null; r.lvl = m && m.lvl || 0; r.dh = m ? norm(DISH.filter(x => x[0] === r.id).map(x => x[1]).join(' | ')) : ''; }
+function attachMenu(r) { const k = MIP[r.id] || (MI[r.id] ? r.id : null), m = k ? MI[k] : null; r.mk = m ? k : null; r.mi = m || null; r.lvl = m && m.lvl || 0; r.dh = m ? (DH[k] || '') : ''; }
 async function getJSON(u) { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
 let cityLoading = null;
 async function loadCity(slug, quiet) {
@@ -192,8 +192,9 @@ async function loadCity(slug, quiet) {
 }
 function retry() { if (Date.now() - lastTry < 5000) return note('Palaukite kelias sekundes ir bandykite dar kartą.'); lastTry = Date.now(); if (!CITIES.length) location.reload(); else loadCity(CITY ? CITY.s : 'vilnius'); }
 async function loadMenus() {
-  try { const j = await getJSON('data/menus/index.json'); MI = j.menus || {}; } catch (e) { MI = {}; }
+  try { const j = await getJSON('data/menus/index.json'); MI = j.menus || {}; MIP = j.places || {}; } catch (e) { MI = {}; MIP = {}; }
   if (Object.keys(MI).length) { try { DISH = await getJSON('data/menus/dishes.json'); } catch (e) { DISH = []; } }
+  DH = {}; DISH.forEach(d => { DH[d[0]] = (DH[d[0]] || '') + ' | ' + norm(d[1] + ' ' + (d[3] || '')); });
   R.forEach(r => { attachMenu(r); mkH(r); });
 }
 async function loadPartners() {
@@ -246,8 +247,8 @@ function found() {
 }
 function dishHits(limit = 8) {
   const words = qwords(); if (!words.length || !DISH.length) return [];
-  const ids = new Set(R.filter(r => r.mi && passes(r)).map(r => r.id)), out = [];
-  for (const d of DISH) { if (!ids.has(d[0])) continue; const n = norm(d[1]); if (words.every(w => n.includes(w))) { out.push(d); if (out.length >= limit) break; } }
+  const byKey = {}; R.forEach(r => { if (r.mk && passes(r) && !byKey[r.mk]) byKey[r.mk] = r; }); const out = [];
+  for (const d of DISH) { const r = byKey[d[0]]; if (!r) continue; const n = norm(d[1] + ' ' + (d[3] || '')); if (words.every(w => n.includes(w))) { out.push([r.id, d[1], d[2], r, d[3] && !words.every(w => norm(d[1]).includes(w)) ? d[3] : '']); if (out.length >= limit) break; } }
   return out;
 }
 const activeCount = () => (F.cat ? 1 : 0) + (F.cg ? 1 : 0) + (F.lvl ? 1 : 0) + (F.dis ? 1 : 0) + F.feats.size + (F.sort !== 'rec' ? 1 : 0);
@@ -350,7 +351,7 @@ function renderHome() {
   const l = found(), act = F.q || activeCount() || area, dishes = F.q ? dishHits() : [];
   let h = '';
   if (!act && view === 'home') h += curated();
-  if (dishes.length) h += `<section class="sec"><header><h2>Patiekalai</h2><p>Iš surinktų meniu</p></header><div class="dishes">${dishes.map(d => { const r = R.find(x => x.id === d[0]); return `<a class="dh" href="#/vieta/${encodeURIComponent(d[0])}?p=${encodeURIComponent(d[1])}"><b>${esc(d[1])}</b><small>${r ? r.n + (r.dist ? ', ' + r.dist : '') : ''}</small><span class="pr ${d[2] == null ? 'nc' : ''}">${d[2] == null ? 'Kaina nepatvirtinta' : eur(d[2])}</span></a>`; }).join('')}</div></section>`;
+  if (dishes.length) h += `<section class="sec"><header><h2>Patiekalai</h2><p>Iš surinktų meniu</p></header><div class="dishes">${dishes.map(d => { const r = d[3]; return `<a class="dh" href="#/vieta/${encodeURIComponent(d[0])}?p=${encodeURIComponent(d[1])}"><b>${d[4] ? esc(d[4]) + ': ' : ''}${esc(d[1])}</b><small>${r ? r.n + (r.dist ? ', ' + r.dist : '') : ''}</small><span class="pr ${d[2] == null ? 'nc' : ''}">${d[2] == null ? 'Kaina nepatvirtinta' : eur(d[2])}</span></a>`; }).join('')}</div></section>`;
   h += `<section class="sec" id="all"><header><h2>${act ? 'Rezultatai' : 'Visos vietos'}</h2><p>${num(l.length)} ${l.length % 10 === 1 && l.length % 100 !== 11 ? 'vieta' : 'vietų'}${area ? ', pasirinktoje žemėlapio vietovėje' : ''}</p></header>`;
   if (!l.length) h += `<div class="empty"><h3>Nieko nerasta</h3><p>${F.q ? `Pagal „${esc(F.q)}“ ` : ''}${activeCount() ? 'su pasirinktais filtrais ' : ''}vietų ${esc(inCity(CITY.n))} nėra.</p><div class="row">${activeCount() || area ? '<button class="p" onclick="clearFilters();renderHome()">Išvalyti filtrus</button>' : ''}${F.q ? '<button onclick="$(\'q\').value=\'\';F.q=\'\';renderHome()">Išvalyti paiešką</button>' : ''}<button onclick="cityPick()">Pasirinkti kitą miestą</button></div></div>`;
   else h += l.slice(0, LIM).map(({ r, i }) => row(r, i)).join('') + (l.length > LIM ? `<button class="more" onclick="LIM+=60;renderHome()">Rodyti daugiau (${num(l.length - LIM)})</button>` : '');
@@ -460,7 +461,8 @@ function renderPlace() {
   const i = R.findIndex(x => x.id === pid || x.sid === pid);
   if (i < 0) {
     if (cityLoading || !CITY) { el.innerHTML = '<p class="count">Kraunama…</p>'; return; }
-    const m = MI[pid]; if (m && m.c && CITY.s !== m.c) { el.innerHTML = '<p class="count">Kraunama…</p>'; loadCity(m.c); return; }
+    if (!WHERE) { el.innerHTML = '<p class="count">Kraunama…</p>'; getJSON('data/where.json').then(w => { WHERE = w; renderPlace(); }).catch(() => { WHERE = {}; renderPlace(); }); return; }
+    const cs = Object.keys(WHERE).find(k => WHERE[k].includes(pid)); if (cs && CITY.s !== cs) { el.innerHTML = '<p class="count">Kraunama…</p>'; loadCity(cs); return; }
     el.innerHTML = `<div class="empty"><h2>Vieta nerasta</h2><p>Galbūt ji yra kitame mieste arba nebeveikia.</p><div class="row"><button class="p" onclick="go('home')">Į pradžią</button><button onclick="cityPick()">Pasirinkti miestą</button></div></div>`; return;
   }
   const r = R[i], s = ohStatus(r), dd = ohParse(r.oh), n = NOW();
@@ -517,7 +519,7 @@ async function placeMenu(r, i, focus) {
       return menuHTML(secs, { partner: 1, name: r.n }, focus); }
   }
   if (r.mi) {
-    try { const m = MENU[r.id] || (MENU[r.id] = await getJSON('data/menus/' + encodeURIComponent(r.id) + '.json')); if (!$('pmenu') || R[i] !== r) return; return menuHTML(m.sections, m, focus); }
+    try { const m = MENU[r.mk] || (MENU[r.mk] = await getJSON('data/menus/' + encodeURIComponent(r.mk) + '.json')); if (!$('pmenu') || R[i] !== r) return; return menuHTML(m.sections, m, focus); }
     catch (e) { box.innerHTML = `<header><h2>Meniu</h2></header><p class="err">Meniu įkelti nepavyko. Patikrinkite interneto ryšį.</p>`; return; }
   }
   box.innerHTML = `<header><h2>Meniu</h2></header><div class="mnote">${r.menu ? `Šio restorano meniu dar nesurinkome. Meniu galite peržiūrėti <a href="${esc(r.menu)}" target="_blank" rel="noopener">restorano svetainėje</a>.` : r.web ? `Šio restorano meniu dar nesurinkome. Naujausią meniu rasite <a href="${esc(r.web)}" target="_blank" rel="noopener">restorano svetainėje</a>.` : 'Šio restorano meniu dar nesurinkome, o oficiali svetainė nenurodyta.'} Meniu skelbiame tik iš oficialių restorano šaltinių.</div>`;
@@ -621,10 +623,10 @@ function adm() {
   db = load(); const X = R.filter(r => r.ext), by = {}, ct = {}, row2 = (a, b) => `<div class="line"><span>${a}</span><span>${b}</span></div>`, no = k => X.filter(r => !r[k]).length, t = IMP;
   X.forEach(r => { if (r.dist) by[r.dist] = (by[r.dist] || 0) + 1; ct[r.cat] = (ct[r.cat] || 0) + 1; });
   const L2 = X.filter(r => norm(r.n + ' ' + r.a + ' ' + r.dist).includes(norm(F.aq || ''))).slice(0, 100);
-  const nm = Object.keys(MI).length, nd = DISH.length;
+  const nm = Object.keys(MI).length, nd = DISH.length, np = Object.keys(MIP).length;
   $('app').innerHTML = `<h2>Administratorius</h2><div id="admx"><p class="m">Kraunama…</p></div>
   <h3>Paslaugos</h3>${row2('Žemėlapio plytelės', esc(SV.map))}${row2('Vietų duomenys', esc(SV.data))}${row2('Rezervacijų duomenų bazė (Supabase)', esc(SV.sb || 'tikrinama'))}${row2('Duomenų failas sukurtas', at ? new Date(at).toLocaleString('lt-LT') : 'dar nebuvo')}${ERR.length ? row2('Klaidos', esc(ERR.join('; '))) : ''}<p><button onclick="retry()">Įkelti duomenis iš naujo</button></p>
-  <h3>Visa Lietuva</h3>${row2('Vietų iš viso', num(CITIES.reduce((s, c) => s + c.k, 0)))}${row2('Miestų sąraše', CITIES.length - 1)}${row2('Surinkti meniu', num(nm))}${row2('Patiekalų su šaltiniu', num(nd))}${row2('Patiekalų su patvirtinta kaina', num(DISH.filter(d => d[2] != null).length))}
+  <h3>Visa Lietuva</h3>${row2('Vietų iš viso', num(CITIES.reduce((s, c) => s + c.k, 0)))}${row2('Miestų sąraše', CITIES.length - 1)}${row2('Surinkti meniu', num(nm))}${row2('Vietų su meniu', num(np))}${row2('Patiekalų su šaltiniu', num(nd))}${row2('Patiekalų su patvirtinta kaina', num(DISH.filter(d => d[2] != null).length))}
   <h3>${esc(CITY ? CITY.n : '')}: OpenStreetMap duomenys</h3>${t ? row2('Įrašų faile', t.raw) + row2('Pašalinta dublikatų', t.dup) + row2('Rodoma vietų', t.ok) + row2('OpenStreetMap duomenų data', esc((t.base || '').slice(0, 10))) + row2('Šaltinis', 'OpenStreetMap contributors, ODbL') + row2('Serveris', esc(t.ep)) : '<p class="m">Duomenų dar nėra.</p>'}
   <h3>Trūkstama informacija (iš ${X.length})</h3>${row2('Su gatve ir namo numeriu', X.length - no('a'))}${row2('Be adreso', no('a'))}${row2('Be darbo laiko', no('oh'))}${row2('Be svetainės', no('web'))}${row2('Be telefono', no('ph'))}${row2('Be virtuvės tipo', no('cu'))}${row2('Be meniu', X.filter(r => !r.mi).length)}
   <h3>Pagal kategoriją</h3>${Object.entries(ct).sort((a, b) => b[1] - a[1]).map(([k, v]) => row2(k, v)).join('')}

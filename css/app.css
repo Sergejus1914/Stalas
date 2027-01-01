@@ -19,7 +19,7 @@
   --sea:#9cc6e2;--sea-t:#1b2a35;--coffee:#dcc1a3;--coffee-t:#33281e;--warn:#f0b35c;--bad:#ff8a80;--float:0 10px 30px rgb(0 0 0 / 50%)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top-h) + 72px)}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);font-feature-settings:"kern";-webkit-font-smoothing:antialiased;
+body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);font-feature-settings:"kern";-webkit-font-smoothing:antialiased;
   padding:0 env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0)}
 a{color:var(--beet);text-underline-offset:.18em}a:hover{color:var(--beet-2)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;letter-spacing:-.005em}
@@ -227,7 +227,7 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer;color:var(--ink)
   #nav button{flex:1 0 64px;flex-direction:column;gap:3px;font-size:11.5px;font-weight:650;min-height:56px;padding:4px 2px;border-radius:12px}
   #nav button svg{display:block}#nav button.on{background:transparent}
   #nav button.demo{flex:0 0 64px;margin:0;border:0}#nav button.demo.on{background:var(--beet-t)}#nav .dl{display:none}
-  #stage{grid-template-columns:1fr;padding:0 16px 30px}
+  #stage{grid-template-columns:minmax(0,1fr);padding:0 16px 30px}
   .wrap{padding:0 16px}#chips{padding:4px 16px 2px}
   #mapw{display:none}
   #hero{padding:24px 0 0}
@@ -240,8 +240,8 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer;color:var(--ink)
   body.map #chips{position:fixed;left:0;right:0;top:calc(var(--top-h) + env(safe-area-inset-top,0px) + 74px);z-index:30;background:var(--paper);padding-bottom:10px;max-width:none}
   body.map #prev{left:0;right:0;bottom:0;width:100%;max-height:72%;border-radius:22px 22px 0 0}
   body.place #maptoggle,body.app #maptoggle{display:none}
-  .pgrid{grid-template-columns:1fr;gap:10px}.aside{position:static}
-  .phead{grid-template-columns:1fr;gap:12px}.phead .mono{width:64px;height:64px;font-size:30px;border-radius:18px}
+  .pgrid{grid-template-columns:minmax(0,1fr);gap:10px}.aside{position:static}
+  .phead{grid-template-columns:minmax(0,1fr);gap:12px}.phead .mono{width:64px;height:64px;font-size:30px;border-radius:18px}
   #place{padding:10px 16px 40px}
   .rail{grid-auto-columns:minmax(240px,78%)}
   dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92dvh;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px))}
