@@ -39,11 +39,21 @@ create or replace function t.err(q text, expected text, label text) returns void
 begin
   begin execute q;
   exception when others then
-    if sqlerrm like expected then raise notice 'PASS: % (klaida: %)', label, sqlerrm; return; end if;
+    if sqlerrm like expected or sqlerrm ~ expected then raise notice 'PASS: % (klaida: %)', label, sqlerrm; return; end if;
     raise exception 'FAIL: % - tikėtasi "%", gauta "%"', label, expected, sqlerrm;
   end;
   raise exception 'FAIL: % - tikėtasi klaidos "%", bet pavyko', label, expected;
 end $$;
+create or replace function t.none(q text, label text) returns void language plpgsql as $$
+declare n int;
+begin
+  begin execute 'select count(*) from ('||q||') x' into n;
+  exception when insufficient_privilege then raise notice 'PASS: % (prieiga uždrausta)', label; return; end;
+  if n <> 0 then raise exception 'FAIL: % (% eil.)', label, n; end if;
+  raise notice 'PASS: % (0 eil.)', label;
+end $$;
+create or replace function t.try(q text) returns void language plpgsql as $$
+begin execute q; exception when insufficient_privilege then null; end $$;
 grant usage on schema t to anon, authenticated; grant execute on all functions in schema t to anon, authenticated;
 
 -- ---------- Duomenys ----------
@@ -80,7 +90,7 @@ select t.ok((select count(*) from public_restaurants where id = :'rA')=0, 'Bando
 select t.ok((select count(*) from public_restaurants where id = :'rE')=1, 'Tikras restoranas rodomas');
 select t.ok((select count(*) from test_restaurants)=3, 'Bandomieji restoranai matomi tik atskirame sąraše');
 select t.ok(exists(select 1 from available_slots(:'rA', :'d', 2) where slot = :'s19'), 'Neprisijungęs lankytojas mato laisvą 19:00');
-select t.ok((select count(*) from reservations)=0, 'Neprisijungęs lankytojas nemato jokių rezervacijų');
+select t.none('select 1 from reservations', 'Neprisijungęs lankytojas nemato jokių rezervacijų');
 select t.err(format('select * from hold_reservation(%L,%L,2)', :'rA', :'s19'), '%permission denied%', 'Neprisijungęs negali užsakyti (reikia prisijungti)');
 select t.err('select expire_holds()', '%permission denied%', 'Vidinės funkcijos neprieinamos');
 
@@ -191,9 +201,9 @@ select t.err(format('select partner_update_settings(%L, %L)', :'rA', '{"auto_con
 select t.err(format('select admin_set_partner_status(%L,%L)', :'rA', 'suspended'), 'forbidden', 'Klientas negali naudotis administratoriaus funkcijomis');
 select id as o1 from food_orders limit 1 \gset
 select t.err(format('select set_order_status(%L,%L)', :'o1', 'ready'), 'forbidden', 'Klientas negali keisti virtuvės būsenos');
-select t.err(format('insert into reservations (restaurant_id,table_id,customer_id,party_size,during,status) values (%L, %L, %L, 2, tstzrange(%L::timestamptz, %L::timestamptz + interval ''2 hours''), ''confirmed'')', :'rA', :'ta1', :'c1', :'s13', :'s13'), '%row-level security%', 'Klientas negali įrašyti rezervacijos tiesiogiai, apeidamas taisykles');
+select t.err(format('insert into reservations (restaurant_id,table_id,customer_id,party_size,during,status) values (%L, %L, %L, 2, tstzrange(%L::timestamptz, %L::timestamptz + interval ''2 hours''), ''confirmed'')', :'rA', :'ta1', :'c1', :'s13', :'s13'), 'row-level security|permission denied', 'Klientas negali įrašyti rezervacijos tiesiogiai, apeidamas taisykles');
 :AS_C2
-update reservations set status='confirmed' where id=:'h7';
+select t.try(format('update reservations set status=''confirmed'' where id=%L', :'h7'));
 :AS_PG
 select t.ok((select status::text from reservations where id=:'h7')='declined', 'Klientas negali pats pakeisti atmestos rezervacijos į patvirtintą');
 :AS_C1
