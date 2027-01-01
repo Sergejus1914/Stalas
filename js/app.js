@@ -534,8 +534,8 @@ function menuHTML(secs, m, focus) {
     ${secs.length > 1 ? `<nav class="mcats" aria-label="Meniu skyriai">${secs.map((s, k) => `<button class="chip" onclick="document.getElementById('ms${k}').scrollIntoView({behavior:'smooth'})">${esc(s.name)}</button>`).join('')}</nav>` : ''}
     ${secs.map((s, k) => `<section class="msec" id="ms${k}"><h3>${esc(s.name)}</h3>${s.items.map(it => {
       const hit = fx && norm(it.n) === fx;
-      const price = it.pv && it.pv.length ? it.pv.map(v => `${esc(v.l)} ${v.p == null ? '–' : eu(v.p)}`).join(' / ') : it.p == null ? 'Kaina nepatvirtinta' : eu(it.p);
-      const meta = [it.s ? `<span class="tag">${esc(it.s)}</span>` : '', it.a ? `<span class="tag">Alergenai: ${esc(it.a)}</span>` : '', it.st === 'conflict' ? `<span class="tag warn">Šaltiniuose kaina skiriasi${it.alt ? ': ' + it.alt.map(x => eu(x)).join(', ') : ''}</span>` : ''].join('');
+      const price = it.pv && it.pv.length ? it.pv.map(v => `${v.l ? esc(v.l) + ' ' : ''}${v.p == null ? '–' : eu(v.p)}`).join(' / ') : it.p == null ? 'Kaina nepatvirtinta' : (it.from ? 'nuo ' : '') + eu(it.p);
+      const meta = [it.s ? `<span class="tag">${esc(it.s)}</span>` : '', it.hot ? `<span class="tag">${esc(it.hot)}</span>` : '', it.a ? `<span class="tag">Alergenai: ${esc(it.a)}</span>` : '', it.st === 'conflict' ? `<span class="tag warn">Šaltiniuose kaina skiriasi${it.alt ? ': ' + it.alt.map(x => eu(x)).join(', ') : ''}</span>` : ''].join('');
       const body = `<div class="ln"><span class="dn">${hit ? `<mark>${esc(it.n)}</mark>` : esc(it.n)}</span><span class="ld" aria-hidden="true"></span><span class="pr ${it.p == null && !(it.pv && it.pv.length) ? 'nc' : ''}">${price}</span></div>${it.d ? `<div class="ds">${esc(it.d)}</div>` : ''}${meta ? `<div class="meta">${meta}</div>` : ''}`;
       return it.img ? `<div class="it ph" ${hit ? 'id="hit"' : ''}><img src="${esc(it.img)}" alt="" loading="lazy"><div>${body}</div></div>` : `<div class="it" ${hit ? 'id="hit"' : ''}>${body}</div>`;
     }).join('')}</section>`).join('')}`;
