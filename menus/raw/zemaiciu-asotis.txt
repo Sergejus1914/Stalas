@@ -1,0 +1,47 @@
+# key: n908797048
+# name: Žemaičių Ąsotis
+# source: https://zemaiciuasotis.lt/meniu/mesos-patiekalai/ | Karštieji ir žuvies patiekalai (oficiali svetainė)
+# source: https://zemaiciuasotis.lt/meniu/bulviniai-patiekalai/ | Bulviniai ir grybų patiekalai
+# source: https://zemaiciuasotis.lt/meniu/salotos/ | Salotos
+# source: https://zemaiciuasotis.lt/meniu/desertai/ | Desertai
+# checked: 2026-12-18
+# places: n908797048
+# note: Svetainėje neradome sriubų, užkandžių ir gėrimų kainų, todėl jų čia nėra. Pažymėti (*) patiekalai svetainėje žymimi žvaigždute. Desertų puslapio kopija – 2026-12-18, kitų puslapių – 2027-01-01 ir 2027-01-02.
+## Karštieji patiekalai
+KIAULĖS KOJOS | 12,- | - | Virta kiaulės koja su žirniais | -
+KIAULĖS AUSYS | 12,- | - | Virta kiaulės ausis su žirniais | -
+KIAULĖS KARKA | 20,- | - | „Drukta“ aluje virta ir apkepta kiaulės karka su bulvių koše ir troškintais kopūstais | -
+KIAULIENOS ŠONKAULIAI | 20,- | - | „Škuoba“: ant grotelių kepta šonkaulių juosta su keptais burokėliais, bulvėmis ir aitriuoju pipiru | -
+KIAULIENOS KEPSNYS | 18,- | - | Ant grotelių keptas kiaulienos kepsnys su keptomis bulvėmis ir daržovėmis | -
+„UOLEKTIS“ DEŠROS | 20,- | 2–3 asm. | Naminė, krosnyje kepta kiaulienos dešra su raugintomis ir šviežiomis daržovėmis | -
+VIŠTIENOS KRŪTINĖLĖS KEPSNYS | 16,- | - | Vištiena su bulvių koše, morkytėmis ir šparaginėmis pupelėmis, su grietinėlės padažu | -
+ANTIES KRŪTINĖLĖS KEPSNYS | 18,- | - | Kepta anties krūtinėlė su obuoliais, bulvių virtinukais ir bruknių padažu | -
+JAUTIENOS DIDKEPSNIS „MEŠKOS PĖDA“ | 35,- | - | - | -
+## Žuvies patiekalai
+GARINTA LAŠIŠA | 18,- | - | Kepta lašiša sultinyje su bulvėmis ir morkytėmis | -
+STERKO KEPSNYS | 18,- | - | Sterko filė kepsnys su bulvių ir morkų koše, vyšniniais pomidorais, balto vyno ir grietinėlės padažu | -
+## Bulviniai patiekalai
+CEPELINAS SU MĖSA | 9,- | - | Tarkuotų bulvių cepelinas su spirgučių padažu ir grietine (gana didelis) | -
+CEPELINAS SU VARŠKE | 9,- | - | Tarkuotų bulvių cepelinas su sviesto ir grietinės padažu (gana didelis) | -
+BULVINIAI BLYNAI | 9,- | - | Tarkuotų bulvių blynai su grietinės padažu | -
+„ŽEMAIČIŲ“ BLYNAS | 9,- | - | Virtų bulvių blynas su mėsa, su sviesto ir grietinės padažu (gana didelis) | -
+BULVIŲ PLOKŠTAINIS | 12,- | - | Su spirgučiais ir grietine (gana didelis) | -
+BULVINIAI VĖDARAI | 14,- | - | Su spirgučių padažu ir grietine | -
+KRAUJINIAI VĖDARAI | 12,- | - | Su spirgučių padažu ir grietine | -
+## Grybų patiekalai
+BULVĖS SU MIŠKO GRYBAIS | 12,- | - | Grietinėlėje troškinti miško grybai su bulvių skiltelėmis | -
+VIRTINIAI | 14,- | - | Įdaryti šviežiais miško grybais, su spirgučių ir grietinės padažu | -
+## Salotos
+ŽALIOS SALOTOS | 9,- | - | Lapinės salotos, agurkai, ridikai, mėlynieji svogūnai su keptu lietuvišku sūriu ir alyvuogių aliejumi | -
+BALTOS SALOTOS | 10,- | - | Lapinės salotos su kepta vištienos krūtinėle, virtais kiaušiniais ir garstyčių padažu | -
+RAUDONOS SALOTOS | 12,- | - | Kepta jautiena su saldžiarūgščiu vyno padažu, rukolos salotomis, burokėliais ir grybais | -
+## Patiekalai didesnei kompanijai
+Bulvinių patiekalų rinkinys | 35,- | - | - | -
+Kiaulienos patiekalų rinkinys | 50,- | - | - | -
+„Grėbliai“: mėsos rinkinys | 90,- | - | - | -
+Žuvies rinkinys | 50,- | 3–4 asm. | Kepta lašišos, sterko ir menkės filė su keptomis bulvėmis ir daržovėmis | -
+## Desertai
+PYRAGAS „ŠIMTALAPIS“ | 7,- | - | - | -
+OBUOLIŲ PYRAGAS SU LEDAIS | 6,- | - | - | -
+ŠOKOLADINIS „TINGINYS“ | 6,- | - | - | -
+LEDAI: ŠOKOLADINIAI, VAISINIAI, VANILINIAI | 6,- | - | - | -

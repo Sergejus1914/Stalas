@@ -1,0 +1,148 @@
+# key: n2759301073
+# name: Markus ir Ko
+# source: https://markusirko.lt/meniu/ | Markus ir Ko meniu (oficiali svetainė)
+# source: https://markusirko.lt/menu/?lang=en | Markus ir Ko menu, anglų k. (alkoholiniai gėrimai)
+# checked: 2027-01-02
+# places: n2759301073
+# note: Lietuviškoje ir angliškoje svetainės versijose patiekalų sąrašas šiek tiek skiriasi; patiekalus rodome pagal lietuvišką versiją, alkoholinius gėrimus pagal anglišką.
+## Šaltieji užkandžiai
+Lašišų karpačas balzaminiame padaže | 21,00 € | - | Patiekiamas su kaparėliais, saulėje džiovintais pomidorais ir skrebučiais | -
+Tunų karpačas žalumynų padaže | 21,00 € | - | Patiekiamas su pomidorais, kapariais su koteliais, gražgarstėmis, žaliosiomis citrinomis ir skrebučiais | -
+Tunų tartaras | 23,00 € | - | Patiekiamas su gražgarstėmis, žaliosiomis citrinomis, kapariais, saulėje džiovintais pomidorais ir skrebučiais | -
+Jautienos karpačas | 21,00 € | - | Patiekiamas su parmezano drožlėmis ir žaliosiomis alyvuogėmis | -
+Jautienos tartaras su putpelių kiaušiniais | 23,00 € | - | Patiekiamas su svogūnais, marinuotais agurkais ir skrebučiais | -
+Sūrių, alyvuogių ir Serano kumpio rinkinys | 16,00 € | - | - | -
+## Karštieji užkandžiai
+Blyneliai su raudonaisiais ikrais | 18,00 € | - | - | -
+Silkių užkandėlė | 15,00 € | - | Su marinuotais grybais, svogūnais, pomidorais, grietine ir karšta kepta bulve su lupena | -
+Keptas avokadas, įdarytas ožkos sūriu | 16,00 € | - | Patiekiamas su smidrais ir vyšniniais pomidorais | -
+## Salotos
+Firminės salotos MARKUS | 18,00 € | - | - | -
+Jūros gėrybių salotos | 18,00 € | - | - | -
+Nicos salotos | 18,00 € | - | - | -
+Krevetėmis įdaryti avokadai | 16,00 € | - | - | -
+## Sriubos
+Šios dienos sriuba | 5,00 € | - | - | -
+Guliašinė | 9,00 € | - | Aviena, jautiena, bulvės, pomidorai, morkos, salierų stiebai, paprikos, svogūnai, česnakai | -
+## Karštieji žuvies patiekalai
+Troškinta otų filė su raudonaisiais ikrais | 28,00 € | - | - | -
+Troškinta sterkų filė su krevečių ir grietinėlės padažu | 28,00 € | - | - | -
+Lašišų filė su vyno ir grietinėlės padažu ir smidrais | 28,00 € | - | - | -
+Tunų didkepsnis su bazilikų padažu | 34,00 € | - | - | -
+Aštuonkojis su citrininiu padažu | 40,00 € | - | Patiekiamas su karamelizuotais šalotiniais svogūnais ir „romanesco“ žiediniais kopūstais | -
+## Karštieji mėsos patiekalai
+Firminis didkepsnis MARKUS | 37,00 € | - | Marinuota jautienos išpjova | -
+Klasikinis jautienos kepsnys | 37,00 € | - | Jautienos išpjova, kepta ant grotelių | -
+Black Angus jautienos nugarinė, kepta ant grotelių | 41,00 € | - | - | -
+Angliškas pipirinis kepsnys su žalumynų sviestu | 39,00 € | - | - | -
+Befstrogenas su pievagrybiais ir svogūnais | 27,00 € | - | - | -
+Anties krūtinėlės kepsnys su imbierų ir medaus padažu ir kriauše | 25,00 € | - | - | -
+## Garnyrai
+Kepta didelė bulvė su lupena | 4,00 € | - | - | -
+Bulvių košė | 4,00 € | - | - | -
+Gruzdintos bulvytės | 4,00 € | - | - | -
+Bulvių kroketai | 4,00 € | - | - | -
+Šparaginės pupelės | 4,00 € | - | - | -
+Brokoliniai kopūstai | 4,00 € | - | - | -
+Šviežių kopūstų salotos | 4,00 € | - | - | -
+Juodosios alyvuogės | 6,00 € | - | - | -
+Šviežių daržovių rinkinys | 6,00 € | - | - | -
+Marinuotų daržovių rinkinys | 6,00 € | - | - | -
+Smidrai | 7,00 € | - | - | -
+Ant grotelių keptos daržovės | 7,00 € | - | - | -
+## Padažai
+Pomidorų ir česnakų | 4,00 € | - | - | -
+Pomidorų ir vyno su apelsinais | 4,00 € | - | - | -
+Kepsninis | 4,00 € | - | - | -
+Berno | 4,00 € | - | - | -
+Baltasis pipirinis | 4,00 € | - | - | -
+Baltasis grybų | 4,00 € | - | - | -
+## Saldieji patiekalai
+Obuolys sluoksniuotoje tešloje, įdarytas riešutais | 10,00 € | - | Patiekiamas su uogomis ir vaniliniais ledais | -
+Šokoladinis gardėsis su maskarponės sūrio kremu ir aviečių padažu | 8,00 € | - | - | -
+Čiuros su uogomis, vaniliniais ledais ir šokolado padažu | 7,00 € | - | - | -
+Vyšnių desertas | 7,00 € | - | Vyšnios, virtos vyne, su vaniliniais ledais | -
+Krembriulė | 7,00 € | - | - | -
+## Gaivieji gėrimai
+PERRIER (gazuotas) | 3,00 € | 330 ml | - | -
+San Pellegrino (gazuotas) | 5,00 € | 750 ml | - | -
+VITTEL (negazuotas) | 3,00 € | 330 ml | - | -
+ACQUA PANNA (negazuotas) | 5,00 € | 750 ml | - | -
+Kokakola, Fanta, Spraitas | 4,00 € | 250 ml | - | -
+SCHWEPPES TONIC, SCHWEPPES RUSSCHIAN | 4,00 € | 250 ml | - | -
+Gira | 4,00 € | 500 ml | - | -
+Sultys | 3,00 € | 300 ml | Vynuogių, obuolių, pomidorų, apelsinų, multivitaminų | -
+Šviežiai spaustos sultys | 7,00 € | 300 ml | Apelsinų, greipfrutų | -
+## Kava ir arbata
+Juoda kava | 3,00 € | - | - | -
+Latės kava | 3,00 € | - | - | -
+Kapučinas | 3,00 € | - | - | -
+Airiška kava | 8,00 € | - | - | -
+Plikomoji arbata | 3,00 € | - | Juodoji, žalioji, žalioji su mėtomis, vaisinė | -
+## Alus
+Guinness | 5,00 € | 250 ml | - | -
+Guinness | 7,00 € | 500 ml | - | -
+Gubernija Ekstra (lager) | 5,00 € | 300 ml | - | -
+Gubernija Šviesusis Nefiltruotas (lager) | 5,00 € | 300 ml | - | -
+Gubernija EKSTRA (nealkoholinis) | 4,00 € | 500 ml | - | -
+Corona Extra | 4,00 € | 330 ml | - | -
+## Šampanas ir putojantis vynas
+Veuve Clicquot Brut | 100,00 € | - | - | -
+Veuve Clicquot Rose Brut | 100,00 € | - | - | -
+Moët & Chandon Brut Imperial Champagne AC | 80,00 € | - | - | -
+Moutard Grande Cuvee Champagne AC | 60,00 € | - | - | -
+Moutard Methode Traditionnelle Brut | 40,00 € | - | - | -
+Divici Prosecco DOC | 35,00 € | - | - | -
+## Vynas taurėmis
+Cantina Riff Pinot Grigio Delle Venezie (baltasis) | 9,00 € | 200 ml | - | -
+Locatour Creamy Chardonnay (baltasis) | 9,00 € | 200 ml | - | -
+San Marzano Il Pumo Rosato Puglia (rožinis) | 9,00 € | 200 ml | - | -
+Chateau de Fesles Rose D'Anjou (rožinis) | 9,00 € | 200 ml | - | -
+Petites Folies d'Oc Merlot-Cabernet (raudonasis) | 9,00 € | 200 ml | - | -
+Primitivo (raudonasis) | 9,00 € | 200 ml | - | -
+## Vynas buteliais
+Chateau de Fesles Rose D'Anjou AC (Prancūzija, rožinis) | 35,00 € | 750 ml | - | -
+Moutard Chablis AC (Prancūzija) | 50,00 € | 750 ml | - | -
+Mezzo Braccio Riesling IGT (Italija) | 50,00 € | 750 ml | - | -
+Zenato Lugana Riserva (Italija) | 60,00 € | 750 ml | - | -
+Cantina Riff Pinot Grigio Delle Venezie (Italija) | 35,00 € | 750 ml | - | -
+Chateau Cantin Saint Emilion Grand Cru AC (Prancūzija) | 60,00 € | 750 ml | - | -
+Zenato Amarone Classico Della Valpolicella DOC (Italija) | 80,00 € | 750 ml | - | -
+Cantina Cellaro Due Lune Nerello Mascalese-Nero D'Avola IGT (Italija) | 70,00 € | 750 ml | - | -
+Penfolds Koonunga Hill Shiraz-Cabernet Sauvignon (Australija) | 50,00 € | 750 ml | - | -
+## Viskis
+Lagavulin 16 YO | 12,00 € | 40 ml | - | -
+Talisker 10 YO | 10,00 € | 40 ml | - | -
+The Macallan Fine Oak 12 YO | 12,00 € | 40 ml | - | -
+Glenfiddich 15 YO | 11,00 € | 40 ml | - | -
+Glenfiddich 12 YO | 10,00 € | 40 ml | - | -
+Singleton 12 YO | 10,00 € | 40 ml | - | -
+Balvenie Double Wood 12 YO | 11,00 € | 40 ml | - | -
+Chivas Regal 12 YO | 10,00 € | 40 ml | - | -
+Teeling Small Batch | 10,00 € | 40 ml | - | -
+Teeling Single Grain | 10,00 € | 40 ml | - | -
+Jameson | 8,00 € | 40 ml | - | -
+Nikka from the Barrel | 11,00 € | 40 ml | - | -
+Nikka Super Rare Old | 11,00 € | 40 ml | - | -
+Jack Daniel's | 8,00 € | 40 ml | - | -
+Maker's Mark | 10,00 € | 40 ml | - | -
+## Kiti stiprieji gėrimai
+Hennessy XO (konjakas) | 28,00 € | 40 ml | - | -
+Hennessy VSOP (konjakas) | 12,00 € | 40 ml | - | -
+Torres 20 YO (brendis) | 10,00 € | 40 ml | - | -
+Premium Organic (degtinė) | 6,00 € | 40 ml | - | -
+Samanė (degtinė) | 6,00 € | 40 ml | - | -
+Grey Goose (degtinė) | 6,00 € | 40 ml | - | -
+Zacapa Solera Gran Reserva 23 YO (romas) | 10,00 € | 40 ml | - | -
+Zacapa XO (romas) | 18,00 € | 40 ml | - | -
+Volare Triple Sec (likeris) | 7,00 € | 40 ml | - | -
+Limoncello (likeris) | 7,00 € | 40 ml | - | -
+Sambuca (likeris) | 7,00 € | 40 ml | - | -
+Krupnikas (medaus ir žolelių likeris) | 7,00 € | 40 ml | - | -
+Bombay Sapphire (džinas) | 7,00 € | 40 ml | - | -
+Tanqueray (džinas) | 7,00 € | 40 ml | - | -
+Trejos devynerios 999 (trauktinė) | 7,00 € | 40 ml | - | -
+Žalios devynerios 999 (balzamas) | 7,00 € | 40 ml | - | -
+Žalgiris 75 % (midaus balzamas) | 10,00 € | 40 ml | - | -
+Tekila Gold | 8,00 € | 40 ml | - | -
+Tekila Silver | 8,00 € | 40 ml | - | -

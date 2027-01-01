@@ -1,0 +1,19 @@
+# key: n4476519003
+# name: Monai
+# source: https://meniu.restoranasmonai.lt/ | Monai meniu (oficiali svetainė)
+# checked: 2027-01-02
+# places: n4476519003
+# note: Degustacinę vakarienę galima užsisakyti nuo 16:00 iki 20:00.
+## Pagrindiniai patiekalai
+Brioche | 12.50 EUR | - | Sūrio kremas, pomidorų kapotinis | -
+Marinuotas ešerys | 12.50 EUR | - | Baltasis ridikas, pomidorų confit, laimo padažas | -
+Tuno kapotinis | 15.30 EUR | - | Baltasis ridikas, krevečių traškučiai, skraiduolių ikrai, ponzu padažas | -
+Wonton su vištiena ir krevetėmis | 12.80 EUR | - | Raudonojo kario padažas | -
+Bulvių blynelis | 16.50 EUR | - | Jautienos kapotinis, marinuoti agurkai, šalotinis svogūnas, naminis aioli, romesco salsa | -
+Starkis | 28.50 EUR | - | Bulvės, baravykai, svogūnų kremas, žuvies sultinio ir sviesto padažas | -
+Otas | 31.50 EUR | - | Bulvių virtinukai su rikota, voveraitės, grietinėlės ir omarų padažas | -
+Ėriena | 33.00 EUR | - | Troškintos bulvės, špinatai, mėta, vištienos sultinio ir sviesto padažas | -
+Jautienos išpjova | 36.00 EUR | - | Orzo kroketai, eringi grybai, saliero ir obuolių kremas, juodojo česnako padažas | -
+## Degustacinė vakarienė
+5 patiekalų degustacinė vakarienė | 75.00 EUR | - | - | -
+6 patiekalų degustacinė vakarienė | 81.00 EUR | - | - | -

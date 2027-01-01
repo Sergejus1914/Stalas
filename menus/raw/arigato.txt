@@ -1,0 +1,55 @@
+# key: n13626543125
+# name: Arigato Sushi&Bowl
+# source: https://www.arigato.lt/ | Arigato meniu (oficiali svetainė)
+# checked: 2027-01-02
+# places: n13626543125
+# note: Alergenai pateikti pagal restorano svetainės žymėjimą (alergenų sąrašas patikrintas du kartus). Jei turite alergiją, būtinai pasitikslinkite restorane.
+## Sushi
+Kappa maki | 4€ | - | Nori lapas, agurkas, ryžiai | garstyčios
+Sake maki | 5€ | - | Nori lapas, lašiša, ryžiai | žuvis, garstyčios
+Maguro maki | 5€ | - | Nori lapas, tunas, ryžiai | žuvis, garstyčios
+Avocado maki | 4€ | - | Nori lapas, avokadas, ryžiai | garstyčios
+Sake Tempura | 9€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, lašiša, kimchi agurkas, tempuros traškučiai, furikake prieskoniai | gliutenas, žuvis, garstyčios, pienas, sezamas
+California | 9€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, tobiko ikrai, kepta krevetė, avokadas, upėtakio ikrai | gliutenas, vėžiagyviai, garstyčios, pienas, sezamas
+Philadelphia Roll | 9€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, kimchi agurkas, avokadas, lašiša, svogūno laiškai, sezamo sėklos | žuvis, garstyčios, pienas, sezamas
+Tuna Roll | 9€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, tunas, kimchi agurkas, avokadas, furikake prieskoniai, raudonojo ridiko daigai | žuvis, garstyčios, pienas, sezamas
+Vegetarian Roll | 9€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, keptas tofu, marinuotas baltasis ridikas, kepta morka, raudona paprika | gliutenas, garstyčios, pienas, soja, sezamas
+Maguro Roll | 11€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, tunas, kimchi agurkas, avokadas, sezamo sėklos, žemės riešutai | žuvis, garstyčios, riešutai, pienas, soja, sezamas
+Crunchy Jambo | 11€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, kepta krevetė, kimchi agurkas, avokadas, mango ir jalapeno padažas | gliutenas, vėžiagyviai, garstyčios, pienas, sezamas
+Maguro Crunch | 12€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, tempuros traškučiai, morka, kapotas tunas, pipirinis teriyaki padažas | gliutenas, žuvis, garstyčios, pienas, soja, sezamas
+Unagi Tofu | 13€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, tofu, avokadas, ungurys, mango ir jalapeno padažas, upėtakio ikrai | gliutenas, žuvis, garstyčios, pienas, soja, sezamas
+## Sushi hot rolls
+Vegetarian Hot Roll | 10€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, rūkytas tofu, raudona paprika, kimchi agurkas, avokadas, teriyaki | gliutenas, garstyčios, pienas, soja, sezamas
+Sake Hot Roll | 11€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, lašiša, kimchi agurkas, avokadas, teriyaki padažas, furikake prieskoniai | gliutenas, žuvis, garstyčios, pienas, soja, sezamas
+Ebi Hot Roll | 11€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, kepta krevetė, agurkas, avokadas, unagi padažas, sezamo sėklos | gliutenas, vėžiagyviai, garstyčios, pienas, soja, sezamas
+Sake Unagi | 13€ | - | Nori lapas, ryžiai, filadelfijos sūrelis, lašiša, ungurys, kimchi agurkas, avokadas, svogūno laiškai | gliutenas, žuvis, garstyčios, pienas, soja, sezamas
+## Rinkiniai
+Mažas rinkinys | 24€ | 24 vnt. | Sake Tempura, California, Philadelphia, 2 sojos padažai, 2 jalapenų padažai | gliutenas, vėžiagyviai, žuvis, garstyčios, pienas, sezamas
+Arigato Special rinkinys | 40€ | 32 vnt. | Crunchy Jambo, Maguro Crunch, Unagi Tofu, Vegetarian Roll, 3 sojos padažai | gliutenas, vėžiagyviai, žuvis, garstyčios, pienas, soja, sezamas
+Didelis rinkinys | 45€ | 40 vnt. | Sake Tempura, California, Crunchy Jambo, Maguro Roll, Philadelphia, 3 sojos padažai | gliutenas, vėžiagyviai, garstyčios, riešutai, pienas, soja, sezamas
+## Bowls
+Vištienos Bowl | 11€ | - | Ryžiai, mango ir jalapeno arba teriyaki padažas, kimchi agurkas, edamame pupelės, marinuotos morkos | gliutenas, sezamas
+Halloumi Bowl | 11€ | - | Ryžiai, mango ir jalapeno arba teriyaki padažas, kimchi agurkas, edamame pupelės, marinuotos morkos | gliutenas, pienas, sezamas
+Camembert Bowl | 11€ | - | Ryžiai, mango ir jalapeno arba teriyaki padažas, kimchi agurkas, edamame pupelės, marinuotos morkos | gliutenas, pienas, sezamas
+Falafelių Bowl | 11€ | - | Ryžiai, mango ir jalapeno arba teriyaki padažas, kimchi agurkas, edamame pupelės, marinuotos morkos | gliutenas, soja, sezamas
+Tofu Bowl | 11€ | - | Ryžiai, mango ir jalapeno arba teriyaki padažas, kimchi agurkas, edamame pupelės, marinuotos morkos | gliutenas, soja, sezamas
+Krevečių Bowl | 11€ | - | Ryžiai, mango ir jalapeno arba teriyaki padažas, kimchi agurkas, edamame pupelės, marinuotos morkos | gliutenas, vėžiagyviai, garstyčios, sezamas
+Lašišos Bowl | 11€ | - | Lašiša karšta arba su teriyaki; ryžiai, kimchi agurkas, edamame pupelės, marinuotos morkos | žuvis, soja, sezamas
+Tuna Bowl | 11€ | - | Tunas karštas arba su teriyaki; ryžiai, kimchi agurkas, edamame pupelės, marinuotos morkos | žuvis, soja, sezamas
+## Sriubos
+Miso ebi sake | 6€ | - | Lašiša, krevetės, daržovės | vėžiagyviai, žuvis, soja
+Miso wakame | 6€ | - | Lašiša, krevetės, daržovės, wakame | vėžiagyviai, žuvis, soja
+## Užkandžiai
+Edamame pupelės | 6€ | - | Virtos edamame pupelės su jūros druska | soja
+Edamame pupelės Hot | 6€ | - | Virtos edamame pupelės su aštriu padažu | soja
+Spring rolls | 7€ | 10 vnt. | Su mango, jalapeno ir laimo bei unagi padažu | gliutenas, soja, sezamas
+Aštrios sūrio ir jalapenų spurgytės | 7€ | 8 vnt. | - | gliutenas, garstyčios, pienas
+Krevetės tempuroje | 9€ | 6 vnt. | Su mango, jalapeno ir laimo bei unagi padažu | gliutenas, vėžiagyviai, garstyčios, soja, sezamas
+Patagoniniai kalmariukai | 10€ | - | Gruzdinti, su žaliuoju jalapenų padažu ir žaliąja citrina | gliutenas, žuvis, garstyčios
+Užkandžių rinkinys | 30€ | 42 vnt. | 10 spring rolls, 6 krevetės tempuroje, 8 sūrio ir jalapenų spurgytės ir kt. | gliutenas, vėžiagyviai, žuvis, garstyčios, pienas, soja, sezamas
+## Gėrimai
+Coca-Cola | 2€ | 0,33 l | - | -
+Sprite | 2€ | 0,33 l | - | -
+Fanta | 2€ | 0,33 l | - | -
+Gazuotas vanduo | 2€ | 0,5 l | - | -
+Negazuotas vanduo | 2€ | 0,5 l | - | -

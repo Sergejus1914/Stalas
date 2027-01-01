@@ -1,0 +1,22 @@
+# key: brussels-mussels
+# name: Brussels Mussels
+# source: https://brusselsmussels.lt/lt/ | Brussels Mussels pusryčių ir midijų meniu (oficiali svetainė)
+# source: https://brusselsmussels.lt/wp-content/uploads/2026/10/Brussels-Mussels-Maisto-Meniu-2026-LT-WEB.pdf | Visas maisto meniu (PDF restorano svetainėje)
+# checked: 2027-01-02
+# places: n12798453501, n6884271985
+# note: Čia tik dalis meniu: pusryčiai, austrės ir midijos, kurie skelbiami svetainės tekste. Visas meniu yra PDF paveikslėlis, todėl jo patiekalų neperrašėme. Svetainėje nenurodyta, ar kainos vienodos abiejuose restoranuose (Vilniaus g. 17 ir Rinktinės g. 5).
+## Pusryčių meniu (šeštadieniais ir sekmadieniais 11:00–13:00)
+Klasikinis „Benediktas“ | 9.0€ | - | „Muffin“ bandelė, avokadas, du kiaušiniai, salotų lapeliai, „Hollandaise“ padažas | -
+Plakta kiaušinienė „Scramble“ | 8.0€ | - | Natūralaus raugo duona, du kiaušiniai, grūstas avokadas, salotų lapeliai ir šviežios daržovės | -
+Skrebutis su „Poached“ kiaušiniu ir avokadu | 11.0€ | - | Juodos duonos skrebutis, žemoje temperatūroje virti kiaušiniai, varškės kremas, avokadas, pomidorai, anakardžiai | -
+„Brussels mussels“ sumuštinis su jautienos žandu | 13.0€ | - | Natūralaus raugo duona, belgiškame aluje troškintas jautienos žandas, užkeptas pelėsiniu sūriu | -
+Sumuštinis su „Burrata“ sūriu, avokadu ir sūdyta lašiša | 13.0€ | - | Natūralaus raugo duona, avokadas, „Burrata“ sūris, sūdyta lašiša ir kalendra | -
+Kepti varškėčiai | 12.0€ | - | Su grietine ir saldžia aviečių uogiene | -
+Pusryčių mimoza | 7.0€ | - | Su šviežiai spaustomis apelsinų sultimis | -
+## Austrės ir midijos
+Šviežios austrės | 4.0€ | - | Su klasikiniu raudonojo vyno acto padažu ir citrina | -
+Midijos su vyno, česnako ir salierų padažu | 19.0€ | 0,7 kg | Šviežios midijos su belgiškomis bulvytėmis arba duonele | -
+Midijos pomidorų „Marinara“ padaže | 18.0€ | 0,7 kg | Šviežios midijos su belgiškomis bulvytėmis arba duonele | -
+Midijos su belgiško alaus, grietinėlės, šoninės ir salierų padažu | 22.0€ | 0,7 kg | Šviežios midijos su belgiškomis bulvytėmis arba duonele | -
+Midijos su aštrios „Chorizo“ dešros, raudonojo kario, grietinėlės ir salierų padažu | 22.0€ | 0,7 kg | Šviežios midijos su belgiškomis bulvytėmis arba duonele | -
+Midijos su aštraus žaliojo kario, kokoso pieno, vyno, salierų padažu | 20.0€ | 0,7 kg | Šviežios midijos su belgiškomis bulvytėmis arba duonele | -

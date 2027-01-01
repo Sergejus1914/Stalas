@@ -1,7 +1,7 @@
 {
-  "name": "Stalas: restoranai Vilniuje",
+  "name": "Stalas: kur pavalgyti Lietuvoje",
   "short_name": "Stalas",
-  "description": "Restoranų žemėlapis ir staliukų rezervacijos Vilniuje",
+  "description": "Kavinės ir restoranai Lietuvoje: darbo laikas, meniu su kainomis ir staliukų rezervacijos",
   "lang": "lt",
   "start_url": "./",
   "scope": "./",

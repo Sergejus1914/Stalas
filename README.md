@@ -6,7 +6,7 @@ Kavinių ir restoranų paieška Lietuvoje: darbo laikas, meniu su kainomis ir st
 
 - `index.html`, `css/app.css`, `js/app.js`: lankytojo dalis (pradžia su paieška, filtrai, žemėlapis, restorano puslapiai su meniu, rezervacija su išankstiniu užsakymu, „Mano vizitai“).
 - `data/cities.json`, `data/places/*.json`: vietos visoje Lietuvoje iš OpenStreetMap (© OpenStreetMap bendraautoriai, ODbL), po vieną failą kiekvienam miestui, kad puslapis kraunasi greitai.
-- `data/menus/`: meniu, surinkti tik iš oficialių restoranų šaltinių. Prie kiekvieno meniu nurodytas šaltinis ir tikrinimo data; neradus kainos rašoma „Kaina nepatvirtinta“.
+- `data/menus/`, `menus/raw/`, `tools/`: meniu, surinkti tik iš oficialių restoranų šaltinių, ir įrankiai duomenims atnaujinti. Kaip renkami ir pridedami meniu: `MENIU.md`.
 - `valdymas.js`: restorano valdymas (apžvalga, rezervacijų kalendorius, virtuvė, staliukai, darbo laikas, meniu su importu ir nuotraukomis, nustatymai) ir administratoriaus įrankiai.
 - `privatumas.html`, `taisykles.html`: privatumo politikos ir naudojimo taisyklių juodraščiai. Prieš paleidimą įrašykite geltonai pažymėtus įmonės duomenis ir pasitarkite su teisininku.
 - `supabase/`: duomenų bazė (SQL failai, testai, instrukcijos). Žr. `supabase/README.md`.

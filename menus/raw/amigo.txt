@@ -1,0 +1,39 @@
+# key: n4107442302
+# name: Amigo
+# source: https://amigo.lt/lt/musu-meniu/ | Amigo meniu (oficiali svetainė)
+# source: https://amigo.lt/our-menu/ | Amigo menu, anglų k. (kainų sutikrinimui)
+# checked: 2027-01-02
+# places: n4107442302
+# note: Kainos sutikrintos: lietuviškoje ir angliškoje svetainės versijose jos sutampa. Skyrius sudarė STALAS, svetainėje visi patiekalai viename sąraše.
+## Užkandžiai ir tacos
+Gvakamolė | 12 € | - | Pico de gallo, načos | -
+Keptos kukurūzų burbuolės | 9,50 € | - | Chipotle majonezas, fetos sūris | -
+Humusas | 12 € | - | Žiediniai kopūstai, saldžiosios bulvės, pipirinis sviestas, pico de gallo, marinuoti svogūnai | -
+Tuno tostada | 12 € | - | Avokadų kremas, pasiflorai, kalendra | -
+Tacos su keptomis daržovėmis | 11 € | - | Romesco padažas, gvakamolė, saldžioji bulvė, kalafijoras, salotos | -
+Tacos su plėšyta kiauliena | 12 € | - | Al pastor marinatas, chipotle kremas, marinuoti agurkai, šalotiniai svogūnai | -
+Krevečių tacos | 13 € | - | Avokadų kremas, kepti ananasai, marinuoti svogūnai, laimų aioli, ridikėliai | -
+Tacos su jautiena | 13 € | - | Mole padažas, marinuoti kopūstai, feta ir svogūnai | -
+Rostbifas | 18 € | - | Salsa verde, pico de gallo, kukurūzai, jalapeños, kalendra | -
+Brandintos jautienos tartaras | 16 € | - | Laimų aioli, kaparėliai, ancho pipirai, laiškinis česnakas, raudonasis čili, porų aliejus | -
+Krevečių ceviche | 15 € | - | Leche de tigre, porų aliejus, marinuoti svogūnai, kukurūzai, kalendra | -
+Vilkešerio ceviche | 16 € | - | Papaja, dumplainiai, pasiflorų emulsija, kalendra | -
+## Pagrindiniai patiekalai
+Keptas vilkešeris | 23 € | - | Pipirų sviestas, pomidorinis padažas, kepti batatai, pico de gallo | -
+Didžiosios tigrinės krevetės | 26 € | - | Bulvytės, salsa verde | -
+Brandintos jautienos nugarinė | 26 € | - | Mole padažas, mažosios bulvytės su trumų majonezu ir kietuoju sūriu | -
+Fajita su grilinta vištienos krūtinėle | 22 € | - | Salsa verde, keptos daržovės, marinuoti svogūnai, tortilijos | -
+Fajita su brandintos jautienos nugarine | 28 € | - | Salsa verde, keptos daržovės, marinuoti kaktusai, tortilijos | -
+## Garnyrai
+Batatų bulvytės | 6 € | - | Chipotle majonezas | -
+Bulvytės fri | 5 € | - | Chipotle majonezas | -
+Mažosios bulvytės | 5 € | - | Trumų majonezas, kietasis sūris, laiškiniai česnakai | -
+Salotų lapų mišinys | 4 € | - | Pasiflorų emulsija, moliūgų sėklos | -
+Tortilija | 1 € | 1 vnt. | - | -
+## Padažai
+Salsa verde | 2,50 € | - | - | -
+Pico de gallo | 2,50 € | - | - | -
+Chipotle majonezas | 2 € | - | - | -
+## Desertai
+Pasiflorų sorbetas | 5 € | - | Tajín prieskoniai | -
+Sluoksniuotas pasiflorų pyragas | 8 € | - | Pasiflorų želė, pasiflora, ancho pipirai | -

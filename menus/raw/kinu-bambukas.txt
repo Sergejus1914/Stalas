@@ -1,0 +1,189 @@
+# key: kinu-bambukas
+# name: Kinų bambukas
+# source: https://www.kinubambukas.lt/ | Kinų bambukas meniu (oficiali svetainė)
+# checked: 2027-01-02
+# places: n4511266901, n5742073321
+# codes: yes
+# note: Tas pats meniu skelbiamas abiem restoranams (Taikos pr. 66A ir H. Manto g. 43, Klaipėda); svetainėje nenurodyta, ar kainos skiriasi. Kur nurodytos dvi kainos, svetainėje jos pateikiamos be paaiškinimo, todėl tikslinkite restorane. Gėrimai svetainėje nurodyti tik kainų intervalais, todėl čia jų nėra.
+## Patiekalai prie alaus
+X1 - Krevečių skonio traškučiai | 6,00 € | - | - | -
+X2 - Traškūs kelmučiai | 13,00 € | - | (svogūnai, čili pipirai, sezamas) | Vidutiniškai aštru
+X3 - Kepti vištienos skrandeliai | 10,50 € | - | - | -
+X4 - Kepta duona su saulėgrąžų plutele | 7,50 € | - | (Duona, vištiena, saulėgrąžos) | -
+X5 - Zi-ran jautiena | 12,00 € | - | (Ziran kiniški prieskoniai) | Mažai aštru
+X6 - Zi-ran kalmarai | 12,00 € | - | (Ziran kiniški prieskoniai) | Mažai aštru
+X7 - Kiaulienos šašlykas kiniškai | 12,00 € | - | - | Mažai aštru
+X8 - Kepti Xianggu grybai | 9,50 € | - | - | -
+X9 - Keptos kiniškos bulvytės | 9,00 € | - | - | Vidutiniškai aštru
+## Sriubos
+B1 - Ženšenio ir vištienos sriuba | 6,00 € | - | (vištienos filė, ženšenio šaknis, balti kiniški grybai) | -
+B2 - Vištienos sriuba su čili pipirais | 5,60 € | - | (vištienos filė, agurkai, morkos, kiniški balti grybai) | Vidutiniškai aštru
+B3 - Saldžiarūgštė vištienos sriuba su pipirais | 5,60 € | - | (vištienos filė, kiniški juodi ir balti grybai) | Mažai aštru
+B4 - Vištienos sriuba su Xianggu grybais | 5,60 € | - | (Vištienos filė, Xianggu grybai, morkos, agurkai) | -
+B5 - Aštriai rūgšti vištienos sriuba | 5,60 € | - | (Vištienos filė, balti grybai, morkos, agurkai, pipirai) | Mažai aštru
+B6 - Karpio, lašišos ir kalmarų sriuba | 6,00 € | - | (Salotų lapai) | -
+B7 - Jūros gėrybių sriuba | 6,00 € | - | (Agurkai, morkos) | -
+B8 - Vištienos kukulių sriuba | 6,00 € | - | (Vištiena, agurkai, krevetės) | -
+B10 - Aštri jautienos sriuba su Xianggu grybais | 5,60 € | - | (Agurkai, Xianggu grybai, morkos) | Vidutiniškai aštru
+B12 - Tiršta rūgščiai aštri jautienos sriuba | 5,60 € | - | (Svogūnai, čili pipirai, sezamas) | Mažai aštru
+B13 - Kinų ežeras | 6,00 € | - | (Jautiena, agurkai, salierai, svogūnai, juodi kiniški grybai, kiaušiniai) | Vidutiniškai aštru
+B15 - Aštri naminė kiniška sriuba | 5,60 € | - | (Vištiena, pomidorai, balti kiniški grybai, kiaušiniai) | Labai aštru
+O1 - Ypatinga „Kinų Bambuko“ sriuba | nuo 14,95 € | - | (Klarko vėžiai, rantuotosios midijos, čilės midijos, krevetės, lašiša, menkė, xianggu grybai, kokosų pienas, čili) | Vidutiniškai aštru
+O3 - Kiniškų raviolių sriuba | 7,00 € | - | (Jūros dumbliai, ravioliai su kiauliena, kalendra ir svogūnų laiškais, 8 vnt.) | -
+## Salotos
+A1 - Kiniškos salotos | 11,50 € | - | (Pekino kopūstai, sezamas, česnakai, morkos, agurkai, kiauliena) | -
+A2 - Pekino salotos | 12,50 € | - | (Agurkai, česnakai, mažosios krevetės, sezamas, kiniški juodi grybai, morkos, kiauliena) | Mažai aštru
+A3 - Salotos „Kinų pavasaris“ | 11,50 € | - | (Kepta kiauliena, morkos, jūros kopūstai, agurkai, sojų daigai, kiniški makaronai) | -
+A5 - Jūros gėrybių salotos | 14,00 € | - | (Jūros gėrybės, česnakai, salotų lapai, paprika, pomidorai, agurkai) | Vidutiniškai aštru
+A6 - Vištienos skrandelių salotos | 12,00 € | - | (Vištienos skrandukai, česnakai, morkos, agurkai) | Mažai aštru
+A7 - Aštrios jaučio liežuvio salotos | 15,00 € | - | (Morkos, agurkai, sezamas, česnakas) | Mažai aštru
+A8 - Sojų daigai su kepinta vištiena | 11,00 € | - | (Česnakai, morkos, agurkai, vištiena, sojų daigai) | -
+A10 - „Kinų bambukas“ salotos | 11,50 € | - | - | -
+A11 - Juodų ir baltų grybų kiniškos salotos | 11,00 € | - | (Morkos, agurkai, paprika, vištiena) | -
+A12 - Vištienos salotos | 11,00 € | - | (Aisbergo salotos, morkos, agurkai) | -
+A13 - Jūros kopūstų su česnakais salotos | 10,50 € | - | (Morkos, svogūnai, agurkai, česnakai) | -
+A14 - Kiniškos naminės salotos | 12,50 € | - | (Morkos, agurkai, pekino kopūstai, sojų daigai, makaronai, kiauliena, juodi kiniški grybai, jūros kopūstai) | Mažai aštru
+## Daržovių patiekalai
+C1 - Keptos daržovės | 11,00 € / 15,00 € | - | - | -
+C2 - Žiediniai kopūstai su brokoliais ir krevetėmis | 11,00 € / 15,00 € | - | - | -
+C3 - Cukinijos su krevetėmis ir Xianggu grybais | 11,00 € / 15,00 € | - | - | -
+C4 - Baklažanai su menke sojos padaže | 11,50 € / 16,50 € | - | (Morkos, paprika) | -
+C5 - Žuvies skonio baklažanai | 11,00 € / 15,00 € | - | (Saldžiarūgščiai aštrus padažas) | -
+C6 - Aštrūs baklažanai su sojos padažu | 11,00 € / 15,00 € | - | (Morkos, paprika, svogūnai) | Vidutiniškai aštru
+C7 - Baklažanai su kiauliena | 12,50 € / 17,00 € | - | (Morkos, paprika) | -
+C9 - Baklažanai su karpiu sojos padaže | 12,50 € / 17,00 € | - | (Morkos, paprika) | -
+O9 - Saldžiarūgščiai aštrūs baklažanai su česnakais | 13,50 € | - | - | Mažai aštru
+## Kiaulienos patiekalai
+D1 - Guobao kiauliena | 12,00 € / 17,00 € | - | - | -
+D2 - Kiauliena su aštriu padažu | 11,50 € / 15,50 € | - | (Morkos, paprika, svogūnai) | Vidutiniškai aštru
+D3 - Kiauliena saldžiarūgščiai aštriame padaže | 11,50 € / 15,50 € | - | (Česnakai, morkos, paprika, kiniški juodi grybai) | Mažai aštru
+D4 - Čili kiauliena | 12,50 € / 17,00 € | - | (Salierai, svogūnai, čili pipirai, morkos, paprika) | Labai aštru
+D5 - Traški kiauliena su saldžiarūgščiu ir sojos padažais | 12,50 € / 17,00 € | - | (Morkos, paprika, bulvytės fri, padažai patiekiami atskirai) | -
+D6 - Kiauliena su Xianggu grybais ir bambukų ūgliais | 11,50 € / 15,50 € | - | (Morkos, paprika) | -
+D7 - Kepta kiauliena apelsinų padaže | 12,50 € / 17,00 € | - | (Paprika, apelsinai) | -
+D8 - „Kinų bambukas“ kiauliena su saldžiarūgščiai aštriu padažu | 13,00 € / 17,50 € | - | (Paprika, morkos, kiniški juodi grybai, bambukų ūgliai) | Mažai aštru
+D9 - Kiauliena su pievagrybiais | 11,50 € / 15,50 € | - | (Paprika, morkos) | -
+D10 - Vyšnių formos kiaulienos gabaliukai su ananasais | 12,00 € / 16,50 € | - | (Saldžiarūgščiame pomidorų padaže) | -
+D11 - Kiauliena su krevetėmis ir sojos padažu | 13,50 € / 18,00 € | - | (Paprika, morkos) | -
+D13 - Kepenys „Gan Jian“ | 12,00 € | - | (Svogūnai, paprika) | -
+## Vištienos patiekalai
+E1 - Guobao vištiena | 12,00 € / 17,00 € | - | - | -
+E2 - Gongbao vištiena su krevetėmis | 12,00 € / 16,50 € | - | (Česnakai, žemės riešutai, paprika, morkos) | Vidutiniškai aštru
+E3 - Vištiena su sezamu, saldžiarūgščiai aštriu ir sojos padažais | 12,00 € / 16,50 € | - | (Sezamas, bulvytės fri, paprika, morkos, padažai patiekiami atskirai) | -
+E4 - Vyšnių formos vištienos gabaliukai su ananasais | 12,00 € / 16,50 € | - | - | -
+E5 - Vištiena aštriame padaže | 11,50 € / 15,00 € | - | (Morkos, svogūnai, paprika, česnakai) | Vidutiniškai aštru
+E6 - Vištiena su Xianggu grybais ir bambukų ūgliais | 11,50 € / 15,00 € | - | (Morkos, paprika) | -
+E7 - Vištiena saldžiarūgščiai aštriame padaže | 11,50 € / 15,00 € | - | (Morkos, paprika, juodi kiniški grybai, česnakai) | Mažai aštru
+E8 - Vištiena su kalmarais | 12,50 € / 17,00 € | - | (Paprika, morkos) | -
+E9 - Vištiena su anakardžio riešutais ir brokoliais | 12,50 € / 17,00 € | - | (Paprika, morkos) | -
+E10 - Traški vištiena apelsinų padaže | 12,00 € / 16,50 € | - | (Paprika) | -
+E11 - Traški vištiena su saldžiarūgščiai aštriu padažu | 12,00 € / 16,50 € | - | (Paprika, morkos, kiniški juodi grybai) | Mažai aštru
+E13 - Vištiena su pievagrybiais | 11,50 € / 16,50 € | - | (Paprika, morkos) | -
+E14 - Vištienos gabaliukai su brokoliais | 12,00 € / 17,00 € | - | (Pievagrybiai, morkos, paprika) | -
+E15 - Kari vištiena | 11,50 € / 15,50 € | - | (Morkos, paprika, svogūnai) | Mažai aštru
+## Žuvies patiekalai
+F1 - Guabao karpis | 14,00 € / 19,50 € | - | - | -
+F2 - Aromatingas, traškus karpis su saldžiarūgščiu ir sojos padažu | 14,00 € / 19,50 € | - | (Morkos, paprika, bulvytės fri, padažai atskirai) | -
+F3 - Karpis su česnakais | 14,50 € / 19,50 € | - | (Česnakai, Xianggu grybai, morkos, paprika) | -
+F5 - Karpis su saldžiarūgščiu pomidorų padažu | 32,00 € | - | (Morkos, žirneliai, kukurūzai) | -
+F6 - Traški menkė česnakų padaže | 12,00 € / 17,00 € | - | (Paprika, morkos, Xianggu grybai) | -
+F8 - Menkė su aštriu padažu | 12,00 € / 17,00 € | - | (Morkos, paprika, svogūnai) | Vidutiniškai aštru
+F9 - Menkė saldžiarūgščiai aštriame padaže | 12,50 € / 17,00 € | - | (Morkos, paprika, juodi kiniški grybai) | Mažai aštru
+F10 - Traški menkė apelsinų padaže | 12,00 € / 17,00 € | - | (Morkos, paprika) | -
+F11 - Gong-Bao menkė | 11,00 € / 15,50 € | - | (Paprika, morkos, žemės riešutai) | Vidutiniškai aštru
+F12 - Traški lašiša apelsinų padaže | 14,50 € / 19,50 € | - | (Paprika, morkos) | -
+F13 - Aromatinga lašiša su sezamu | 14,50 € / 19,50 € | - | (Fri bulvytės) | -
+F14 - Lašiša su saldžiarūgščiu padažu | 14,50 € / 19,50 € | - | (Morkos, paprika) | -
+F15 - Aštri lašiša saldžiarūgščiame padaže | 18,50 € | - | (Morkos, paprika, kiniški grybai) | Mažai aštru
+## Jautienos patiekalai
+J1 - Traški jautiena su saldžiarūgščiu ir sojos padažu | 15,00 € / 19,00 € | - | (Fri bulvytės) | -
+J2 - Traški Pekino jautiena | 14,50 € / 19,50 € | - | (Morkos, agurkai) | -
+J3 - Jautiena su Xianggu grybais ir bambukų ūgliais | 13,00 € / 17,50 € | - | (Morkos, paprika) | -
+J4 - Jautiena aštriame padaže | 13,00 € / 17,50 € | - | (Morkos, paprika, čili pipirai) | Vidutiniškai aštru
+J5 - Keptas jautienos liežuvis | 20,00 € | - | (Svogūnai, česnakai, paprika, morkos) | -
+J6 - Jautiena su austrių padažu | 18,00 € | - | (Svogūnai, paprika) | -
+J7 - Jautiena su žemės riešutais saldžiarūgščiame padaže | 15,00 € / 19,00 € | - | (Morkos, paprika) | Mažai aštru
+J8 - Kari jautiena | 13,00 € / 16,50 € | - | (Morkos, paprika, svogūnai) | Mažai aštru
+J9 - Saldžiarūgštė jautiena su jūros gėrybėmis | 15,50 € / 19,50 € | - | (Morkos, paprika) | Mažai aštru
+J10 - „Gan Bian“ jautiena | 15,00 € / 19,50 € | - | (Svogūnai, morkos, salierai, paprika) | Labai aštru
+J11 - Jautienos gabaliukai saldžiarūgščiai aštriame padaže | 15,00 € / 19,50 € | - | (Morkos, agurkai) | Mažai aštru
+J12 - Aromatinga jautiena aštriame padaže | 17,00 € | - | (Aisbergo salotos, sojų daigai) | Labai aštru
+J13 - Jautiena sojų padaže | 17,00 € | - | (Paprika, morkos, svogūnai, bambukų ūgliai) | -
+O12 - Troškinta jautiena sojų padaže | 16,50 € | - | (Pekino kopūstai) | -
+## Jūros gėrybių patiekalai
+G1 - Jūros gėrybės su sojos padažu | 20,50 € | - | (Morkos, paprika, mažieji kukurūzai) | -
+G2 - Jūros gėrybės akmens masės keptuvėje | 20,50 € | - | (Morkos, paprika, svogūnai) | -
+G3 - Jūros gėrybės saldžiarūgščiame padaže | 16,00 € / 21,50 € | - | (Morkos, paprika) | Mažai aštru
+G4 - Jūros gėrybės su kiauliena | 14,50 € / 19,50 € | - | (Morkos, paprika) | -
+G5 - Aromatingos krevetės | 23,50 € | - | - | -
+G6 - Karališkos krevetės apelsinų padaže | 33,50 € | - | (Paprika) | -
+G7 - Krevetės saldžiarūgščiai aštriame padaže | 21,00 € / 26,50 € | - | (Morkos, paprika, kiniški juodi grybai) | Mažai aštru
+G9 - Aromatingos varlių šlaunelės aštriame padaže | 19,50 € | - | (Aisbergo salotos, sojų daigai) | Labai aštru
+G10 - Kalmarų žiedai su skirtingais padažais | 15,50 € | - | - | -
+G11 - Karališkos krevetės sojų padaže | 33,50 € | - | (Bambukų ūgliai, Xianggu grybai) | -
+G12 - Kepti kalmarai su vištiena ir krevetėmis | 16,50 € | - | (Morkos, paprika, Xianggu grybai) | -
+G13 - Varlių šlaunelės saldžiarūgščiai aštriame padaže | 23,50 € | - | (Morkos, paprika) | Mažai aštru
+G14 - Traškios varlių šlaunelės | 22,00 € | - | - | -
+G15 - Traškios karališkos krevetės su skirtingais padažais | 28,00 € | - | - | -
+G16 - Jūros gėrybės sojų padaže | 19,00 € | - | (Juodi ir balti kiniški grybai, svogūnai, morkos, paprika) | -
+O14 - Apkeptos krevetės (majonezo ir vasabi padažas) | 16,00 € | - | (Žirneliai, ananasai, juodasis sezamas) | Vidutiniškai aštru
+## Antienos patiekalai
+H1 - Kepta Pekino antis | 36,00 € | - | (Porai, agurkai, kiniški blyneliai) | -
+H2 - Antis be kaulų aštriame padaže, akmens masės keptuvėje | 27,00 € | - | (Morkos, paprika, svogūnai, čili pipirai, salierai, Xianggu grybai, šparaginės pupelės) | -
+H3 - Traški antis su Xianggu grybais ir bambukų ūgliais | 23,00 € | - | (Morkos, paprika) | -
+H4 - Traški antis saldžiarūgščiai aštriame padaže | 23,00 € | - | (Morkos, paprika, juodi kiniški grybai) | Mažai aštru
+H5 - Aromatinga, traški antis | 23,50 € | - | - | -
+## Kiti mėsos patiekalai
+O10 - Avienos šašlykas | 13,50 € | 5 vnt. | - | Mažai aštru
+O13 - Kepenys su daržovėmis | 14,50 € | - | (Paprika, česnakas, čili, salieras, sezamas, kuminas) | Vidutiniškai aštru
+P1 - Kepti kiaulienos šonkauliukai | 16,50 € | - | (Paprika, morkos) | -
+P2 - Kepti kiaulienos šonkauliukai aštriame padaže | 16,50 € | - | (Morkos, paprika, svogūnai) | Vidutiniškai aštru
+P3 - Traškūs kiaulienos šonkauliukai su skirtingais padažais | 16,50 € | - | - | -
+P7 - Kepti traškūs sparneliai | 15,00 € | - | - | -
+P8 - Sparneliai saldžiarūgščiame padaže | 10,50 € / 16,50 € | - | (Paprika, morkos) | -
+P9 - Sparneliai aštriame padaže | 10,50 € / 16,50 € | - | (Paprika, morkos, svogūnai) | Vidutiniškai aštru
+P11 - Traškios vištienos širdelės | 11,50 € | - | (Paprika, čili pipirai) | Vidutiniškai aštru
+O15 - Saldžiarūgščiai aštrūs sparneliai | 14,50 € | - | (Paprika, salieras, svogūnas, sezamas, čili) | Vidutiniškai aštru
+O16 - Šonkauliai saldžiarūgščiai aštriame padaže | 17,50 € | - | (Raudonieji svogūnai, paprika, salieras, čili) | Vidutiniškai aštru
+O17 - Aštrūs šonkauliukai | 17,00 € | - | (Raudonasis svogūnas, paprika, salieras, čili, sezamas) | Vidutiniškai aštru
+V2 - Kepti vištienos kukulaičiai | 11,50 € | - | (Vištienos kukulaičiai, bulvių kroketai, pomidorai, agurkai, pomidorų padažas) | -
+V4 - Traški vištiena | 12,00 € | - | (Traškūs vištienos gabaliukai, agurkai, pomidorų padažas) | -
+V6 - Traškūs vištienos kąsniukai su braškių uogiene | 12,50 € | - | - | -
+## Ryžiai ir makaronai
+N1 - Ryžiai | 2,50 € | - | - | -
+N2 - Ryžiai su kiaušiniais | 3,50 € | - | - | -
+N3 - Ryžiai su kiaušiniais ir daržovėmis | 3,80 € | - | - | -
+N4 - Ryžiai su krevetėmis ir daržovėmis | 8,80 € | - | (Kiaušiniai) | -
+N5 - Ryžiai su kepinta jautiena ir daržovėmis | 8,80 € | - | (Svogūnai, juodi ir balti kiniški grybai, kiaušiniai) | -
+N6 - Ryžiai su kepinta vištiena ir daržovėmis | 8,80 € | - | (Kiaušiniai) | -
+N7 - Spring roll su daržovėmis | 9,50 € | - | - | -
+N8 - Kiniški makaronai su jautiena ir kariu | 9,00 € | - | (Jautiena, svogūnai, paprika) | Mažai aštru
+N9 - Aštrūs kiniški makaronai su kiauliena | 9,00 € | - | (Morkos, paprika) | -
+N10 - Kiniški makaronai su vištiena | 9,00 € | - | (Pievagrybiai, pekino kopūstai, morkos) | -
+N11 - Kiniški makaronai su jūros gėrybėmis | 9,50 € | - | (Brokoliai, morkos) | -
+N12 - Kiniški makaronai su kalmarais ir austrių padažu | 9,50 € | - | (Morkos, paprika, salierai) | -
+N13 - Ryžiai su kiaušiniais ir pomidorais | 8,00 € | - | - | -
+N14 - Kiniški makaronai su vištiena ir daržovėmis sojų padaže | 9,00 € | - | (Vištiena, agurkai, pomidorai, pekino kopūstai) | -
+N15 - Bulvytės fri | 5,50 € | - | - | -
+O19 - Makaronai su krevetėmis | 10,50 € | - | (Pomidorai, brokoliai, svogūnai) | -
+## Papildomi priedai
+Papildomas padažas | 2,00 EUR | - | - | -
+Papildomas aštrus aliejus | 3,00 EUR | - | - | -
+Papildomas sojos | 3,00 EUR | - | - | -
+## Ledai ir nealkoholiniai kokteiliai
+Įvairių skonių | 5,50 EUR | - | - | -
+Su grenadine | 5,50 EUR | - | - | -
+Su šokoladu | 5,50 EUR | - | - | -
+Pieno kokteilis | 5,50 EUR | - | - | -
+Mors | 5,50 EUR | - | - | -
+Sulčių ledų kokteilis „Ledkalnis“ | 5,50 EUR | - | - | -
+Avokado, ledų ir pieno kokteilis | 5,50 EUR | - | - | -
+Mangų kokteilis | 5,50 EUR | - | - | -
+## Saldieji patiekalai
+M1 - Vaisių asorti su karamele | 13,00 € | - | - | -
+M2 - Blyneliai su sezamu | 12,00 € | - | - | -
+M3 - Bananai su karamele | 12,50 € | - | - | -
+M4 - Obuoliai su karamele | 12,00 € | - | - | -
+M5 - Apelsinai su karamele | 12,00 € | - | - | -
+M8 - Karšti kiniški ledai | 10,00 € | - | - | -
+M9 - Desertas „Dviems“ | 8,00 € | - | - | -

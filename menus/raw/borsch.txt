@@ -1,0 +1,60 @@
+# key: n1283195523
+# name: Borsch
+# source: https://borsch.lt/restorano-meniu/ | Borsch restorano meniu (oficiali svetainė)
+# checked: 2027-01-02
+# places: n1283195523
+# note: Keli ilgi patiekalų aprašymai svetainėje tęsiasi toliau, čia rodoma jų pradžia.
+## Barščiai ir sriubos
+„Šefo“ ukrainietiški barščiai su taurele degtinės | €16,00 | - | Su mielinėmis bandelėmis, sūdytais lašiniais, žaluma ir taurele degtinės | -
+„Šefo“ ukrainietiški barščiai be taurelės degtinės | €12,00 | - | Su mielinėmis bandelėmis, sūdytais lašiniais ir žaluma | -
+Ukrainietiški barščiai su mielinėmis bandelėmis | €10,00 | didelė porcija | - | -
+Ukrainietiški barščiai su mielinėmis bandelėmis | €7,00 | maža porcija | - | -
+Raugintų kopūstų sriuba su rūkytais šonkauliais bei grietine | €11,00 | - | Su juodos duonos riekelėmis, užteptomis lašinių paštetu, pagardintomis svogūnų laiškais | -
+Švelni skaidri lašišos sriuba | €6,00 | - | - | -
+Vištienos sultinys su plėšyta vištiena ir bulvių kliackais | €6,00 | - | - | -
+## Šaltieji užkandžiai
+„Olivjė“ salotos su kokteilinėmis krevetėmis ir sūdyta lašiša | €10.00 | - | - | -
+„Olivjė“ salotos su virta jautiena | €9.00 | - | - | -
+Šviežių ir marinuotų daržovių asorti | €10.00 | - | - | -
+Silkė pataluose | €10.00 | - | - | -
+Liežuvio salotos su agurkais, ridikėliais ir porais | €10,00 | - | - | -
+Cezario salotos su vištienos filė | €11,00 | - | - | -
+Cezario salotos su kepta lašiša | €12,00 | - | - | -
+## Koldūnai
+Su bulvių ir keptų svogūnų įdaru | €13,00 | - | Su grietinėlės ir spirgučių padažu | -
+Su mėsa | €13.00 | - | Su grietine ir actu su žalumynais | -
+Su vištų kepenėlių įdaru | €13.00 | - | Su baravykų padažu | -
+Su kopūstų ir baravykų įdaru | €13.00 | - | Grietinėlės ir spirgučių padaže | -
+Su vyšnių įdaru | €13,00 | - | Su saldžios grietinėlės padažu | -
+Specialus pasiūlymas: ukrainietiški barščiai (maža porcija) ir koldūnų bei virtinių asorti | €18.00 | - | - | -
+## Lašiniai
+Lašinių asorti, 3 rūšių lašiniai | €19.00 | - | Su marinuotomis daržovėmis ir juoda duona | -
+Lašinių paštetas su česnakais | €7,00 | - | Su juoda duona | -
+## Pagrindiniai patiekalai
+„Kijevo“ kotletukai | €17.00 | - | Su bulvių pudingu ir šviežių daržovių salotomis | -
+Viščiukas „Tabaka“ | €15.00 | maža porcija | Su marinuotomis daržovėmis ir česnakiniu padažu | -
+Viščiukas „Tabaka“ | €20.00 | didelė porcija | Su marinuotomis daržovėmis ir česnakiniu padažu | -
+Žąsies kulšelė | €18.00 | - | Su bulvių pudingu ir burokėlių bei riešutų salotomis | -
+Naminės dešrelės | €17.00 | - | Su kepintomis bulvėmis, šonine ir aštriomis marinuotomis daržovėmis | -
+Vištienos filė kepsnys, įdarytas Fetos sūriu ir špinatais | €16.00 | - | Su bulvių pudingu | -
+Lašišos kepsnys | €18.00 | - | Su žaliomis salotomis, vyšniniais pomidorais, mėlynaisiais svogūnais, alyvuogėmis | -
+Jaučio žandai, ilgai troškinti raudonojo vyno padaže | €20.00 | - | Su bulvių pudingu ir mažosiomis morkytėmis | -
+Erškėto kepsneliai, kepti ant griliaus | €25.00 | - | Su šparaginėmis pupelėmis ir ryžiais | -
+## Blynai
+Lietiniai blynai su varške | €12.00 | - | Su trintų aviečių padažu, grietine ir šviežiomis uogomis | -
+Bulviniai blynai su silke | €13.00 | - | - | -
+Bulviniai blynai su miško grybų padažu arba grietine | €11.00 | - | - | -
+Bulviniai blynai su sūdyta lašiša | €14.00 | - | Su vyšniniais pomidorais ir varškės bei agurkų padažu | -
+Bulviniai blynai su spirgučiais | €12.00 | - | Su grietine | -
+Kiaulienos sprandinės kepsnys su bulviniu blynu | €19,00 | - | Su grybų padažu | -
+## Užkandžiai prie vyno ir alaus
+Kepinta duona su švelniu sūrio padažu | €8.00 | - | - | -
+Rinkinys prie alaus | €18.00 | - | Kepta duona, rūkytos ausytės, vytintos dešrelės, fermentinis sūris, medžiotojų sūris su česnakiniu padažu | -
+Kepti vištienos sparneliai | €10.00 | - | Su „Adžikos“ padažu ir čili pipirais | -
+Žirniai su spirgučiais | €7,00 | - | - | -
+Karališkas didysis užkandžių rinkinys | €30.00 | - | Kepta duona, vytintos mėsos, sūriai, alyvuogės, sūdyti žemės riešutai, pistacijos | -
+## Saldieji patiekalai
+„Kijevo“ tortas | €7.00 | - | - | -
+„Pavlova“ ukrainietiškas desertas su šviežiomis uogomis | €7.00 | - | - | -
+Vaniliniai ledai su vaisiais ar šokoladiniu užpilu | €6.00 | - | - | -
+„Brownie“ šokoladinis desertas | €7,00 | - | Su vaniliniais ledais | -

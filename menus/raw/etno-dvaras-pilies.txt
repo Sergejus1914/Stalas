@@ -1,0 +1,83 @@
+# key: n1283022809
+# name: Etno Dvaras, Pilies g. 16
+# source: https://etnodvaras.lt/vaises/ | Etno Dvaras valgiaraštis (oficiali svetainė)
+# checked: 2027-01-01
+# places: n1283022809
+# note: Restorano svetainėje nurodyta, kad kainos taikomos restoranui Pilies g., Vilniuje. Skyrius sudarė STALAS, nes svetainės tekste jų pavadinimų nėra.
+## Užkandžiai
+GRUZDINTI VIŠTIENOS GABALIUKAI | 9,95 € | - | Su česnakiniu padažu | -
+SILKIŲ UŽKANDIS | 7,95 € | - | Su karštomis bulvėmis, mėlynaisiais svogūnais, daržovėmis ir grietine | -
+KEPINTOS DUONOS LAZDELĖS SU SŪRIO PADAŽU | 6,95 € | - | - | -
+ŽIRNIAI SU SPIRGUČIAIS | 6,95 € | - | - | -
+KASTINYS SU KARŠTA BULVE | 7,55 € | - | - | -
+SILKIŲ SLUOKSNINYS (SILKĖ PATALUOSE) | 8,75 € | - | Silkių filė su virtais burokėliais, bulvėmis, žaliaisiais žirneliais, mėlynaisiais svogūnais, majonezu ir kiaušiniais | -
+MEDAUS, VARŠKĖS SŪRIO IR ŠVIEŽIŲ AGURKŲ RAGAUTUVĖS | 7,55 € | - | Natūralus lietuviškas medus, šviežias varškės sūris, švieži agurkai | -
+UŽKANDŽIAI PRIE ALAUS | 9,95 € | - | Sūdyti lašiniai, rūkyta šoninė, sūrių rinkinys, mėlynieji svogūnai, sezoniniai agurkai | -
+KARŠTŲ SŪRIO GABALIUKŲ RINKINYS | 11,75 € | - | - | -
+## Sriubos
+ŠALTIBARŠČIAI | 5,95 € | - | - | -
+BUROKĖLIŲ | 5,95 € | - | Su miško grybais ir mėsos gabaliukais | -
+RAUGINTŲ KOPŪSTŲ SRIUBA | 5,95 € | - | Su kiaulienos šonkauliuku | -
+MIŠKO GRYBŲ TIRŠTASRIUBĖ | 8,95 € | - | Patiekiama duonos kubilėlyje su šoninės gabaliukais | -
+## Salotos
+BROKOLIŲ SALOTOS SU VIŠTIENA | 10,55 € | - | Švieži brokoliai, džiovintos spanguolės, majonezo padažas ir viščiuko krūtinėlė, apkepta su kietuoju sūriu | -
+KEPTO VARŠKĖS SŪRIO SALOTOS | 8,95 € | - | Keptas lietuviškas varškės sūris, pomidorai, agurkai, mėlynieji svogūnai, saulėgrąžos, salotų lapai | -
+SVEIKUOLIŲ SALOTOS | 7,95 € | - | Pomidorai, agurkai, morkos, migdolų riekelės, saulėgrąžų, sezamų ir moliūgų sėklos, salotų lapai | -
+VIŠTIENOS | 9,95 € | - | Kepta vištiena, skrudinta šoninė, paprikos, pomidorai, agurkai, šviežių salotų lapai | -
+LAŠIŠŲ | 14,95 € | - | Kepta lašišų filė, juodosios alyvuogės, mėlynieji svogūnai, agurkai, pomidorai, salotų lapai | -
+## Cepelinai
+APKEPTI | 9,55 € | - | Tradiciniai cepelinai su mėsos įdaru apkepti keptuvėje, su grietine ir spirgučių padažu | -
+ĮDARYTI MĖSA, SU GRIETINE | 9,55 € | - | - | -
+TRADICINIAI, ĮDARYTI MĖSA | 9,55 € | - | Su spirgučių padažu ir grietine | -
+KAIMIŠKI, ĮDARYTI MĖSA | 9,55 € | - | Su spirgučių padažu | -
+DZŪKIŠKI, ĮDARYTI MĖSA | 9,55 € | - | Su grybų padažu | -
+ŽEMAITIŠKI, ĮDARYTI MĖSA | 9,55 € | - | Su kastiniu | -
+DVARININKŲ, ĮDARYTI MĖSA | 9,55 € | - | Su sviesto ir svogūnų padažu | -
+KUPIŠKĖNŲ, ĮDARYTI MĖSA | 9,55 € | - | Su varškės padažu | -
+VAIKAIČIO, ĮDARYTI VARŠKE | 9,55 € | - | Su grietine | -
+UOŠVĖS, ĮDARYTI VARŠKE | 9,55 € | - | Su varškės padažu | -
+ŠEIMININKŲ, ĮDARYTI VARŠKE | 9,55 € | - | Su spirgučių padažu ir grietine | -
+ŽENTO, ĮDARYTI VARŠKE | 9,55 € | - | Su spirgučių padažu | -
+MARČIOS, ĮDARYTI VARŠKE | 9,55 € | - | Su sviesto ir svogūnų padažu | -
+CEPELINŲ PUODYNĖ | 33,95 € | 4 asm. | Aštuoni tradiciniai cepelinai su spirgučių ir grietinės padažu | -
+## Bulviniai patiekalai
+BULVINIAI BLYNAI | 9,95 € | - | Su spirgučių padažu, grietine ar spirgučių ir grietinės padažu | -
+BULVINIAI BLYNAI SU MĖSA | 9,95 € | - | Su spirgučių padažu, grietine ar spirgučių ir grietinės padažu | -
+BULVINIAI BLYNAI SU ŠONINE | 10,55 € | - | Su spirgučių padažu, grietine ar spirgučių ir grietinės padažu | -
+BULVINIAI BLYNAI SU SŪDYTA LAŠIŠA | 12,95 € | - | Su varškės padažu | -
+BULVINIAI BLYNAI SU GRYBŲ PADAŽU | 9,95 € | - | - | -
+BULVINIAI BLYNAI SU BRUKNIŲ UOGIENE | 9,95 € | - | - | -
+BULVINIAI BLYNAI SU VARŠKĖS PADAŽU | 9,95 € | - | - | -
+BULVINIAI BLYNAI SU VIRTA KIAULĖS AUSIMI | 12,95 € | - | Su spirgučių ir grietinės padažu | -
+BULVINIAI VĖDARAI | 10,55 € | - | Su įmalta kiauliena, spirgučių padažu, grietine ar spirgučių ir grietinės padažu | -
+BULVIŲ PLOKŠTAINIS | 9,95 € | - | Su įmalta šonine, su grietine | -
+## Blyneliai, virtinukai ir koldūnai
+BLYNELIAI SU VARŠKĖS ĮDARU | 7,95 € | - | Su grietine ir trintomis braškėmis | -
+VARŠKĖS VIRTINUKAI | 7,95 € | - | Su sviesto ir grietinės arba saldžiuoju padažu | -
+TRADICINIAI RANKŲ DARBO VIRTI KOLDŪNAI SU MĖSA | 10,55 € | - | Su spirgučių padažu, spirgučių padažu ir grietine arba tik grietine | -
+## Karštieji patiekalai
+KAIMIŠKA KIAUŠINIENĖ | 8,95 € | - | Su rūkyta šonine kepti kiaušiniai, pomidorai, agurkai, mėlynieji svogūnai ir pomidorų padažas | -
+TRAŠKIOJI VIŠTIENA | 12,55 € | - | Gruzdinti vištienos gabaliukai, bulvių skiltelės, daržovių salotos ir kietojo sūrio padažas | -
+KEPTA VIŠČIUKO KRŪTINĖLĖ | 11,95 € | - | Krosnyje kepta vištos krūtinėlė su žaliuoju sviestu, šviežiomis daržovėmis, bulvių koše | -
+KYJIVO KOTLETAS | 12,55 € | - | Vištienos kotletas su žaliojo sviesto įdaru, su bulvių koše arba gruzdintomis bulvytėmis | -
+„MOČIUTĖS“ MALTINIAI | 9,95 € | - | Su burokėlių salotomis, sezoniniais agurkais, bulvių koše arba bulvių skiltelėmis ir baltuoju padažu | -
+NAMINĖ DEŠROS RINGĖ | 12,55 € | - | Kepta kiaulienos dešrelė su bulvių koše ir krienų padažu | -
+KRAUJINIAI VĖDARAI | 10,95 € | - | Su grietine arba su spirgučių padažu ir grietine | -
+ŠONINĖS KEPSNYS SU KRIENAIS | 12,55 € | - | Bulvių košė, kopūstai ir burokėlių salotos | -
+„STIPRUOLIŲ“ KEPSNYS | 13,95 € | - | Kiaulienos sprandinė, gruzdintos bulvytės, kopūstų salotos, pomidorai, aitrus česnakų padažas | -
+ŠONKAULIUKAI | 17,55 € | - | Krosnyje ilgai kepti kiaulienos šonkauliukai, pagardinti kepsnių padažo glazūra | -
+JAUTIENOS JUOSTELĖS (BEFSTROGENAS) | 19,55 € | - | Grietinėlės, svogūnų ir pievagrybių padaže troškintos jautienos išpjovos juostelės su gruzdintomis bulvytėmis | -
+KEPTA KARKA | 20,95 € | - | Lėto virimo karka su kopūstų salotomis, marinuotais agurkais, krienų padažu ir bulvių koše | -
+PIPIRINIS DIDKEPSNIS | 26,95 € | - | Pipirų mišiniu pagardintas didkepsnis su keptu česnaku ir apkeptu pomidoru | -
+PONO VAIŠĖS (4 asm.) | 36,95 € | 4 asm. | Krosnyje kepta parūkyta karka, gruzdinti vištienos gabalėliai, kepta kiaulienos šoninė, skrudinti šoninės kąsneliai | -
+## Žuvies patiekalai
+GRUZDINTA MENKIŲ FILĖ | 14,95 € | - | Su gruzdintomis bulvių lazdelėmis, šviežiomis daržovėmis ir česnakiniu padažu | -
+KEPTA STERKO FILĖ | 17,95 € | - | Su kietuoju sūriu pagardinta bulvių koše, apkeptomis pupelėmis ir brokoliais | -
+LAŠIŠŲ KEPSNYS | 18,55 € | - | Ant ąžuolo lentelės keptas lašišos filė pjausnys su bulvių koše ir šviežiomis daržovėmis | -
+## Desertai
+NAMINĖS SPURGYTĖS | 6,95 € | - | Tradicinės varškės spurgytės su šviežiai trintomis braškėmis | -
+TINGINIO SKANĖSTAS | 6,95 € | - | - | Sudėtyje yra riešutų
+LEDAI SU TRINTOMIS BRAŠKĖMIS | 5,95 € | - | - | -
+LEDAI SU KARŠTU ŠOKOLADU IR RIEŠUTAIS | 6,55 € | - | - | -
+LEDŲ IR PIENO KOKTEILIAI | 4,95 € | - | Vanilinis, braškinis arba šokoladinis | -
+DVARO PYRAGAS | 6,95 € | - | Teiraukitės jus aptarnaujančio padavėjo | -
