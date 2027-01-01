@@ -238,4 +238,30 @@ select t.err('select register_new_restaurant(''Kauno kavinė'',''Laisvės al. 1'
 select t.ok((select count(*) from notifications where kind='reservation_new' and to_email='owner.a@test.lt')>=1, 'Restoranui paruoštas el. laiškas apie naują rezervaciją');
 select t.ok((select count(*) from notifications where to_email is null)=0, 'Klientui be el. pašto laiškas nekuriamas');
 select t.ok((select count(*) from audit_log where action like 'reservation.%')>=8, 'Visi rezervacijų veiksmai įrašyti į žurnalą');
+
+\echo '--- 11. Restorano prisijungimas ir administratoriaus įrankiai (0004)'
+:AS_PG
+insert into auth.users(id,email,is_anonymous) values ('00000000-0000-0000-0000-0000000000f1',null,true),('00000000-0000-0000-0000-0000000000f2','savininkas2@test.lt',false);
+reset role; do $$ begin perform set_config('request.jwt.claim.sub','00000000-0000-0000-0000-0000000000f1',false); end $$; set role authenticated;
+select t.err('select claim_osm_restaurant(''n555'',''Kavinė Ąžuolas'',''Gatvė 1'',54.69,25.27)', 'login_required', 'Anoniminis klientas negali registruoti restorano');
+reset role; do $$ begin perform set_config('request.jwt.claim.sub','00000000-0000-0000-0000-0000000000f2',false); end $$; set role authenticated;
+select t.err('select claim_osm_restaurant(''x1'',''Kavinė'',''Gatvė 1'',54.69,25.27)', 'invalid_osm_id', 'Neteisingas OpenStreetMap ID atmetamas');
+select claim_osm_restaurant('n555','Kavinė Ąžuolas','Gatvė 1',54.69,25.27) as rn \gset
+select t.ok((select status from restaurant_partners where restaurant_id=:'rn')='pending', 'Žemėlapio restorano registracija laukia administratoriaus patvirtinimo');
+select t.err(format('select register_partner(%L)', :'rA'), 'not_found', 'Bandomojo restorano negalima užregistruoti kaip tikro');
+select t.err('select admin_stats()', 'forbidden', 'Restorano savininkas nemato platformos suvestinės');
+:AS_C3
+select t.err('select claim_osm_restaurant(''n555'',''Kavinė Ąžuolas'',''Gatvė 1'',54.69,25.27)', 'already_claimed', 'To paties žemėlapio restorano negalima užregistruoti antrą kartą');
+:AS_ADM
+select t.ok((select owner_email from admin_partner_requests() where restaurant_id=:'rn')='savininkas2@test.lt', 'Administratorius mato registracijos užklausą su savininko el. paštu');
+select t.ok((admin_stats()->>'registered_users')::int >= 7 and (admin_stats()->>'guest_customers')::int = 1, 'Administratoriaus suvestinė skaičiuoja registruotus ir anoniminius vartotojus');
+:AS_PG
+select t.ok((select count(*) from notifications where kind='partner_request' and to_email='admin@test.lt')>=1, 'Administratoriui paruoštas laiškas apie naują registraciją');
+:AS_OA
+select set_hours(:'rA', '[{"weekday":1,"opens":"10:00","closes":"20:00"},{"weekday":2,"opens":"10:00","closes":"20:00"}]');
+select t.ok((select count(*) from restaurant_hours where restaurant_id=:'rA')=2, 'Darbo laikas išsaugomas vienu veiksmu');
+select t.err(format('select set_hours(%L, %L)', :'rA', '[{"weekday":1,"opens":"20:00","closes":"10:00"}]'), 'invalid_hours', 'Neteisingas darbo laikas atmetamas, senasis lieka');
+select t.ok((select count(*) from restaurant_hours where restaurant_id=:'rA')=2, 'Po klaidos darbo laikas nepasikeitė');
+:AS_OB
+select t.err(format('select set_hours(%L, %L)', :'rA', '[]'), 'forbidden', 'Kito restorano darbuotojas negali keisti darbo laiko');
 \echo 'VISI TESTAI PRAĖJO'
