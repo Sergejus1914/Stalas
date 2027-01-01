@@ -231,7 +231,7 @@ select admin_set_partner_status(:'rE', 'suspended');
 :AS_ANON
 select t.ok((select status::text from public_restaurants where id=:'rE')='listed', 'Sustabdytas restoranas vėl tik sąraše, rezervacijos išjungtos');
 :AS_NP
-select t.err('select register_new_restaurant(''Kauno kavinė'',''Laisvės al. 1'',54.90,23.90)', 'outside_vilnius', 'Naujas restoranas turi būti Vilniuje');
+select t.err('select register_new_restaurant(''Rygos kavinė'',''Brīvības iela 1'',56.95,24.11)', 'outside_lithuania', 'Naujas restoranas turi būti Lietuvoje (Kaunas ir kiti miestai leidžiami)');
 
 \echo '--- 10. Pranešimai ir žurnalas'
 :AS_PG

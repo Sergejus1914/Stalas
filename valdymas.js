@@ -21,6 +21,7 @@ const VALD = (() => {
     already_claimed: 'Šis restoranas jau užregistruotas.',
     invalid_osm_id: 'Šio restorano užregistruoti negalima.',
     outside_vilnius: 'Restoranas turi būti Vilniuje.',
+    outside_lithuania: 'Restoranas turi būti Lietuvoje.',
     invalid_hours: 'Uždarymo laikas turi būti vėlesnis už atidarymo.',
     'violates foreign key': 'Šis staliukas turi rezervacijų, todėl jo ištrinti negalima.',
     'Invalid login credentials': 'Neteisingas el. paštas arba slaptažodis.',
@@ -460,7 +461,7 @@ const VALD = (() => {
       go('kit'); toast('Prisijunkite arba susikurkite paskyrą. Po prisijungimo registracija bus pateikta automatiškai.'); return;
     }
     if (!confirm(`Užregistruoti „${unesc(r.n)}“ kaip jūsų restoraną? Administratorius patikrins ir patvirtins.`)) return;
-    const { data: nid, error } = await SB.rpc('claim_osm_restaurant', { p_osm_id: r.id, p_name: unesc(r.n), p_address: r.a ? unesc(r.a) : null, p_lat: r.ll[1], p_lon: r.ll[0], p_category: r.am || 'restaurant' });
+    const { data: nid, error } = await SB.rpc('claim_osm_restaurant', { p_osm_id: r.id, p_name: unesc(r.n), p_address: [unesc(r.a || ''), unesc(r.city || '')].filter(Boolean).join(', ') || null, p_lat: r.ll[1], p_lon: r.ll[0], p_category: r.am || 'restaurant' });
     if (error) return toast(lterr(error));
     try { $('dlg').close(); } catch (e) {}
     V.mem = null; V.rid = nid; V.tab = 'set'; go('kit'); toast('Registracija pateikta. Kol administratorius patvirtins, galite suvesti staliukus, darbo laiką ir meniu.');

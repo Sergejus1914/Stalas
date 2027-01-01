@@ -1,0 +1,252 @@
+/* STALAS dizaino sistema.
+   Spalvos: popierius, linas, rašalas, burokėlis (pagrindinė), krapai (atidaryta / laisva), medus (meniu su kainomis).
+   Šriftai: Young Serif (antraštės, meniu skyriai), Figtree (sąsaja, tekstas). */
+:root{
+  color-scheme:light;
+  --paper:#fff;--linen:#f2efea;--linen-2:#e9e4dd;--ink:#23181c;--mut:#675d62;--line:#e5dfdb;
+  --beet:#7a1f45;--beet-2:#5f1735;--beet-t:#f7e9ef;--on:#fff;
+  --dill:#2d6a45;--dill-t:#e5f0e8;--honey:#7d5100;--honey-t:#fff0c7;--sea:#285a78;--sea-t:#e4eef5;--coffee:#6a4a2f;--coffee-t:#f1e7db;
+  --warn:#9a5b00;--bad:#b3261e;
+  --serif:'Young Serif',Georgia,'Times New Roman',serif;--sans:Figtree,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r-lg:22px;--r-md:16px;--r-sm:10px;--pill:999px;
+  --float:0 10px 30px rgb(35 24 28 / 18%);--top-h:64px;--tab-h:0px;
+  /* senos valdymo skilties reikšmės */
+  --bg:var(--paper);--card:var(--paper);--sand:var(--line);--acc:var(--beet);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;--paper:#1a1416;--linen:#261e21;--linen-2:#30262a;--ink:#f3edef;--mut:#b4a8ad;--line:#3a2f33;
+  --beet:#ee9ab8;--beet-2:#f6b8cd;--beet-t:#3b1f2b;--on:#2a0a18;--dill:#86d0a0;--dill-t:#1c2e22;--honey:#f1c56a;--honey-t:#3a2d10;
+  --sea:#9cc6e2;--sea-t:#1b2a35;--coffee:#dcc1a3;--coffee-t:#33281e;--warn:#f0b35c;--bad:#ff8a80;--float:0 10px 30px rgb(0 0 0 / 50%)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top-h) + 72px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);font-feature-settings:"kern";-webkit-font-smoothing:antialiased;
+  padding:0 env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0)}
+a{color:var(--beet);text-underline-offset:.18em}a:hover{color:var(--beet-2)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(23px,2.6vw,28px)}h3{font-size:21px}h4{font-size:16px;margin:.9em 0 .2em;font-weight:650;font-family:var(--sans)}
+p{margin:.5em 0}small,.m{color:var(--mut)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--pill);
+  border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--mut)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.p,button.p,.btn.p{background:var(--beet);border-color:var(--beet);color:var(--on)}.p:hover{background:var(--beet-2);border-color:var(--beet-2);color:var(--on)}
+.ghost{border-color:transparent;background:transparent}
+input,select,textarea{min-height:44px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--paper);padding:8px 12px;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--beet)}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}label>input,label>select{color:var(--ink);font-size:16px}
+:focus-visible{outline:3px solid var(--beet);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:var(--r-sm)}.skip:focus{top:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.line{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}.line>span:last-child{text-align:right}
+.err{color:var(--bad);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* Viršutinė juosta */
+#top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+#top .wrap{display:flex;align-items:center;gap:18px;height:var(--top-h)}
+#logo{display:flex;align-items:center;gap:10px;font:26px/1 var(--serif);color:var(--ink);text-decoration:none;margin-right:auto}
+#logo svg{width:32px;height:32px;flex:none}
+#citybtn{min-height:40px;padding:0 14px 0 12px;font-size:15px;gap:6px}
+#citybtn svg{width:18px;height:18px}
+#nav{display:flex;gap:4px;align-items:center}
+#nav button{border:0;background:transparent;min-height:40px;padding:0 12px;font-weight:600;color:var(--mut);border-radius:var(--r-sm)}
+#nav button:hover{color:var(--ink);background:var(--linen)}
+#nav button.on{color:var(--beet);background:var(--beet-t)}
+#nav button svg{width:22px;height:22px;display:none}
+#nav button.demo{border:1.5px dashed var(--line);margin-left:6px}#nav button.demo.on{border-style:solid;border-color:var(--beet);background:var(--beet-t)}
+
+/* Pradžia */
+#hero{padding:44px 0 6px}
+#hero h1{font-size:clamp(38px,6.2vw,68px);line-height:1.02;max-width:13ch}
+#hero .lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:58ch;margin:14px 0 0}
+#bar{position:sticky;top:calc(var(--top-h) + env(safe-area-inset-top,0px));z-index:30;background:var(--paper);padding:14px 0 10px}
+#bar .wrap{display:flex;gap:10px;align-items:center}
+#sf{flex:1;position:relative;min-width:0}
+#sf svg{position:absolute;left:18px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+#q{width:100%;height:56px;border-radius:var(--pill);padding:0 20px 0 50px;font-size:17px;border:1.5px solid var(--line);background:var(--paper);box-shadow:0 1px 0 var(--line)}
+#q::placeholder{color:var(--mut)}
+#fbtn{height:56px;padding:0 20px}#fbtn b{background:var(--beet);color:var(--on);border-radius:var(--pill);min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 2px;max-width:1240px;margin:0 auto;scrollbar-width:none}#chips::-webkit-scrollbar{display:none}
+.chip{min-height:38px;padding:0 15px;font-size:14px;font-weight:600;border-width:1.5px;flex:none}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip i{font-style:normal;color:var(--mut);font-weight:500;margin-left:2px}.chip.on i{color:inherit;opacity:.75}
+
+#stage{max-width:1240px;margin:0 auto;padding:6px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,46%);gap:28px;align-items:start}
+#results{min-width:0}
+#mapw{position:sticky;top:calc(var(--top-h) + 92px);height:calc(100dvh - var(--top-h) - 112px);border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--linen)}
+#map{position:absolute;inset:0;background:var(--linen)}
+.home #hero,.map #hero{display:block}.map #hero{display:none}
+
+.sec{margin:26px 0 8px}.sec>header{display:flex;align-items:baseline;gap:12px;justify-content:space-between;margin-bottom:12px}
+.sec>header p{margin:0;color:var(--mut);font-size:14px}
+.count{font-size:14px;color:var(--mut);margin:18px 0 4px}
+
+/* Vietų sąrašas */
+.pl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:16px 10px;margin:0 -10px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;border-radius:var(--r-sm)}
+.pl:hover,.pl.sel{background:var(--linen)}
+.mono{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:25px/1 var(--serif);background:var(--beet-t);color:var(--beet);flex:none;overflow:hidden}
+.mono.cafe{background:var(--coffee-t);color:var(--coffee)}.mono.fast_food{background:var(--honey-t);color:var(--honey)}.mono.pub,.mono.biergarten{background:var(--dill-t);color:var(--dill)}
+.mono.ice_cream{background:var(--sea-t);color:var(--sea)}.mono.food_court{background:var(--linen-2);color:var(--ink)}.mono.test{background:var(--ink);color:var(--paper)}
+.mono img{width:100%;height:100%;object-fit:cover}
+.pl .nm{font-weight:700;font-size:17px;line-height:1.25;display:block;overflow-wrap:anywhere}
+.pl .mt{font-size:14.5px;color:var(--mut);display:block;margin-top:2px}
+.pl .st{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;font-size:13.5px}
+.open{color:var(--dill);font-weight:650}.closed{color:var(--mut)}
+.open::before,.closed::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:650;padding:3px 9px;border-radius:var(--pill);background:var(--linen);color:var(--ink);white-space:nowrap}
+.tag.menu{background:var(--honey-t);color:var(--honey)}.tag.book{background:var(--beet-t);color:var(--beet)}.tag.lvl{background:transparent;border:1px solid var(--line);letter-spacing:.04em}
+.tag.test{background:var(--ink);color:var(--paper)}
+.more{margin:18px 0 0;width:100%}
+.empty{padding:36px 0;text-align:left}.empty h3{margin-bottom:6px}
+
+/* Patiekalų paieškos rezultatai */
+.dishes{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;margin:6px 0 10px}
+.dh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.dh:last-child{border-bottom:0}.dh:hover{background:var(--linen)}
+.dh b{font-weight:650}.dh small{grid-column:1}.dh .pr{grid-row:1/3;grid-column:2;align-self:center}
+
+/* Horizontalūs rinkiniai */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,31%);gap:14px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.rc{scroll-snap-align:start;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;color:inherit;text-decoration:none;display:grid;gap:10px;align-content:start;background:var(--paper)}
+.rc:hover{border-color:var(--mut)}.rc .nm{font-weight:700;font-size:17px;line-height:1.25}.rc .mt{font-size:14px;color:var(--mut)}
+.rc .top{display:flex;gap:12px;align-items:center}.rc .mono{width:46px;height:46px;font-size:21px;border-radius:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;padding:14px 16px;border-radius:var(--r-md);background:var(--linen);border:0;text-align:left;font-weight:650;white-space:normal;justify-content:center}
+.tile:hover{background:var(--linen-2)}.tile small{font-weight:500}
+
+/* Žemėlapis */
+.pin{display:grid;place-items:center;min-width:34px;height:34px;padding:0 9px;border-radius:var(--pill);border:2px solid var(--paper);background:var(--paper);color:var(--ink);box-shadow:0 3px 10px rgb(0 0 0 / 28%);font:600 14px/1 var(--sans);cursor:pointer;min-height:0}
+.pin.p{background:var(--beet);color:#fff}.pin.on{outline:3px solid var(--ink);z-index:3;transform:scale(1.12)}
+.pin.cl{background:var(--ink);color:var(--paper)}
+.me{width:18px;height:18px;border-radius:50%;background:#1673ff;border:3px solid #fff;box-shadow:0 0 0 7px #1673ff33}
+#area{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:500;box-shadow:var(--float);min-height:40px}
+#loc{position:absolute;right:12px;top:12px;z-index:500;width:44px;padding:0;box-shadow:var(--float);border-radius:var(--r-sm)}
+#loc svg{width:22px;height:22px}
+#msg{position:absolute;left:12px;right:64px;top:62px;z-index:500;pointer-events:none}#msg span{display:inline-block;background:var(--paper);padding:6px 12px;border-radius:var(--r-sm);font-size:14px;box-shadow:var(--float);pointer-events:auto}
+#prev{position:absolute;left:12px;bottom:28px;z-index:600;width:min(390px,calc(100% - 24px));max-height:78%;overflow:auto;border-radius:var(--r-md);box-shadow:var(--float);background:var(--paper)}
+#prev .in{padding:18px}#prev h3{font-size:22px;margin:0 38px 4px 0}#prev .x{position:absolute;right:10px;top:10px;width:40px;min-height:40px;padding:0}
+.leaflet-container{font:inherit;z-index:0;background:var(--linen)}.leaflet-control-attribution{font-size:11px}
+#maptoggle{display:none}
+
+/* Restorano puslapis */
+#place{max-width:1240px;margin:0 auto;padding:14px 20px 64px}
+.pback{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:8px 0 18px}
+.phead .mono{width:84px;height:84px;font-size:38px;border-radius:22px}
+.phead h1{font-size:clamp(32px,4.6vw,52px);line-height:1.04;overflow-wrap:anywhere}
+.phead .mt{color:var(--mut);font-size:16px;margin-top:6px}
+.pstat{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 18px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.acts svg{width:18px;height:18px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.aside{position:sticky;top:calc(var(--top-h) + 16px);display:grid;gap:14px}
+.box{border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
+.box h3{font-size:19px;margin-bottom:6px}
+.minimap{height:220px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line)}
+.hours{width:100%;border-collapse:collapse;font-size:15px}.hours td{padding:5px 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{font-weight:700}
+.feats{display:flex;flex-wrap:wrap;gap:6px}
+.src{font-size:13.5px;color:var(--mut)}
+.owner{background:var(--linen);border-radius:var(--r-md);padding:18px;margin-top:26px}
+
+/* Meniu: spausdinto valgiaraščio principas su taškų linija iki kainos */
+.menu{margin-top:4px}
+.menu>header{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.mnote{background:var(--linen);border-radius:var(--r-sm);padding:10px 14px;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.mcats{position:sticky;top:calc(var(--top-h) + env(safe-area-inset-top,0px));z-index:20;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.mcats::-webkit-scrollbar{display:none}.mcats .chip{min-height:36px}
+.msec{padding-top:8px}.msec h3{font-size:24px;margin:22px 0 6px}
+.it{padding:12px 0;border-bottom:1px dashed var(--line)}
+.it .ln{display:flex;align-items:last baseline;gap:10px}
+.it .dn{font-weight:650;font-size:16.5px;line-height:1.3}
+.it .ld{flex:1;min-width:18px;border-bottom:2px dotted color-mix(in srgb,var(--mut) 45%,transparent);transform:translateY(-5px)}
+.pr{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:16.5px}
+.pr.nc{font-weight:600;font-size:13.5px;color:var(--warn)}
+.it .ds{font-size:14.5px;color:var(--mut);margin-top:3px;max-width:62ch}
+.it .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.it.ph{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px}.it.ph img{width:76px;height:76px;border-radius:12px;object-fit:cover;background:var(--linen)}
+.tag.warn{background:#fff3e0;color:var(--warn)}
+mark{background:var(--honey-t);color:inherit;border-radius:3px;padding:0 2px}
+
+/* Dialogai ir lapai */
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:var(--r-lg);width:min(600px,94vw);max-height:90dvh;padding:24px;box-shadow:var(--float)}
+dialog::backdrop{background:rgb(20 12 16 / 55%)}
+dialog h2{margin-bottom:8px}
+.sheet h2{font-size:24px}.sheet .fs{display:grid;gap:18px;margin:16px 0}
+.fs fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}.fs legend{font-weight:700;margin-bottom:6px;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--pill);color:var(--ink);font-size:14.5px;cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.opts label:has(input:focus-visible){outline:3px solid var(--beet);outline-offset:2px}
+.sheetbar{display:flex;gap:10px;justify-content:space-between;position:sticky;bottom:-24px;background:var(--paper);padding:14px 0 0;border-top:1px solid var(--line)}
+.cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:12px}
+.cities button{justify-content:space-between;border-radius:var(--r-sm);min-height:48px}
+.cities button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cities button small{color:inherit;opacity:.7;font-weight:500}
+
+/* Rezervacija */
+.book{border:1.5px solid var(--beet);border-radius:var(--r-md);padding:16px 18px;margin:0 0 26px;background:var(--beet-t)}
+.book h2{font-size:22px;margin-bottom:10px}.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.slots button{min-width:78px;background:var(--paper)}
+.tl{border-left:3px solid var(--beet);padding-left:14px;margin:14px 0}
+.qty{display:flex;flex:none;align-items:center;gap:10px}.qty button{min-width:44px;padding:0}
+.dish{display:flex;gap:10px;align-items:center}.dish img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:var(--linen)}
+
+/* Apačia */
+#foot{border-top:1px solid var(--line);margin-top:20px;padding:28px 0 40px;color:var(--mut);font-size:14px}
+#foot .wrap{display:grid;gap:8px}
+
+/* Valdymo skiltis (valdymas.js) ir „Mano vizitai“ */
+#app{max-width:1040px;margin:0 auto;padding:22px 20px 60px}
+#app>h2,#app .vhead h2{font-size:clamp(26px,3vw,34px)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}.in{padding:16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px;scrollbar-width:none}.tabs button{white-space:nowrap;min-height:40px}
+.tabs button.on,.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.vhead h2{margin:.2em 0}
+.rv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;margin:8px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px}
+.rv.pending{border-left-color:#c27c0e}.rv.confirmed{border-left-color:var(--beet)}.rv.cancelled,.rv.declined{opacity:.6}
+.badge{font-size:13px;padding:3px 9px;border-radius:20px;background:var(--linen);white-space:nowrap}
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:0 0 8px}.sum div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.sum dt{font-size:13px;color:var(--mut)}.sum dd{margin:2px 0 0;font-size:22px;font-weight:650}
+.kc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.kc.served{opacity:.55}
+.ed{align-items:end;padding:6px 0;border-bottom:1px solid var(--line)}.ed input[type=number]{width:90px}.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}.grow{flex:1;min-width:160px}.full{flex-basis:100%}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);z-index:9999;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:14px;max-width:min(520px,92vw);box-shadow:var(--float);font-size:15px}
+.ph{width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--linen);display:grid;place-items:center;flex:none}.ph img{width:100%;height:100%;object-fit:cover}.ph span{font-size:11px;color:var(--mut);text-align:center;padding:4px}
+label.btn{display:inline-flex;align-items:center;cursor:pointer;color:var(--ink);font-size:15px}
+.imp{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0 14px}.imp pre{white-space:pre-wrap;font-size:13px;background:var(--linen);padding:8px;border-radius:8px}
+
+/* Planšetė ir telefonas */
+@media (max-width:959px){
+  :root{--tab-h:66px}
+  body{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px))}
+  #top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)} /* kitaip fiksuota apatinė juosta prisiriša prie viršutinės */
+  #top .wrap{height:58px;gap:10px}:root{--top-h:58px}
+  #nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--paper);border-top:1px solid var(--line);height:calc(var(--tab-h) + env(safe-area-inset-bottom,0px));padding:4px 6px env(safe-area-inset-bottom,0px);justify-content:space-around;gap:0;overflow-x:auto;scrollbar-width:none}
+  #nav button{flex:1 0 64px;flex-direction:column;gap:3px;font-size:11.5px;font-weight:650;min-height:56px;padding:4px 2px;border-radius:12px}
+  #nav button svg{display:block}#nav button.on{background:transparent}
+  #nav button.demo{flex:0 0 64px;margin:0;border:0}#nav button.demo.on{background:var(--beet-t)}#nav .dl{display:none}
+  #stage{grid-template-columns:1fr;padding:0 16px 30px}
+  .wrap{padding:0 16px}#chips{padding:4px 16px 2px}
+  #mapw{display:none}
+  #hero{padding:24px 0 0}
+  #bar{padding:12px 0 8px}#q{height:52px;font-size:16px}#fbtn{height:52px;padding:0 14px}#fbtn .fl{display:none}
+  #maptoggle{display:inline-flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 14px);z-index:55;background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:var(--float);min-height:46px;padding:0 20px}
+  #maptoggle svg{width:18px;height:18px}
+  body.map #results,body.map #foot{display:none}
+  body.map #mapw{display:block;position:fixed;left:0;right:0;top:calc(var(--top-h) + env(safe-area-inset-top,0px) + 124px);bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px));height:auto;border-radius:0;border:0;z-index:10}
+  body.map #bar{position:fixed;left:0;right:0;top:calc(var(--top-h) + env(safe-area-inset-top,0px));z-index:30}
+  body.map #chips{position:fixed;left:0;right:0;top:calc(var(--top-h) + env(safe-area-inset-top,0px) + 74px);z-index:30;background:var(--paper);padding-bottom:10px;max-width:none}
+  body.map #prev{left:0;right:0;bottom:0;width:100%;max-height:72%;border-radius:22px 22px 0 0}
+  body.place #maptoggle,body.app #maptoggle{display:none}
+  .pgrid{grid-template-columns:1fr;gap:10px}.aside{position:static}
+  .phead{grid-template-columns:1fr;gap:12px}.phead .mono{width:64px;height:64px;font-size:30px;border-radius:18px}
+  #place{padding:10px 16px 40px}
+  .rail{grid-auto-columns:minmax(240px,78%)}
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92dvh;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:420px){#logo span{display:none}#citybtn{max-width:60vw}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{#top,#bar,#chips,#mapw,#foot,#nav,#maptoggle,.tabs,#toast,.vhead .row,.acts button,#vt>.row,dialog{display:none!important}
+  body{background:#fff;color:#000;padding:0}#app{max-width:none;padding:0}.rv,.kc{break-inside:avoid;border:1px solid #999}}

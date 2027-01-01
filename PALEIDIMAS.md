@@ -5,6 +5,7 @@ Paruošta 2027-01-01. Kainos patikrintos internete tą dieną; prieš mokėdami 
 ## 1. Ką padaryti dabar (apie 15 min., viskas iš iPad)
 
 - [ ] Supabase → SQL Editor paleisti `supabase/migrations/0005_menu_and_privacy.sql` (patiekalų nuotraukos, meniu importas, duomenų ištrynimas).
+- [ ] Supabase → SQL Editor paleisti `supabase/migrations/0006_lithuania.sql` (restoranai gali registruotis visoje Lietuvoje, ne tik Vilniuje).
 - [ ] Supabase → Authentication → URL Configuration: „Site URL“ `https://sergejus1914.github.io/Stalas/`, o „Redirect URLs“ pridėti `https://sergejus1914.github.io/Stalas/**`. Tada patvirtinimo laiško nuoroda grąžins į svetainę.
 - [ ] Svetainėje „Restoranui“ → „Sukurti paskyrą“ su tuo pačiu el. paštu kaip Supabase paskyroje, patvirtinti laiške.
 - [ ] Supabase → SQL Editor paleisti `supabase/make_me_owner.sql` (tampate administratoriumi ir TEST restorano savininku).
@@ -35,7 +36,7 @@ Lietuvoje pirkėjai dažnai moka per banko nuorodas, todėl Montonio ar Paysera 
 
 ## 4. Restoranų duomenys
 
-- Žemėlapyje 1 164 vietos iš OpenStreetMap (atnaujinta 2027-01-01), iš jų 85 su terasa, 221 bent iš dalies pritaikytos neįgaliesiems, 53 su vegetariškais patiekalais. Reikia rodyti „© OpenStreetMap contributors“ (jau rodoma).
+- Svetainėje 3 310 vietų visoje Lietuvoje iš OpenStreetMap (atnaujinta 2027-01-01): Vilniuje 1 150, Kaune 554, Klaipėdoje 199, Šiauliuose 145, Palangoje 138 ir dar 30 miestų. Reikia rodyti „© OpenStreetMap contributors“ (jau rodoma).
 - Duomenis verta atnaujinti kas kelis mėnesius. Vieši Overpass serveriai dažnai perkrauti; patikimiau turėti savo importą (Supabase, `scripts/import-osm.ts` projekte stalas-app) arba paprašyti Claude.
 - Restoranai patys gali pataisyti savo informaciją OpenStreetMap (openstreetmap.org).
 - Meniu, kainų ir nuotraukų iš Wolt, Bolt Food ar kitų platformų kopijuoti negalima: jas turi įkelti patys restoranai.
