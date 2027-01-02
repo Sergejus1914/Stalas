@@ -9,6 +9,8 @@ Rezervacijų, staliukų, išankstinių užsakymų, partnerių ir administravimo 
 - `migrations/0003_grants.sql`: aiškios prieigos teisės svetainei (RLS vis tiek riboja, kas ką mato).
 - `migrations/0004_partner_tools.sql`: „Tai mano restoranas“ registracija, administratoriaus partnerių sąrašas ir suvestinė, darbo laiko išsaugojimas vienu veiksmu.
 - `migrations/0005_menu_and_privacy.sql`: patiekalų nuotraukos (Supabase Storage aplankas `menu-photos`), meniu importas, kliento duomenų ištrynimas ir senų kontaktų anonimizavimas (BDAR).
+- `migrations/0006_lithuania.sql`: restoranai gali registruotis visoje Lietuvoje.
+- `migrations/0007_booking_requests.sql`: rezervacijų užklausos restoranams, kurie dar nėra partneriai (svečias pateikia, administratorius perduoda restoranui ir pažymi atsakymą), taip pat įtrauktos į „Ištrinti mano duomenis“ ir senų kontaktų šalinimą.
 - `make_me_owner.sql`: padaro jus administratoriumi ir bandomojo restorano savininku (paleisti po registracijos svetainėje).
 - `tests/`: testai vietinei duomenų bazei (Supabase projekte jų **nevykdyti**).
 
@@ -40,7 +42,7 @@ Rezervacijų, staliukų, išankstinių užsakymų, partnerių ir administravimo 
 1. Atidarykite supabase.com → **Start your project** → prisijunkite su GitHub.
 2. **New project**: pavadinimas `stalas`, regionas arčiausiai Vilniaus (pvz., Stockholm arba Frankfurt). Duomenų bazės slaptažodį išsaugokite slaptažodžių tvarkyklėje ir **niekam nesiųskite**.
 3. **SQL Editor** → **New query**. Atidarykite `migrations/0001_init.sql` GitHub'e → mygtukas **Raw** → pažymėkite viską → Copy → įklijuokite → **Run**.
-4. Pakartokite su `migrations/0002_reservations.sql`, `0003_grants.sql`, `0004_partner_tools.sql` ir `0005_menu_and_privacy.sql` (eilės tvarka) (prieigos teisės: nauji Supabase projektai lentelių automatiškai neatveria).
+4. Pakartokite su `migrations/0002_reservations.sql`, `0003_grants.sql`, `0004_partner_tools.sql`, `0005_menu_and_privacy.sql`, `0006_lithuania.sql` ir `0007_booking_requests.sql` (eilės tvarka) (prieigos teisės: nauji Supabase projektai lentelių automatiškai neatveria).
 4a. Norėdami išbandyti rezervacijas, paleiskite `seed_test_restaurant.sql` (bandomasis restoranas, matomas tik įjungus „Demo“).
 5. **Project Settings → API**: nukopijuokite **Project URL** ir **anon public** raktą. Juos galima dėti į svetainę (apsaugo RLS). **service_role** rakto niekada nedėkite į svetainę ir nesiųskite.
 

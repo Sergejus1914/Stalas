@@ -6,6 +6,7 @@ Paruošta 2027-01-01. Kainos patikrintos internete tą dieną; prieš mokėdami 
 
 - [ ] Supabase → SQL Editor paleisti `supabase/migrations/0005_menu_and_privacy.sql` (patiekalų nuotraukos, meniu importas, duomenų ištrynimas).
 - [ ] Supabase → SQL Editor paleisti `supabase/migrations/0006_lithuania.sql` (restoranai gali registruotis visoje Lietuvoje, ne tik Vilniuje).
+- [ ] Supabase → SQL Editor paleisti `supabase/migrations/0007_booking_requests.sql` (rezervacijų užklausos restoranams, kurie dar nėra partneriai). Kol jis nepaleistas, svetainė siūlo tik skambinti ar rašyti restoranui.
 - [ ] Supabase → Authentication → URL Configuration: „Site URL“ `https://sergejus1914.github.io/Stalas/`, o „Redirect URLs“ pridėti `https://sergejus1914.github.io/Stalas/**`. Tada patvirtinimo laiško nuoroda grąžins į svetainę.
 - [ ] Svetainėje „Restoranui“ → „Sukurti paskyrą“ su tuo pačiu el. paštu kaip Supabase paskyroje, patvirtinti laiške.
 - [ ] Supabase → SQL Editor paleisti `supabase/make_me_owner.sql` (tampate administratoriumi ir TEST restorano savininku).
@@ -20,6 +21,7 @@ Paruošta 2027-01-01. Kainos patikrintos internete tą dieną; prieš mokėdami 
 - [ ] **Apsauga nuo botų**: Supabase palaiko Cloudflare Turnstile ir hCaptcha registracijai, prisijungimui ir anoniminiam prisijungimui. Reikia Turnstile „site key“ (viešas) ir „secret key“ (įrašomas tik Supabase).
 - [ ] **Savas domenas** (pvz., stalas.lt): GitHub Pages → Settings → Pages → Custom domain. Tada atnaujinti Supabase „Site URL“ ir MapTiler rakto leidžiamą domeną.
 - [ ] **Teisiniai dalykai**: veiklos forma (pvz., MB ar UAB), teisininko peržiūrėta privatumo politika ir taisyklės, duomenų tvarkymo sutartys (DPA) su Supabase ir MapTiler, buhalterio konsultacija dėl PVM ir sąskaitų.
+- [ ] **Rezervacijų užklausos**: kol nėra el. laiškų ir pranešimų į telefoną, naujas užklausas matysite tik atidarę svetainę (skaičius prie „Admin“). Tikrinkite bent kelis kartus per dieną, ypač prieš vakarą. Kiekvienai užklausai: paskambinti ar parašyti restoranui, pažymėti „Restoranas patvirtino“ arba „Restoranas negali priimti“, tada paspausti „SMS svečiui“.
 - [ ] **Pirmieji partneriai**: kiekvienas restoranas žemėlapyje paspaudžia „Tai mano restoranas“, jūs patvirtinate skiltyje „Admin“, restoranas suveda staliukus, darbo laiką, meniu (importas) ir nuotraukas, tada įjungia rezervacijas.
 
 ## 3. Kai reikės mokėjimų internetu

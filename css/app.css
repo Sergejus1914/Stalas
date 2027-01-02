@@ -192,6 +192,14 @@ dialog h2{margin-bottom:8px}
 .book{border:1.5px solid var(--beet);border-radius:var(--r-md);padding:16px 18px;margin:0 0 26px;background:var(--beet-t)}
 .book h2{font-size:22px;margin-bottom:10px}.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.slots button{min-width:78px;background:var(--paper)}
 .tl{border-left:3px solid var(--beet);padding-left:14px;margin:14px 0}
+#bk{scroll-margin-top:84px}.book .lead2{margin:0 0 14px;max-width:62ch}
+.book .fl>label{flex:1 1 140px}.book .fl>label>input,.book .fl>label>select{width:100%}
+.book .wide{margin-top:10px}.book .wide>input{width:100%;color:var(--ink);font-size:16px}
+.book .direct{border-top:1px solid color-mix(in srgb,var(--beet) 30%,transparent);margin-top:18px;padding-top:14px}.book .direct>p{margin:0 0 10px;font-weight:600;color:var(--ink)}
+.book .row svg{width:18px;height:18px}
+@media (max-width:600px){#app .line:has(>span.row){flex-wrap:wrap}#app .line>span.row{width:100%;text-align:left}}
+#app h2+h3{margin-top:16px}.req .qs{font-weight:700;color:var(--ink)}.req.confirmed .qs{color:var(--dill)}.req.declined .qs{color:var(--bad)}.req a{color:inherit}
+.qbadge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--beet);color:var(--on);font-size:11.5px;font-weight:700;line-height:1;margin-left:4px}
 .qty{display:flex;flex:none;align-items:center;gap:10px}.qty button{min-width:44px;padding:0}
 .dish{display:flex;gap:10px;align-items:center}.dish img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:var(--linen)}
 
@@ -207,6 +215,7 @@ dialog h2{margin-bottom:8px}
 .tabs button.on,.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .vhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.vhead h2{margin:.2em 0}
 .rv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;margin:8px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px}
+.rv.q.requested{border-left-color:var(--honey)}.rv.q.tell{opacity:1;border-left-color:var(--bad)}.rv.q .acts{align-items:flex-start;flex-wrap:wrap}.rv.q a{color:inherit}.rv.q .row .btn{min-height:40px;padding:0 14px;font-size:14px}
 .rv.pending{border-left-color:#c27c0e}.rv.confirmed{border-left-color:var(--beet)}.rv.cancelled,.rv.declined{opacity:.6}
 .badge{font-size:13px;padding:3px 9px;border-radius:20px;background:var(--linen);white-space:nowrap}
 .sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:0 0 8px}.sum div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.sum dt{font-size:13px;color:var(--mut)}.sum dd{margin:2px 0 0;font-size:22px;font-weight:650}
@@ -224,9 +233,10 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer;color:var(--ink)
   #top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)} /* kitaip fiksuota apatinė juosta prisiriša prie viršutinės */
   #top .wrap{height:58px;gap:10px}:root{--top-h:58px}
   #nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--paper);border-top:1px solid var(--line);height:calc(var(--tab-h) + env(safe-area-inset-bottom,0px));padding:4px 6px env(safe-area-inset-bottom,0px);justify-content:space-around;gap:0;overflow-x:auto;scrollbar-width:none}
-  #nav button{flex:1 0 64px;flex-direction:column;gap:3px;font-size:11.5px;font-weight:650;min-height:56px;padding:4px 2px;border-radius:12px}
+  #nav button{flex:1 1 0;min-width:0;position:relative;flex-direction:column;gap:3px;font-size:clamp(10.5px,2.9vw,11.5px);font-weight:650;min-height:56px;padding:4px 2px;border-radius:12px}
+  #nav button>span{max-width:100%;overflow:hidden;text-overflow:ellipsis}#nav .qbadge{position:absolute;top:3px;left:calc(50% + 5px);margin:0}
   #nav button svg{display:block}#nav button.on{background:transparent}
-  #nav button.demo{flex:0 0 64px;margin:0;border:0}#nav button.demo.on{background:var(--beet-t)}#nav .dl{display:none}
+  #nav button.demo{flex:0 0 52px;margin:0;border:0}#nav.six button{font-size:10.5px}#nav.six button.demo{flex-basis:46px}#nav button.demo.on{background:var(--beet-t)}#nav .dl{display:none}
   #stage{grid-template-columns:minmax(0,1fr);padding:0 16px 30px}
   .wrap{padding:0 16px}#chips{padding:4px 16px 2px}
   #mapw{display:none}
@@ -239,7 +249,7 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer;color:var(--ink)
   body.map #bar{position:fixed;left:0;right:0;top:calc(var(--top-h) + env(safe-area-inset-top,0px));z-index:30}
   body.map #chips{position:fixed;left:0;right:0;top:calc(var(--top-h) + env(safe-area-inset-top,0px) + 74px);z-index:30;background:var(--paper);padding-bottom:10px;max-width:none}
   body.map #prev{left:0;right:0;bottom:0;width:100%;max-height:72%;border-radius:22px 22px 0 0}
-  body.place #maptoggle,body.app #maptoggle{display:none}
+  body.place #maptoggle,body.app #maptoggle,body.map.selp #maptoggle{display:none} /* atidaryta vietos kortelė uždengtų mygtukus */
   .pgrid{grid-template-columns:minmax(0,1fr);gap:10px}.aside{position:static}
   .phead{grid-template-columns:minmax(0,1fr);gap:12px}.phead .mono{width:64px;height:64px;font-size:30px;border-radius:18px}
   #place{padding:10px 16px 40px}

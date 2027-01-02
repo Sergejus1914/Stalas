@@ -7,7 +7,7 @@ ROOT=pathlib.Path(__file__).resolve().parent.parent
 SRC=sys.argv[2] if len(sys.argv)>2 else 'lt1.json'; OUT=str(ROOT/'data')
 TG=['name','amenity','cuisine','addr:street','addr:housenumber','addr:city','website','contact:website','phone','contact:phone',
     'opening_hours','diet:vegetarian','diet:vegan','diet:gluten_free','website:menu','menu:url','outdoor_seating','wheelchair',
-    'takeaway','contact:facebook','contact:instagram','brand']
+    'takeaway','contact:facebook','contact:instagram','brand','email','contact:email','reservation','facebook']
 ep=sys.argv[1] if len(sys.argv)>1 else 'overpass.private.coffee'
 d=json.load(open(SRC,encoding='utf-8'))
 base=d['osm3s'].get('timestamp_osm_base','')

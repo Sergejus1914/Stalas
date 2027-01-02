@@ -305,4 +305,59 @@ select t.ok(anonymize_old_reservations(365) >= 1, 'Administratorius pašalino ko
 :AS_PG
 select t.ok((select contact_name from reservations where id=:'h2') is null, 'Senos rezervacijos kontaktai pašalinti');
 select t.ok((select count(*) from reservations where id=:'h1' and contact_name is not null)=1, 'Naujesnės rezervacijos nepaliestos');
+\echo '--- 14. Rezervacijų užklausos restoranams, kurie nėra partneriai'
+:AS_PG
+select (now() + interval '2 days') as w2, (now() + interval '90 minutes') as wsoon, (now() + interval '70 days') as wfar \gset
+:AS_ANON
+select t.ok(booking_requests_enabled(), 'Svetainė gali patikrinti, ar užklausos įjungtos');
+select t.err(format('select request_booking(%L,%L,%L,%L,%L,null,null,%L,2,%L,%L)', 'n111', 'Kavinė A', 'Pilies g. 1', 'Vilnius', '+37052000000', :'w2', 'Jonas', '+37061234567'), 'permission denied|not_authenticated', 'Neprisijungęs negali pateikti užklausos');
+:AS_C1
+select t.err(format('select request_booking(%L,%L,%L,%L,%L,null,null,%L,2,%L,%L)', 'n111', 'Kavinė A', 'Pilies g. 1', 'Vilnius', '+37052000000', :'wsoon', 'Jonas', '+37061234567'), 'too_soon', 'Užklausa likus mažiau nei 2 val. atmetama');
+select t.err(format('select request_booking(%L,%L,%L,%L,%L,null,null,%L,2,%L,%L)', 'n111', 'Kavinė A', 'Pilies g. 1', 'Vilnius', '+37052000000', :'wfar', 'Jonas', '+37061234567'), 'too_far', 'Užklausa daugiau nei 60 d. į priekį atmetama');
+select t.err(format('select request_booking(%L,%L,%L,%L,%L,null,null,%L,2,%L,%L)', 'n111', 'Kavinė A', 'Pilies g. 1', 'Vilnius', '+37052000000', :'w2', 'Jonas', '12345'), 'invalid_phone', 'Neteisingas telefonas atmetamas');
+select t.err(format('select request_booking(%L,%L,%L,%L,%L,null,null,%L,25,%L,%L)', 'n111', 'Kavinė A', 'Pilies g. 1', 'Vilnius', '+37052000000', :'w2', 'Jonas', '+37061234567'), 'invalid_party', 'Daugiau nei 20 svečių atmetama');
+select t.err(format('select request_booking(%L,%L,%L,%L,%L,null,null,%L,2,%L,%L)', 'x111', 'Kavinė A', 'Pilies g. 1', 'Vilnius', '+37052000000', :'w2', 'Jonas', '+37061234567'), 'invalid_place', 'Neteisingas vietos id atmetamas');
+select request_booking('n111', 'Kavinė A', 'Pilies g. 1', 'Vilnius', '+37052000000', null, null, :'w2', 2, 'Jonas Jonaitis', '+370 612 34567', 'Prie lango') as q1 \gset
+select t.ok((select status from booking_requests where id = :'q1') = 'requested', 'Klientas pateikė užklausą, būsena „laukia“');
+select t.ok((select contact_phone from booking_requests where id = :'q1') = '+37061234567', 'Telefonas išsaugotas be tarpų');
+select request_booking('w222', 'Restoranas B', null, 'Kaunas', null, 'info@b.lt', null, :'w2', 4, 'Jonas', '861234567') as q2 \gset
+select request_booking('r333', 'Restoranas C', null, 'Klaipėda', null, null, null, :'w2', 3, 'Jonas', '861234567') as q3 \gset
+select t.ok((select count(*) from booking_requests where id = :'q3' and place_phone is null and place_email is null and place_web is null) = 1, 'Užklausa priimama ir be restorano kontaktų (juos suranda administratorius)');
+select t.err(format('select request_booking(%L,%L,%L,%L,%L,null,null,%L,2,%L,%L)', 'n444', 'Kavinė D', 'Pilies g. 4', 'Vilnius', '+37052000000', :'w2', 'Jonas', '+37061234567'), 'too_many_requests', 'Daugiau nei 3 neatsakytos užklausos neleidžiamos');
+select t.err(format('update booking_requests set status = %L where id = %L', 'confirmed', :'q1'), '%permission denied%', 'Klientas negali pats pakeisti užklausos būsenos');
+select t.err(format('select admin_set_booking_request(%L, %L, null)', :'q1', 'confirmed'), 'forbidden', 'Klientas negali patvirtinti užklausos');
+:AS_C3
+select t.none(format('select 1 from booking_requests where id = %L', :'q1'), 'Kitas klientas nemato svetimų užklausų');
+select t.err(format('select cancel_booking_request(%L)', :'q1'), 'not_found', 'Kitas klientas negali atšaukti svetimos užklausos');
+:AS_OA
+select t.none('select 1 from booking_requests', 'Restorano darbuotojas nemato užklausų kitiems restoranams');
+:AS_ADM
+select t.ok((select count(*) from booking_requests where id in (:'q1', :'q2', :'q3')) = 3, 'Administratorius mato užklausas');
+select admin_set_booking_request(:'q1', 'confirmed', 'Patvirtino 19:30, staliukas prie lango');
+select admin_set_booking_request(:'q2', 'declined', 'Tą dieną uždaryta');
+select t.err(format('select admin_set_booking_request(%L, %L, null)', :'q2', 'confirmed'), 'not_found', 'Atmestos užklausos vėl patvirtinti negalima');
+:AS_C1
+select t.ok((select status || '|' || admin_note from booking_requests where id = :'q1') = 'confirmed|Patvirtino 19:30, staliukas prie lango', 'Klientas mato patvirtinimą ir pastabą');
+select t.ok((select status from booking_requests where id = :'q2') = 'declined', 'Klientas mato, kad restoranas negali priimti');
+select cancel_booking_request(:'q1');
+select t.err(format('select cancel_booking_request(%L)', :'q1'), 'not_cancellable', 'Atšauktos užklausos dar kartą atšaukti negalima');
+:AS_PG
+select t.ok((select count(*) from notifications where kind = 'booking_request' and subject like 'Svečias atšaukė%') >= 1, 'Administratoriui paruoštas pranešimas apie atšauktą patvirtintą rezervaciją');
+select t.ok((select count(*) from audit_log where action like 'booking_request.%') >= 5, 'Užklausų veiksmai įrašyti į audito žurnalą');
+:AS_ADM
+select admin_set_booking_request(:'q1', 'informed', null);
+:AS_PG
+select t.ok((select informed from booking_requests where id = :'q1'), 'Pažymėta, kad restoranui pranešta apie atšaukimą');
+:AS_PG
+insert into auth.users(id,email,is_anonymous) values ('00000000-0000-0000-0000-0000000000c4',null,true);
+reset role; do $$ begin perform set_config('request.jwt.claim.sub','00000000-0000-0000-0000-0000000000c4',false); end $$; set role authenticated;
+select request_booking('n555', 'Kavinė E', null, 'Vilnius', '+37052000001', null, null, :'w2', 2, 'Petras Petraitis', '+37069999999', 'Vaikiška kėdutė') as q5 \gset
+select t.ok(forget_me() >= 1, 'Klientas su užklausa ištrynė savo duomenis');
+:AS_PG
+select t.ok((select status = 'cancelled' and contact_name is null and contact_phone is null and note is null and user_id is null from booking_requests where id = :'q5'), 'Ištrynus duomenis užklausa atšaukta ir be kontaktų');
+update booking_requests set want_at = now() - interval '400 days' where id = :'q3';
+:AS_ADM
+select t.ok(anonymize_old_reservations(365) >= 1, 'Senų užklausų kontaktai pašalinami kartu su rezervacijomis');
+:AS_PG
+select t.ok((select contact_name from booking_requests where id = :'q3') is null, 'Senos užklausos kontaktai pašalinti');
 \echo 'VISI TESTAI PRAĖJO'

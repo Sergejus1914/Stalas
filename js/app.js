@@ -4,7 +4,7 @@
 'use strict';
 const SUPABASE_URL = 'https://ujppuhxlvtphehcggndh.supabase.co', SUPABASE_KEY = 'sb_publishable_-y1PyDjsmMA4HHPYwtYaaA_TOXBKbjC'; // viešas (publishable) raktas
 const MAPTILER_KEY = 'q3PfPXeAREpGBB61ioHf'; // viešas raktas; MapTiler paskyroje apribokite jį domenu sergejus1914.github.io
-let ISADM = false, sb = null;
+let ISADM = false, sb = null, ADMQ = 0; // ADMQ: administratoriui laukiančių užklausų skaičius
 try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, storageKey: 'stalas-auth', detectSessionInUrl: false } }); } catch (e) {}
 
 /* ---------- pagalbinės ---------- */
@@ -35,6 +35,7 @@ const I = { // piktogramos
   store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M9 20v-6h6v6"/></svg>',
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/></svg>',
   flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
   route: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8-8-2z"/></svg>',
   web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
@@ -78,7 +79,8 @@ const CGM = Object.fromEntries(CG.map(([k, , l]) => [k, new Set(l)]));
 const FEAT = {
   open: ['Atidaryta dabar', r => opened(r) === true],
   menu: ['Su meniu ir kainomis', r => !!r.mi || !!r.pm],
-  book: ['Galima rezervuoti', r => !r.ext],
+  book: ['Galima rezervuoti', r => !r.ext || canReq(r)],
+  inst: ['Momentinė rezervacija', r => !r.ext],
   oseat: ['Terasa', r => r.oseat === 'yes'],
   wc: ['Pritaikyta neįgaliesiems', r => r.wc === 'yes' || r.wc === 'limited'],
   veg: ['Vegetariški patiekalai', r => r.veg === 'yes' || r.veg === 'only' || r.vegan === 'yes' || r.vegan === 'only'],
@@ -154,6 +156,7 @@ const YN = { yes: 'Taip', only: 'Taip', limited: 'Iš dalies', no: 'Ne' };
 
 /* ---------- duomenų įkėlimas ---------- */
 const mkH = r => { r.h = norm([r.n, r.k, r.a, r.dist, r.city, r.w, r.brand].join(' ')); };
+const mail = v => String(v || '').split(/[;,\s]+/).map(x => x.replace(/^mailto:/i, '')).find(x => /^[^@\s<>"'()]+@[^@\s<>"'()]+\.[a-z]{2,}$/i.test(x)) || '';
 function ingest(raw, city) {
   const seen = new Set(), s = { raw: raw.n, noCoord: 0, dup: 0, ok: 0, t: raw.t, ep: raw.ep, base: raw.base };
   R.length = 0;
@@ -169,7 +172,7 @@ function ingest(raw, city) {
     const soc = (v, b) => url(v) || (/^@?(p\/)?[A-Za-z0-9._-]{2,80}$/.test(v || '') ? b + v.replace(/^@/, '') : ''), os = g.outdoor_seating, wh = g.wheelchair;
     const dist = esc(vil ? (ac && ac !== 'Vilnius' ? ac : district(ll)) : (ac && ac !== city.n ? ac : ''));
     const r = { id: e.i, am: g.amenity, cat: (CAT[g.amenity] || CAT.restaurant)[0], cus: cu, oseat: os ? (os === 'no' ? 'no' : 'yes') : '', wc: wh === 'designated' ? 'yes' : yes(wh), veg: yes(g['diet:vegetarian']), vegan: yes(g['diet:vegan']), gf: yes(g['diet:gluten_free']), take: yes(g.takeaway),
-      menu: url(g['website:menu'] || g['menu:url']), fb: soc(g['contact:facebook'], 'https://www.facebook.com/'), ig: soc(g['contact:instagram'], 'https://www.instagram.com/'),
+      menu: url(g['website:menu'] || g['menu:url']), fb: soc(g['contact:facebook'] || g.facebook, 'https://www.facebook.com/'), em: esc(mail(g.email || g['contact:email'])), resv: g.reservation || '', ig: soc(g['contact:instagram'], 'https://www.instagram.com/'),
       n: esc(g.name), city: esc(city.s === 'kitos' ? (ac || '') : city.n), cs: city.s, brand: g.brand || '',
       k: (CAT[g.amenity] || CAT.restaurant)[0] + (cu.length ? ', ' + esc(cu.map(x => CU[x] || x.replace(/_/g, ' ')).join(', ')) : ''),
       ll, cu: cu.length > 0, w: norm(w), ext: 1, a: esc(adr), oh: esc(g.opening_hours || ''), web: url(web), ph: esc(g.phone || g['contact:phone'] || ''), ts: e.ts, dist };
@@ -201,6 +204,7 @@ async function loadPartners() {
   if (!sb) { SV.sb = 'biblioteka neįkelta'; return; }
   try {
     sb.from('menu_items').select('image_url').limit(1).then(r => { IMGOK = !r.error; });
+    sb.rpc('booking_requests_enabled').then(r => { const e = r.error, ok = !(e && (/PGRST202|42883/.test(e.code || '') || /could not find the function/i.test(e.message || ''))); if (ok !== REQOK) { REQOK = ok; if (view == 'place') renderPlace(); } });
     const [pub, tst, pp] = await Promise.all([sb.from('public_restaurants').select('*').in('status', ['partner', 'reservations']), sb.from('test_restaurants').select('*'), sb.from('partner_public').select('*')]);
     for (const x of [pub, tst, pp]) if (x.error) throw x.error;
     PART = { pub: pub.data, tst: tst.data, P: Object.fromEntries(pp.data.map(p => [p.restaurant_id, p])) };
@@ -278,7 +282,8 @@ addEventListener('hashchange', route);
 const NAVI = { home: ['Atrasti', I.search], map: ['Žemėlapis', I.map], my: ['Mano vizitai', I.cal], kit: ['Restoranui', I.store], adm: ['Admin', I.shield] };
 function nav() {
   const items = ['home', 'map', 'my', 'kit'].concat(ISADM || view == 'adm' ? ['adm'] : []);
-  $('nav').innerHTML = items.map(v => `<button type="button" class="${view == v || (v == 'home' && view == 'place') ? 'on' : ''}" ${view == v ? 'aria-current="page"' : ''} onclick="go('${v}')">${NAVI[v][1]}<span>${NAVI[v][0]}</span></button>`).join('')
+  $('nav').classList.toggle('six', items.length > 4);
+  $('nav').innerHTML = items.map(v => `<button type="button" class="${view == v || (v == 'home' && view == 'place') ? 'on' : ''}" ${view == v ? 'aria-current="page"' : ''} onclick="go('${v}')">${NAVI[v][1]}<span>${NAVI[v][0]}${v == 'adm' && ADMQ ? `<b class="qbadge" title="Laukiančios rezervacijų užklausos">${ADMQ}</b>` : ''}</span></button>`).join('')
     + `<button type="button" class="demo ${demo ? 'on' : ''}" aria-pressed="${!!demo}" title="Bandomasis restoranas rezervacijoms išbandyti" onclick="toggleDemo()">${I.flask}<span>Demo<span class="dl">: ${demo ? 'įjungtas' : 'išjungtas'}</span></span></button>`;
 }
 function toggleDemo() { demo = demo ? 0 : 1; S = null; if (demo) demoFocus(); else draw(); }
@@ -315,6 +320,7 @@ function chips() {
   let h = c('open', 'Atidaryta dabar', F.feats.has('open'), cnt(FEAT.open[1]), "tog('open')");
   const nm = cnt(FEAT.menu[1]); if (nm) h += c('menu', 'Su meniu ir kainomis', F.feats.has('menu'), nm, "tog('menu')");
   const nb = cnt(FEAT.book[1]); if (nb) h += c('book', 'Galima rezervuoti', F.feats.has('book'), nb, "tog('book')");
+  const ni = cnt(FEAT.inst[1]); if (ni) h += c('inst', 'Momentinė rezervacija', F.feats.has('inst'), ni, "tog('inst')");
   CG.map(([k, l]) => [k, l, cnt(r => matchCG(r, k))]).filter(x => x[2] >= 3).sort((a, b) => b[2] - a[2]).slice(0, 9).forEach(([k, l, n]) => { h += c(k, l, F.cg === k, n, `cg('${k}')`); });
   $('chips').innerHTML = h;
   const n = activeCount(); $('fcount').hidden = !n; $('fcount').textContent = n;
@@ -325,7 +331,7 @@ const mono = r => `<span class="mono ${r.demo ? 'test' : esc(r.am || 'restaurant
 function badges(r) {
   let b = '';
   if (r.demo) b += '<span class="tag test">TEST</span>';
-  if (!r.ext) b += '<span class="tag book">Galima rezervuoti</span>';
+  if (!r.ext) b += '<span class="tag book" title="Laisvi laikai matomi iškart, rezervacija patvirtinama sistemoje">Momentinė rezervacija</span>';
   if (r.mi) b += `<span class="tag menu">Meniu su kainomis</span>`;
   if (r.lvl) b += `<span class="tag lvl" title="Kainų lygis pagal surinktą meniu: ${LVLT[r.lvl]}">${LVL[r.lvl]}</span>`;
   return b;
@@ -339,7 +345,7 @@ function curated() {
   let h = '';
   const withMenu = R.filter(r => r.mi && passes(r)).sort((a, b) => (b.mi.n || 0) - (a.mi.n || 0)).slice(0, 12);
   if (withMenu.length) h += `<section class="sec"><header><h2>Meniu su kainomis</h2><p>Iš oficialių restoranų šaltinių</p></header><div class="rail">${withMenu.map(r => `<a class="rc" href="#/vieta/${encodeURIComponent(r.id)}"><span class="top">${mono(r)}<span><span class="nm">${r.n}</span><br><span class="mt">${r.dist || r.city || ''}</span></span></span><span class="mt">${r.k}</span><span class="st">${statusLine(r)}</span><span class="row">${badges(r)}<span class="tag">${r.mi.n} patiekalų</span></span></a>`).join('')}</div></section>`;
-  const book = R.filter(r => !r.ext && passes(r)); if (book.length) h += `<section class="sec"><header><h2>Galima rezervuoti</h2><p>Laisvi laikai rodomi realiu laiku</p></header>${book.slice(0, 6).map(r => row(r, R.indexOf(r))).join('')}</section>`;
+  const book = R.filter(r => !r.ext && passes(r)); if (book.length) h += `<section class="sec"><header><h2>Momentinė rezervacija</h2><p>Laisvi laikai rodomi realiu laiku</p></header>${book.slice(0, 6).map(r => row(r, R.indexOf(r))).join('')}</section>`;
   const cgs = CG.map(([k, l]) => [k, l, R.filter(r => (demo || !r.demo) && matchCG(r, k)).length]).filter(x => x[2] >= 2).sort((a, b) => b[2] - a[2]).slice(0, 8);
   if (cgs.length) h += `<section class="sec"><header><h2>Pagal virtuvę</h2><button class="ghost" onclick="fsheet()">Visos virtuvės</button></header><div class="tiles">${cgs.map(([k, l, n]) => `<button type="button" class="tile" onclick="cg('${k}');$('results').scrollIntoView()">${l}<small>${num(n)} ${n % 10 === 1 && n % 100 !== 11 ? 'vieta' : 'vietų'}</small></button>`).join('')}</div></section>`;
   return h;
@@ -421,12 +427,12 @@ function pins() { if (!map || !cl || !mapVisible()) return; cl.clearLayers(); mk
 function pick(i) { const o = S; S = i; if (o != null && mk[o]) mk[o].setIcon(icon(R[o], 0)); const m = mk[i]; if (m) { m.setIcon(icon(R[i], 1)); mv(() => map.setView(m.getLatLng(), Math.max(map.getZoom(), 16))); } prev(); document.querySelectorAll('.pl.sel').forEach(e => e.classList.remove('sel')); const el = document.querySelector(`.pl[data-i="${i}"]`); if (el) el.classList.add('sel'); }
 const slotsLoading = i => { const r = R[i]; return !!(r && r.sid && SL[r.sid + '|' + f.d + '|' + f.g] === null); };
 function prev() {
-  const r = R[S], p = $('prev'); if (!p) return; if (!r) { p.innerHTML = ''; return; }
+  const r = R[S], p = $('prev'); if (!p) return; document.body.classList.toggle('selp', !!r); if (!r) { p.innerHTML = ''; return; }
   const sl = !r.ext ? slots(S, f.d, +f.g) : [];
   p.innerHTML = `<div class="in"><button class="x ghost" onclick="S=null;pins()" aria-label="Uždaryti">✕</button><h3>${r.n}</h3><div class="mt">${r.demo ? '<b>TEST restoranas (tik bandymui)</b><br>' : r.partner ? '<b>STALAS partneris</b><br>' : ''}${r.ext ? r.k : 'Galima rezervuoti per STALĄ'}</div><div class="m"><small>${placeLine(r)}${away(r) ? '<br>' + away(r) : ''}</small></div><p class="st row">${statusLine(r)}${badges(r)}</p>`
-    + (r.ext ? `<p class="m">Internetinės rezervacijos per STALĄ dar nepasiekiamos.</p>${r.menu || r.web ? `<p><a href="${esc(r.menu || r.web)}" target="_blank" rel="noopener">${r.menu ? 'Meniu restorano svetainėje' : 'Restorano svetainė'}</a></p>` : ''}`
+    + (r.ext ? `${r.resv === 'no' ? '<p class="m">Staliukų nerezervuoja.</p>' : ''}${r.menu || r.web ? `<p><a href="${esc(r.menu || r.web)}" target="_blank" rel="noopener">${r.menu ? 'Meniu restorano svetainėje' : 'Restorano svetainė'}</a></p>` : ''}`
       : `<div class="row" style="margin-top:8px"><label>Data<input type="date" value="${esc(f.d)}" min="${day(new Date())}" onchange="f.d=this.value;prev()"></label><label>Svečiai<select onchange="f.g=this.value;prev()">${Array.from({ length: Math.min(r.mx || 8, 12) }, (_, n) => n + 1).map(n => `<option ${f.g == n ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div><p class="row">${slotsLoading(S) ? '<small>Ieškoma laisvų laikų…</small>' : near(sl, f.t, 6).map(t => `<button onclick="book(${S},'${t}')">${t}</button>`).join('') || '<small>Šią dieną laisvų laikų nėra.</small>'}</p>`)
-    + `<p class="row"><button onclick="profile(${S})">Žiūrėti restoraną</button>${r.ext ? '' : `<button class="p" onclick="reserve(${S})">Rezervuoti</button>`}</p></div>`;
+    + `<p class="row"><button onclick="profile(${S})">Žiūrėti restoraną</button>${r.ext ? (canReq(r) ? `<button class="p" onclick="reqGo(${S})">Rezervuoti</button>` : '') : `<button class="p" onclick="reserve(${S})">Rezervuoti</button>`}</p></div>`;
 }
 const dist = r => { if (!me) return null; const q = Math.PI / 180, x = (r.ll[0] - me[0]) * q * Math.cos((r.ll[1] + me[1]) * q / 2), y = (r.ll[1] - me[1]) * q; return Math.hypot(x, y) * 6371; };
 const away = r => { const d = dist(r); return d == null ? '' : `${d.toFixed(1).replace('.', ',')} km tiesia linija` + (d < 5 ? `, apie ${Math.ceil(d * 16)} min. pėsčiomis` : ''); };
@@ -473,9 +479,9 @@ function renderPlace() {
   el.innerHTML = `<div class="pback"><button class="ghost" onclick="history.length>1?history.back():go('home')">${I.back}Atgal</button><button class="ghost" onclick="share(${i})">${I.share}Dalintis</button></div>
   <div class="phead">${mono(r)}<div><h1>${r.n}</h1><div class="mt">${r.k}</div></div></div>
   <div class="pstat">${s ? `<span class="${s.o ? 'open' : 'closed'}">${s.t}</span>` : ''}<span>${[placeLine(r), r.city && !placeLine(r).includes(r.city) ? r.city : ''].filter(Boolean).join(', ')}</span>${badges(r)}</div>
-  <div class="acts">${!r.ext ? `<button class="p" onclick="document.getElementById('bk').scrollIntoView({behavior:'smooth'})">${I.cal}Rezervuoti staliuką</button>` : ''}${r.ph ? `<a class="btn" href="tel:${esc(unescH(r.ph).split(/[;,]/)[0].replace(/[^\d+]/g, ''))}">${I.phone}Skambinti</a>` : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">${I.route}Maršrutas</a>${r.web ? `<a class="btn" href="${esc(r.web)}" target="_blank" rel="noopener">${I.web}Svetainė</a>` : ''}<button onclick="showOnMap(${i})">${I.map}Žemėlapyje</button></div>
+  <div class="acts">${!r.ext || (canReq(r) && (REQOK || r.ph || r.em || r.web)) ? `<button class="p" onclick="toBk()">${I.cal}Rezervuoti staliuką</button>` : ''}${r.ph ? `<a class="btn" href="tel:${esc(unescH(r.ph).split(/[;,]/)[0].replace(/[^\d+]/g, ''))}">${I.phone}Skambinti</a>` : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">${I.route}Maršrutas</a>${r.web ? `<a class="btn" href="${esc(r.web)}" target="_blank" rel="noopener">${I.web}Svetainė</a>` : ''}<button onclick="showOnMap(${i})">${I.map}Žemėlapyje</button></div>
   <div class="pgrid"><div>
-    ${!r.ext ? `<section class="book" id="bk"><h2>Rezervuoti staliuką</h2><div class="row"><label>Data<input type="date" value="${esc(f.d)}" min="${day(new Date())}" onchange="f.d=this.value;renderPlace()"></label><label>Svečiai<select onchange="f.g=this.value;renderPlace()">${Array.from({ length: Math.min(r.mx || 8, 12) }, (_, k) => k + 1).map(k => `<option ${f.g == k ? 'selected' : ''}>${k}</option>`).join('')}</select></label><label>Pageidaujamas laikas<input type="time" value="${esc(f.t)}" step="900" onchange="f.t=this.value;renderPlace()"></label></div><div class="slots">${slotsLoading(i) ? '<small>Ieškoma laisvų laikų…</small>' : near(slots(i, f.d, +f.g), f.t, 8).map(t => `<button onclick="book(${i},'${t}')">${t}</button>`).join('') || '<small>Šią dieną laisvų laikų nėra. Pasirinkite kitą datą.</small>'}</div>${r.pol ? `<p class="m"><small>${r.pol}</small></p>` : ''}</section>` : ''}
+    ${!r.ext ? `<section class="book" id="bk"><h2>Rezervuoti staliuką</h2><div class="row"><label>Data<input type="date" value="${esc(f.d)}" min="${day(new Date())}" onchange="f.d=this.value;renderPlace()"></label><label>Svečiai<select onchange="f.g=this.value;renderPlace()">${Array.from({ length: Math.min(r.mx || 8, 12) }, (_, k) => k + 1).map(k => `<option ${f.g == k ? 'selected' : ''}>${k}</option>`).join('')}</select></label><label>Pageidaujamas laikas<input type="time" value="${esc(f.t)}" step="900" onchange="f.t=this.value;renderPlace()"></label></div><div class="slots">${slotsLoading(i) ? '<small>Ieškoma laisvų laikų…</small>' : near(slots(i, f.d, +f.g), f.t, 8).map(t => `<button onclick="book(${i},'${t}')">${t}</button>`).join('') || '<small>Šią dieną laisvų laikų nėra. Pasirinkite kitą datą.</small>'}</div>${r.pol ? `<p class="m"><small>${r.pol}</small></p>` : ''}</section>` : canReq(r) || r.resv === 'no' ? reqBox(r, i) : ''}
     <section class="menu" id="pmenu"><header><h2>Meniu</h2></header><p class="m">Kraunama…</p></section>
     <div class="owner"><h3>Tai jūsų restoranas?</h3><p class="m">Prisijunkite ir patys tvarkykite informaciją, meniu, nuotraukas ir rezervacijas. Tai nemokama.</p><button onclick="claim(${i})">Tai mano restoranas</button></div>
   </div><aside class="aside">
@@ -494,6 +500,7 @@ function renderPlace() {
   document.title = unescH(r.n) + ' | Stalas';
   placeMenu(r, i, qs && new URLSearchParams(qs).get('p'));
   setTimeout(() => miniMap(r), 0);
+  if (GOBK) { GOBK = false; setTimeout(toBk, 80); }
 }
 function share(i) { const r = R[i], u = location.href, t = unescH(r.n) + ' | Stalas'; if (navigator.share) navigator.share({ title: t, url: u }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => note('Nuoroda nukopijuota.')); }
 function showOnMap(i) { const v = innerWidth < 960 ? 'map' : 'home'; go(v); setTimeout(() => { ensureMap(); setTimeout(() => pick(i), 150); }, 60); }
@@ -549,7 +556,7 @@ async function loadSlots(r, d, g, k) { try { const { data, error } = await sb.rp
 function renderPlaceSlots() { const [pid] = pidOf(); const i = R.findIndex(x => x.id === pid || x.sid === pid); const el = document.querySelector('#bk .slots'); if (i < 0 || !el) return; el.innerHTML = slotsLoading(i) ? '<small>Ieškoma laisvų laikų…</small>' : near(slots(i, f.d, +f.g), f.t, 8).map(t => `<button onclick="book(${i},'${t}')">${t}</button>`).join('') || '<small>Šią dieną laisvų laikų nėra. Pasirinkite kitą datą.</small>'; }
 const dropSlots = r => r && Object.keys(SL).forEach(k => { if (k.startsWith(r.sid + '|')) delete SL[k]; });
 const C = ['Užkandžiai', 'Pagrindiniai', 'Desertai', 'Gėrimai'], OFF = { Užkandžiai: 10, Pagrindiniai: 30, Desertai: 75, Gėrimai: 0 }, CRS = { starter: 'Užkandžiai', main: 'Pagrindiniai', dessert: 'Desertai', drink: 'Gėrimai' };
-const CERR = { slot_unavailable: 'Šis laikas ką tik buvo užimtas. Pasirinkite kitą.', hold_expired: '5 minutės baigėsi, todėl laikas atlaisvintas. Pradėkite iš naujo.', invalid_phone: 'Įrašykite mobilųjį numerį, pvz., +370 612 34567.', invalid_name: 'Įrašykite vardą.', item_unavailable: 'Vienas iš patiekalų nebepasiekiamas. Pašalinkite jį.', invalid_serve_time: 'Patiekimo laikas turi būti vizito metu.', preorder_deadline_passed: 'Išankstinio užsakymo terminas jau praėjo. Rezervuokite be maisto.', preorder_disabled: 'Šis restoranas išankstinių užsakymų nepriima.', reservations_disabled: 'Restoranas šiuo metu rezervacijų nepriima.', too_many_holds: 'Per daug nebaigtų rezervacijų. Palaukite 5 minutes.', too_late: 'Atšaukti internetu jau per vėlu. Susisiekite su restoranu.', not_cancellable: 'Šios rezervacijos atšaukti nebegalima.', already_confirmed: 'Ši rezervacija jau patvirtinta.' };
+const CERR = { slot_unavailable: 'Šis laikas ką tik buvo užimtas. Pasirinkite kitą.', hold_expired: '5 minutės baigėsi, todėl laikas atlaisvintas. Pradėkite iš naujo.', invalid_phone: 'Įrašykite mobilųjį numerį, pvz., +370 612 34567.', invalid_name: 'Įrašykite vardą.', item_unavailable: 'Vienas iš patiekalų nebepasiekiamas. Pašalinkite jį.', invalid_serve_time: 'Patiekimo laikas turi būti vizito metu.', preorder_deadline_passed: 'Išankstinio užsakymo terminas jau praėjo. Rezervuokite be maisto.', preorder_disabled: 'Šis restoranas išankstinių užsakymų nepriima.', reservations_disabled: 'Restoranas šiuo metu rezervacijų nepriima.', too_many_holds: 'Per daug nebaigtų rezervacijų. Palaukite 5 minutes.', too_late: 'Atšaukti internetu jau per vėlu. Susisiekite su restoranu.', not_cancellable: 'Šios rezervacijos atšaukti nebegalima.', already_confirmed: 'Ši rezervacija jau patvirtinta.', too_soon: 'Užklausą galima pateikti likus ne mažiau kaip 2 valandoms iki vizito. Jei skubate, skambinkite restoranui.', too_far: 'Užklausą galima pateikti ne daugiau kaip 60 dienų į priekį.', invalid_party: 'Svečių gali būti nuo 1 iki 20. Didesnei grupei skambinkite restoranui.', too_many_requests: 'Jau turite 3 neatsakytas užklausas. Palaukite atsakymo arba atšaukite kurią nors skiltyje „Mano vizitai“.', note_too_long: 'Pageidavimai per ilgi: ne daugiau kaip 500 simbolių.', invalid_place: 'Šiai vietai užklausos pateikti negalima.', no_contact: 'Šio restorano kontaktų neturime, todėl užklausos perduoti negalime.', 'public.request_booking': 'Užklausų siuntimas dar neįjungtas. Skambinkite restoranui tiesiogiai.' };
 const lterr = e => { const m = (e && (e.message || e.msg)) || String(e); for (const k in CERR) if (m.includes(k)) return CERR[k]; if (/anonymous/i.test(m)) return 'Rezervacijos be registracijos dar neįjungtos (Supabase: Allow anonymous sign-ins).'; if (/fetch|network|load failed/i.test(m)) return 'Nepavyko susisiekti su serveriu. Patikrinkite interneto ryšį.'; return 'Klaida: ' + m; };
 async function ensureAuth() { const { data: { session } } = await sb.auth.getSession(); if (session) return session; const { data, error } = await sb.auth.signInAnonymously(); if (error) throw error; return data.session; }
 async function reserve(i) { const r = R[i], k = r.sid + '|' + f.d + '|' + f.g; if (!SL[k]) { SL[k] = null; await loadSlots(r, f.d, f.g, k); } const t = near(SL[k] || [], f.t, 1); t.length ? book(i, t[0]) : alert('Pasirinktą dieną laisvų staliukų nėra. Pasirinkite kitą datą ar svečių skaičių.'); }
@@ -589,20 +596,127 @@ async function ok() {
     if (view == 'home' || view == 'map') prev(); else if (view == 'place') renderPlaceSlots(); }
   catch (e) { err(lterr(e)); if (/hold_expired|slot_unavailable/.test(e.message || '')) { B.st = 'x'; dropSlots(r); } else $('okb').disabled = false; }
 }
+/* ---------- rezervacijos užklausa vietoms, kurios dar nėra STALAS partnerės ----------
+   Laisvų laikų neišgalvojame: užklausa pateko pas administratorių, jis susisiekia su restoranu ir pažymi atsakymą. */
+const REQAM = new Set(['restaurant', 'cafe', 'pub', 'biergarten']), LEAD = 120, DAYS = 60;
+const canReq = r => !!r && !!r.ext && !r.demo && REQAM.has(r.am) && r.resv !== 'no';
+const BOOKSYS = /(^|\.)(tablein|resos|opentable|thefork|anolla|quandoo)\./i;
+let REQOK = true, GOBK = false;
+const Q = { name: '', tel: '', note: '', sent: {} };
+const fVP = new Intl.DateTimeFormat('en-GB', { timeZone: VZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+const fVD = new Intl.DateTimeFormat('en-CA', { timeZone: VZ, year: 'numeric', month: '2-digit', day: '2-digit' });
+const fDL = new Intl.DateTimeFormat('lt-LT', { timeZone: VZ, weekday: 'long', month: 'long', day: 'numeric' });
+const vDay = (ms = Date.now()) => fVD.format(new Date(ms)), dL = iso => fDL.format(new Date(iso));
+function vlnISO(d, t) { // data ir laikas Vilniaus laiku → ISO laikas (UTC)
+  const g = Date.parse(d + 'T' + t + ':00Z'), off = x => { const p = Object.fromEntries(fVP.formatToParts(new Date(x)).map(y => [y.type, y.value])); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - x; };
+  let u = g - off(g); u = g - off(u); return new Date(u).toISOString();
+}
+const wdOf = d => new Date(d + 'T12:00:00Z').getUTCDay();
+function reqTimes(r, d) { // laikai kas 15 min. pagal darbo laiką, paskutinis likus valandai iki uždarymo; ne anksčiau nei po 2 val.
+  if (!d || d < vDay() || d > vDay(Date.now() + DAYS * 864e5)) return [];
+  const dd = ohParse(r.oh), rg = dd ? dd[wdOf(d)] : [[600, 1380]], lim = Date.now() + LEAD * 6e4, out = [];
+  rg.forEach(([a, b]) => { if (b <= a) b += 1440; let last = b - 60; if (last < a) last = b - 15; last = Math.min(last, 1425); // dirba per vidurnaktį
+    for (let m = Math.max(Math.ceil(a / 15) * 15, 420); m <= last; m += 15) { const t = hm(m); if (!out.includes(t) && Date.parse(vlnISO(d, t)) >= lim) out.push(t); } });
+  return out.sort();
+}
+function reqHint(r, d, ts) {
+  const dd = ohParse(r.oh);
+  if (!d || d < vDay()) return 'Pasirinkite šiandienos arba vėlesnę datą.';
+  if (d > vDay(Date.now() + DAYS * 864e5)) return CERR.too_far;
+  if (dd && !dd[wdOf(d)].length) return 'Pagal darbo laiką šią dieną restoranas nedirba. Pasirinkite kitą dieną.';
+  if (!ts.length) return d === vDay() ? 'Šiandien užklausų nebepriimame: iki vizito turi likti bent 2 valandos. Pasirinkite kitą dieną arba skambinkite restoranui.' : 'Šią dieną pagal darbo laiką laikų nebeliko. Pasirinkite kitą dieną.';
+  return dd ? 'Laikai pagal restorano darbo laiką.' : 'Darbo laiko nežinome, todėl laiką patvirtins restoranas.';
+}
+const pickT = ts => ts.includes(f.t) ? f.t : (ts.find(x => x >= '19:00') || ts[ts.length - 1] || '');
+function directWays(r, i) {
+  const ph = r.ph ? unescH(r.ph).split(/[;,]/)[0].trim() : '', tel = ph.replace(/[^\d+]/g, '');
+  return [tel ? `<a class="btn" href="tel:${esc(tel)}">${I.phone}Skambinti ${esc(ph)}</a>` : '',
+    r.em ? `<button type="button" onclick="reqMail(${i})">${I.mail}Rašyti el. laišką</button>` : '',
+    r.web ? `<a class="btn" href="${esc(r.web)}" target="_blank" rel="noopener">${I.web}${BOOKSYS.test(host(r.web)) ? 'Rezervuoti restorano sistemoje' : 'Restorano svetainė'}</a>` : '',
+    !r.web && r.fb ? `<a class="btn" href="${esc(r.fb)}" target="_blank" rel="noopener">Facebook</a>` : ''].filter(Boolean).join('');
+}
+function reqBox(r, i) {
+  const direct = directWays(r, i), dir = direct ? `<div class="direct"><p>Norite atsakymo iškart? Rezervuokite tiesiogiai:</p><div class="row">${direct}</div></div>` : '';
+  if (r.resv === 'no') return `<section class="book" id="bk"><h2>Rezervacija</h2><p>Pagal OpenStreetMap duomenis ši vieta staliukų nerezervuoja.</p>${direct ? `<div class="row">${direct}</div>` : ''}</section>`;
+  const sent = Q.sent[r.id];
+  if (sent) return `<section class="book" id="bk" aria-live="polite"><h2>Užklausa išsiųsta</h2><p><b>${esc(dL(sent.at))}, ${tV(sent.at)}</b>, svečių: ${sent.g}</p><p>Susisieksime su restoranu ir pranešime, ar jis jus priims. Kol negavote patvirtinimo, tai dar nėra rezervacija. Atsakymą matysite skiltyje „Mano vizitai“.</p><div class="row"><button class="p" onclick="go('my')">Mano vizitai</button><button onclick="Q.sent['${esc(r.id)}']=null;renderPlace()">Kita užklausa</button></div>${dir}</section>`;
+  if (!REQOK || !sb) return `<section class="book" id="bk"><h2>Rezervuoti staliuką</h2><p>Užklausų per STALAS šiuo metu nepriimame.</p>${direct ? `<p class="m">Rezervuokite tiesiogiai:</p><div class="row">${direct}</div>` : '<p class="m">Šios vietos kontaktų neturime.</p>'}</section>`;
+  const min = vDay(), max = vDay(Date.now() + DAYS * 864e5); if (!f.d || f.d < min || f.d > max) f.d = min;
+  const ts = reqTimes(r, f.d), t = pickT(ts), g = Math.min(Math.max(+f.g || 2, 1), 20);
+  const pre = r.resv === 'required' ? 'Restoranas prašo rezervuoti iš anksto. ' : r.resv === 'recommended' ? 'Restoranas rekomenduoja rezervuoti iš anksto. ' : '';
+  const fld = (k, l, ty, ac, ex = '') => `<label>${l}<input type="${ty}" value="${esc(Q[k])}" autocomplete="${ac}" ${ex} oninput="Q.${k}=this.value"></label>`;
+  return `<section class="book" id="bk"><h2>Rezervuoti staliuką</h2>
+    <p class="lead2">${pre}Šis restoranas dar nėra STALAS partneris, todėl laisvų laikų nematome. Užklausą perduosime restoranui ir pranešime, ar jis ją patvirtino. Iki tol tai nėra patvirtinta rezervacija.</p>
+    <div class="row fl"><label>Data<input type="date" id="rqd" value="${esc(f.d)}" min="${min}" max="${max}" onchange="if(this.value){f.d=this.value;reqUI(${i})}"></label>
+    <label>Laikas<select id="rqt" onchange="f.t=this.value" ${ts.length ? '' : 'disabled'}>${ts.map(x => `<option ${x === t ? 'selected' : ''}>${x}</option>`).join('') || '<option>–</option>'}</select></label>
+    <label>Svečiai<select id="rqg" onchange="f.g=this.value">${Array.from({ length: 20 }, (_, k) => k + 1).map(k => `<option ${g === k ? 'selected' : ''}>${k}</option>`).join('')}</select></label></div>
+    <p class="m" id="rqh"><small>${esc(reqHint(r, f.d, ts))}</small></p>
+    <div class="row fl">${fld('name', 'Vardas', 'text', 'given-name')}${fld('tel', 'Mobilusis telefonas', 'tel', 'tel', 'inputmode="tel" placeholder="+370 6…"')}</div>
+    <label class="wide">Pageidavimai (neprivaloma)<input type="text" id="rqn" value="${esc(Q.note)}" maxlength="500" placeholder="Pvz., staliukas prie lango, vaikiška kėdutė" oninput="Q.note=this.value"></label>
+    <p class="m"><small>Vardą, telefoną ir pageidavimus naudosime tik šiai užklausai: perduosime šiam restoranui ir susisieksime su jumis dėl atsakymo. Nurodydami alergijas sutinkate, kad ši informacija būtų perduota restoranui. <a href="privatumas.html">Privatumo politika</a>, <a href="taisykles.html">taisyklės</a>.</small></p>
+    <p class="err" id="rqerr" role="alert"></p>
+    <div class="row"><button class="p" id="rqb" onclick="sendReq(${i})" ${ts.length ? '' : 'disabled'}>Siųsti užklausą</button></div>
+    ${dir}</section>`;
+}
+function reqUI(i) {
+  const r = R[i], el = $('rqt'); if (!r || !el) return;
+  const ts = reqTimes(r, f.d), t = pickT(ts);
+  el.innerHTML = ts.map(x => `<option ${x === t ? 'selected' : ''}>${x}</option>`).join('') || '<option>–</option>';
+  el.disabled = !ts.length; $('rqb').disabled = !ts.length; $('rqh').innerHTML = `<small>${esc(reqHint(r, f.d, ts))}</small>`; $('rqerr').textContent = '';
+}
+function reqGo(i) { GOBK = true; profile(i); }
+function toBk() { const b = $('bk'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+async function sendReq(i) {
+  const r = R[i], b = $('rqb'), t = ($('rqt') || {}).value || '', err = m => { $('rqerr').textContent = m; };
+  if (!r || !b || b.disabled) return;
+  f.g = +($('rqg') || {}).value || f.g;
+  if (!/^\d\d:\d\d$/.test(t)) return err('Pasirinkite laiką.');
+  if (Q.name.trim().length < 2) return err('Įrašykite vardą.');
+  if (!/^(\+370|0|8)6\d{7}$/.test(Q.tel.replace(/\s/g, ''))) return err('Įrašykite mobilųjį numerį, pvz., +370 612 34567.');
+  const at = vlnISO(f.d, t); if (Date.parse(at) - Date.now() < LEAD * 6e4) return err(CERR.too_soon);
+  b.disabled = true; err('');
+  try {
+    await ensureAuth();
+    const { data, error } = await sb.rpc('request_booking', { p_place: r.id, p_name: unescH(r.n), p_address: unescH(r.a) || null, p_city: unescH(r.city) || null, p_place_phone: unescH(r.ph) || null, p_place_email: unescH(r.em) || null, p_place_web: r.web || r.fb || null, p_at: at, p_party: +f.g, p_contact_name: Q.name.trim(), p_contact_phone: Q.tel, p_note: Q.note.trim() || null });
+    if (error) throw error;
+    Q.sent[r.id] = { id: data, at, g: +f.g }; f.t = t; GOBK = true; renderPlace();
+  } catch (e) { err(lterr(e)); b.disabled = false; }
+}
+function reqMail(i) {
+  const r = R[i]; if (!r || !r.em) return;
+  const t = ($('rqt') || {}).value || '', at = /^\d\d:\d\d$/.test(t) ? vlnISO(f.d, t) : null, g = ($('rqg') || {}).value || f.g;
+  const L2 = ['Sveiki,', '', `norėčiau rezervuoti staliuką ${at ? dL(at) + ', ' + t : f.d}, svečių: ${g}.`];
+  if (Q.name.trim()) L2.push('Vardas: ' + Q.name.trim()); if (Q.tel.trim()) L2.push('Telefonas: ' + Q.tel.trim()); if (Q.note.trim()) L2.push('Pageidavimai: ' + Q.note.trim());
+  L2.push('', 'Ačiū!');
+  location.href = 'mailto:' + unescH(r.em) + '?subject=' + encodeURIComponent('Staliuko rezervacija ' + f.d + (at ? ' ' + t : '')) + '&body=' + encodeURIComponent(L2.join('\n'));
+}
 const RST = { pending: 'Laukia restorano patvirtinimo', confirmed: 'Patvirtinta', declined: 'Restoranas atmetė', cancelled: 'Atšaukta', completed: 'Įvyko', no_show: 'Neatvyko' };
 const upperTs = v => { const m = String(v).match(/,"?([^",\])]+)"?[\])]$/); let t = m ? m[1].trim() : ''; t = t.replace(' ', 'T'); if (/[+-]\d\d$/.test(t)) t += ':00'; return t; };
 const lowerTs = v => { const m = String(v).match(/^[\[(]"?([^",]+)"?,/); let t = m ? m[1].trim() : ''; t = t.replace(' ', 'T'); if (/[+-]\d\d$/.test(t)) t += ':00'; return t; };
+const QST = { requested: 'Laukiame restorano atsakymo', confirmed: 'Restoranas patvirtino', declined: 'Restoranas negali priimti', cancelled: 'Atšaukta' };
 async function myVisits() {
   const h = '<h2>Mano vizitai</h2>'; $('app').innerHTML = h + '<p class="m">Kraunama…</p>';
   if (!sb) return $('app').innerHTML = h + '<p class="err">Nepavyko prisijungti prie rezervacijų sistemos.</p>';
   try { const { data: { session } } = await sb.auth.getSession(); if (!session) return $('app').innerHTML = h + '<p>Šiame įrenginyje rezervacijų dar nėra.</p><p><button class="p" onclick="go(\'home\')">Rasti restoraną</button></p>';
-    const { data, error } = await sb.from('reservations').select('id,status,party_size,during,note,restaurant_id,restaurants(name,address),food_orders(total_cents,status)').is('hold_expires_at', null).order('during', { ascending: false }); if (error) throw error;
+    const [rs, rq] = await Promise.all([
+      sb.from('reservations').select('id,status,party_size,during,note,restaurant_id,restaurants(name,address),food_orders(total_cents,status)').is('hold_expires_at', null).order('during', { ascending: false }),
+      REQOK ? sb.from('booking_requests').select('id,place_id,place_name,place_address,place_city,place_phone,want_at,party,note,status,admin_note').order('want_at', { ascending: false }) : Promise.resolve({ data: [] })]);
+    if (rs.error) throw rs.error;
     if (view != 'my') return;
-    $('app').innerHTML = h + (data.length ? data.map(x => { const st = lowerTs(x.during), fut = new Date(st) > new Date(), fo = (x.food_orders || []).find(o => o.status != 'cancelled');
-      return `<div class="line"><div><b>${esc(x.restaurants ? x.restaurants.name : 'Restoranas')}</b><br>${dV(st)} ${tV(st)}, svečių: ${x.party_size}<br><small>${RST[x.status] || x.status}${fo ? `. Iš anksto užsakyta už ${eur(fo.total_cents)}` : ''}${x.note ? '. ' + esc(x.note) : ''}</small></div>${fut && ['pending', 'confirmed'].includes(x.status) ? `<span class="row">${(CALS[x.id] = { t: 'Staliukas: ' + (x.restaurants ? x.restaurants.name : ''), s: st, e: upperTs(x.during), l: addrWithCity(x.restaurant_id, x.restaurants && x.restaurants.address), d: 'Svečių: ' + x.party_size + '. Stalas' }) && ''}<button onclick="const c=CALS['${x.id}'];toCal(c.t,c.s,c.e,c.l,c.d)">Į kalendorių</button><button onclick="cancelRes('${x.id}')">Atšaukti</button></span>` : ''}</div>`; }).join('') : '<p>Rezervacijų dar nėra.</p>')
-      + '<p class="m"><small>Rezervacijos susietos su šiuo įrenginiu ir naršykle.</small></p><p><button onclick="forgetMe()">Ištrinti mano duomenis</button></p><p class="m"><small>Bus atšauktos būsimos rezervacijos ir visur pašalintas jūsų vardas, telefonas ir pastabos. <a href="privatumas.html">Privatumo politika</a></small></p>'; }
+    const now = Date.now(), items = rs.data.map(x => ({ k: 'r', at: lowerTs(x.during), x })).concat((rq.error ? [] : rq.data || []).map(x => ({ k: 'q', at: x.want_at, x })));
+    const up = items.filter(o => Date.parse(o.at) > now).sort((p, q) => Date.parse(p.at) - Date.parse(q.at)), past = items.filter(o => Date.parse(o.at) <= now).sort((p, q) => Date.parse(q.at) - Date.parse(p.at));
+    const res = x => { const st = lowerTs(x.during), fut = new Date(st) > new Date(), fo = (x.food_orders || []).find(o => o.status != 'cancelled');
+      return `<div class="line"><div><b>${esc(x.restaurants ? x.restaurants.name : 'Restoranas')}</b><br>${esc(dL(st))}, ${tV(st)}, svečių: ${x.party_size}<br><small>${RST[x.status] || x.status}${fo ? `. Iš anksto užsakyta už ${eur(fo.total_cents)}` : ''}${x.note ? '. ' + esc(x.note) : ''}</small></div>${fut && ['pending', 'confirmed'].includes(x.status) ? `<span class="row">${(CALS[x.id] = { t: 'Staliukas: ' + (x.restaurants ? x.restaurants.name : ''), s: st, e: upperTs(x.during), l: addrWithCity(x.restaurant_id, x.restaurants && x.restaurants.address), d: 'Svečių: ' + x.party_size + '. Stalas' }) && ''}<button onclick="const c=CALS['${x.id}'];toCal(c.t,c.s,c.e,c.l,c.d)">Į kalendorių</button><button onclick="cancelRes('${x.id}')">Atšaukti</button></span>` : ''}</div>`; };
+    const req = x => { const fut = Date.parse(x.want_at) > now, st = x.status === 'requested' && !fut ? 'Nebegalioja: restorano atsakymo negavome laiku' : (QST[x.status] || x.status), ok = x.status === 'confirmed';
+      const ph = x.place_phone ? x.place_phone.split(/[;,]/)[0].trim() : '', loc = [x.place_address, x.place_city && !(x.place_address || '').includes(x.place_city) ? x.place_city : ''].filter(Boolean).join(', ');
+      if (ok && fut) CALS[x.id] = { t: 'Staliukas: ' + x.place_name, s: x.want_at, e: new Date(Date.parse(x.want_at) + 2 * 36e5).toISOString(), l: loc, d: 'Svečių: ' + x.party + '. Rezervacija per STALAS' + (ph ? '. Restorano tel. ' + ph : '') };
+      return `<div class="line req ${esc(x.status)}"><div><b><a href="#/vieta/${encodeURIComponent(x.place_id)}">${esc(x.place_name)}</a></b><br>${esc(dL(x.want_at))}, ${tV(x.want_at)}, svečių: ${x.party}<br><small><span class="qs">${esc(st)}</span>${x.admin_note ? '. ' + esc(x.admin_note) : ''}${x.note ? '<br>Jūsų pageidavimai: ' + esc(x.note) : ''}</small><br><small class="m">Užklausa per STALAS</small></div>${fut && ['requested', 'confirmed'].includes(x.status) ? `<span class="row">${ok ? `<button onclick="const c=CALS['${x.id}'];toCal(c.t,c.s,c.e,c.l,c.d)">Į kalendorių</button>` : ''}${ph ? `<a class="btn" href="tel:${esc(ph.replace(/[^\d+]/g, ''))}">Skambinti</a>` : ''}<button onclick="cancelReq('${x.id}')">Atšaukti</button></span>` : ''}</div>`; };
+    const card = o => o.k === 'r' ? res(o.x) : req(o.x);
+    $('app').innerHTML = h + ((up.length ? '<h3>Artimiausi</h3>' + up.map(card).join('') : '') + (past.length ? '<h3>Ankstesni</h3>' + past.map(card).join('') : '') || '<p>Rezervacijų dar nėra.</p>')
+      + '<p class="m"><small>Rezervacijos ir užklausos susietos su šiuo įrenginiu ir naršykle.</small></p><p><button onclick="forgetMe()">Ištrinti mano duomenis</button></p><p class="m"><small>Bus atšauktos būsimos rezervacijos ir užklausos, o jūsų vardas, telefonas ir pastabos pašalinti visur. <a href="privatumas.html">Privatumo politika</a></small></p>'; }
   catch (e) { $('app').innerHTML = h + `<p class="err">${esc(lterr(e))}</p>`; }
 }
+async function cancelReq(id) { if (!confirm('Atšaukti šią užklausą?')) return; const { error } = await sb.rpc('cancel_booking_request', { p_id: id }); if (error) alert(lterr(error)); myVisits(); }
 function addrWithCity(rid, addr) { // adresas su miestu kalendoriui
   let c = ''; const r = R.find(o => o.sid === rid); if (r && r.city) c = unescH(r.city);
   if (!c && PART) { const x = [...PART.pub, ...PART.tst].find(o => o.id === rid); if (x && CITIES.length) { let bd = 1e9; CITIES.filter(k => k.s !== 'kitos').forEach(k => { const d = Math.hypot((k.c[0] - x.lat) * 111, (k.c[1] - x.lon) * 64); if (d < bd) { bd = d; c = bd < 25 ? k.n : ''; } }); } }
@@ -614,7 +728,7 @@ function toCal(title, start, end, loc, desc) {
   if (isIOS) { location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(txt); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'stalas-rezervacija.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
-async function forgetMe() { if (!confirm('Ištrinti visus savo duomenis? Būsimos rezervacijos bus atšauktos. To atšaukti negalima.')) return; const { error } = await sb.rpc('forget_me'); if (error) return alert(lterr(error)); try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} Object.keys(SL).forEach(k => delete SL[k]); $('app').innerHTML = '<h2>Mano vizitai</h2><p>Jūsų duomenys ištrinti.</p>'; }
+async function forgetMe() { if (!confirm('Ištrinti visus savo duomenis? Būsimos rezervacijos ir užklausos bus atšauktos. To atšaukti negalima.')) return; const { error } = await sb.rpc('forget_me'); if (error) return alert(lterr(error)); Object.assign(Q, { name: '', tel: '', note: '', sent: {} }); try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} Object.keys(SL).forEach(k => delete SL[k]); $('app').innerHTML = '<h2>Mano vizitai</h2><p>Jūsų duomenys ištrinti.</p>'; }
 async function cancelRes(id) { if (!confirm('Atšaukti šią rezervaciją?')) return; const { error } = await sb.rpc('cancel_reservation', { p_id: id }); if (error) alert(lterr(error)); Object.keys(SL).forEach(k => delete SL[k]); myVisits(); }
 function claim(i) { if (typeof VALD !== 'undefined') return VALD.claim(i); alert('Valdymo modulis neįkeltas. Atnaujinkite puslapį.'); }
 
